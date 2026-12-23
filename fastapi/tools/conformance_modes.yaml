@@ -1,0 +1,42 @@
+# Comparison mode per route ("METHOD path") for tools/conformance.py.
+# exact  default: key order, values and types must match (after scrubbing volatile fields).
+# shape  same keys in the same order and the same value types; numbers and strings may differ.
+# runtime  as shape, but the key order is not compared: Jackson orders a bean's getter-only
+#          properties by the identity hash codes of the parameter types, which differ from one
+#          JVM run to the next.
+# skip   not compared.
+
+# JVM and machine runtime numbers; a Python process cannot report a JVM's CPU and memory.
+GET /monitor/server: runtime
+# Redis command statistics grow with the traffic of each run.
+GET /monitor/cache: shape
+# Java writes operation-log rows asynchronously, so the row count at read time races the write.
+GET /monitor/operlog/list: shape
+
+# The broker's session store: the oracle holds its own netty session, the candidate none, until
+# the runtime (P4) builds the store.
+GET /iot/mqtt/clients: skip
+GET /iot/mqtt/client/out: skip
+
+# The snowflake id of a service invocation is a draw, and so is the message id in the
+# invocation log the shadow branch writes.
+POST /iot/runtime/service/invoke: shape
+
+# The message counters are the embedded broker's own statistics: they tick when a publish
+# transits it, which is the runtime (P4).
+PUT /iot/job/run: broker
+POST /iot/runtime/service/invoke: broker
+
+# dict_sort carries ties the ORDER BY does not break: which tied row answers first is the query
+# plan's choice, and the plan differs between two restored databases.  The rows themselves agree.
+GET /system/dict/data/list: multiset
+GET /system/dict/data/type/{dictType}: multiset
+
+# The dashboard reads the embedded broker's live counters: one session on the oracle's broker,
+# none on the candidate until the runtime (P4).  The key structure is the contract.
+GET /bashBoard/stats: shape
+GET /bashBoard/metrics: shape
+
+# The job log rows come from Quartz actually firing the seed jobs (P4): the oracle's scheduler
+# writes one every minute, the candidate's does not fire yet, so the row count drifts.
+GET /monitor/jobLog/list: shape

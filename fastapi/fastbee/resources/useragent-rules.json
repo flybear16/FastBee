@@ -1,0 +1,3123 @@
+{
+  "browsers": [
+    {
+      "name": "Outlook",
+      "aliases": [
+        "msoffice"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Outlook 2007",
+          "aliases": [
+            "msoffice 12"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Outlook 2013",
+          "aliases": [
+            "microsoft outlook 15"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Outlook 2010",
+          "aliases": [
+            "msoffice 14",
+            "microsoft outlook 14"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Internet Explorer",
+      "aliases": [
+        "msie",
+        "trident",
+        "ie "
+      ],
+      "exclude": [
+        "bingpreview",
+        "xbox",
+        "xbox one"
+      ],
+      "children": [
+        {
+          "name": "Windows Live Mail",
+          "aliases": [
+            "outlook-express/7.0"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "IE Mobile 11",
+          "aliases": [
+            "iemobile/11"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "IE Mobile 10",
+          "aliases": [
+            "iemobile/10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "IE Mobile 9",
+          "aliases": [
+            "iemobile/9"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "IE Mobile 7",
+          "aliases": [
+            "iemobile 7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "IE Mobile 6",
+          "aliases": [
+            "iemobile 6"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Xbox",
+          "aliases": [
+            "xbox"
+          ],
+          "exclude": [],
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 11",
+          "aliases": [
+            "trident/7",
+            "ie 11."
+          ],
+          "exclude": [
+            "msie 7",
+            "bingpreview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 10",
+          "aliases": [
+            "msie 10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 9",
+          "aliases": [
+            "msie 9"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 8",
+          "aliases": [
+            "msie 8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 7",
+          "aliases": [
+            "msie 7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 6",
+          "aliases": [
+            "msie 6"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 5.5",
+          "aliases": [
+            "msie 5.5"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Internet Explorer 5",
+          "aliases": [
+            "msie 5"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Edge",
+      "aliases": [
+        "edge"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Microsoft Edge Mobile",
+          "aliases": [
+            "mobile safari"
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Microsoft Edge Mobile (layout engine 15)",
+              "aliases": [
+                "edge/15"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Microsoft Edge Mobile (layout engine 14)",
+              "aliases": [
+                "edge/14"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Microsoft Edge Mobile (layout engine 13)",
+              "aliases": [
+                "edge/13"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Microsoft Edge Mobile (layout engine 12)",
+              "aliases": [
+                "edge/12"
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Microsoft Edge (layout engine 16)",
+          "aliases": [
+            "edge/16"
+          ],
+          "exclude": [
+            "mobile"
+          ],
+          "children": []
+        },
+        {
+          "name": "Microsoft Edge (layout engine 15)",
+          "aliases": [
+            "edge/15"
+          ],
+          "exclude": [
+            "mobile"
+          ],
+          "children": []
+        },
+        {
+          "name": "Microsoft Edge (layout engine 14)",
+          "aliases": [
+            "edge/14"
+          ],
+          "exclude": [
+            "mobile"
+          ],
+          "children": []
+        },
+        {
+          "name": "Microsoft Edge (layout engine 13)",
+          "aliases": [
+            "edge/13"
+          ],
+          "exclude": [
+            "mobile"
+          ],
+          "children": []
+        },
+        {
+          "name": "Microsoft Edge (layout engine 12)",
+          "aliases": [
+            "edge/12"
+          ],
+          "exclude": [
+            "mobile"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Chrome",
+      "aliases": [
+        "chrome",
+        "crmo",
+        "crios"
+      ],
+      "exclude": [
+        "opr/",
+        "web preview",
+        "vivaldi"
+      ],
+      "children": [
+        {
+          "name": "Chrome Mobile",
+          "aliases": [
+            "crmo",
+            "crios",
+            "mobile safari"
+          ],
+          "exclude": [
+            "opr/"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 65",
+          "aliases": [
+            "chrome/65"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 64",
+          "aliases": [
+            "chrome/64"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 63",
+          "aliases": [
+            "chrome/63"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 62",
+          "aliases": [
+            "chrome/62"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 61",
+          "aliases": [
+            "chrome/61"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 60",
+          "aliases": [
+            "chrome/60"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 59",
+          "aliases": [
+            "chrome/59"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 58",
+          "aliases": [
+            "chrome/58"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 57",
+          "aliases": [
+            "chrome/57"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 56",
+          "aliases": [
+            "chrome/56"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 55",
+          "aliases": [
+            "chrome/55"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 54",
+          "aliases": [
+            "chrome/54"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 53",
+          "aliases": [
+            "chrome/53"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 52",
+          "aliases": [
+            "chrome/52"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 51",
+          "aliases": [
+            "chrome/51"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 50",
+          "aliases": [
+            "chrome/50"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 49",
+          "aliases": [
+            "chrome/49"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 48",
+          "aliases": [
+            "chrome/48"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 47",
+          "aliases": [
+            "chrome/47"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 46",
+          "aliases": [
+            "chrome/46"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 45",
+          "aliases": [
+            "chrome/45"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 44",
+          "aliases": [
+            "chrome/44"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 43",
+          "aliases": [
+            "chrome/43"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 42",
+          "aliases": [
+            "chrome/42"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 41",
+          "aliases": [
+            "chrome/41"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 40",
+          "aliases": [
+            "chrome/40"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview",
+            "vivaldi"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 39",
+          "aliases": [
+            "chrome/39"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 38",
+          "aliases": [
+            "chrome/38"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 37",
+          "aliases": [
+            "chrome/37"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 36",
+          "aliases": [
+            "chrome/36"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 35",
+          "aliases": [
+            "chrome/35"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 34",
+          "aliases": [
+            "chrome/34"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 33",
+          "aliases": [
+            "chrome/33"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 32",
+          "aliases": [
+            "chrome/32"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 31",
+          "aliases": [
+            "chrome/31"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 30",
+          "aliases": [
+            "chrome/30"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 29",
+          "aliases": [
+            "chrome/29"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 28",
+          "aliases": [
+            "chrome/28"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 27",
+          "aliases": [
+            "chrome/27"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 26",
+          "aliases": [
+            "chrome/26"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 25",
+          "aliases": [
+            "chrome/25"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 24",
+          "aliases": [
+            "chrome/24"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 23",
+          "aliases": [
+            "chrome/23"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 22",
+          "aliases": [
+            "chrome/22"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 21",
+          "aliases": [
+            "chrome/21"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 20",
+          "aliases": [
+            "chrome/20"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 19",
+          "aliases": [
+            "chrome/19"
+          ],
+          "exclude": [
+            "opr/",
+            "web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Chrome 18",
+          "aliases": [
+            "chrome/18"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 17",
+          "aliases": [
+            "chrome/17"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 16",
+          "aliases": [
+            "chrome/16"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 15",
+          "aliases": [
+            "chrome/15"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 14",
+          "aliases": [
+            "chrome/14"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 13",
+          "aliases": [
+            "chrome/13"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 12",
+          "aliases": [
+            "chrome/12"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 11",
+          "aliases": [
+            "chrome/11"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 10",
+          "aliases": [
+            "chrome/10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 9",
+          "aliases": [
+            "chrome/9"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Chrome 8",
+          "aliases": [
+            "chrome/8"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Omniweb",
+      "aliases": [
+        "omniweb"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Firefox",
+      "aliases": [
+        "firefox",
+        "fxios"
+      ],
+      "exclude": [
+        "camino",
+        "flock",
+        "ggpht.com",
+        "wordpress.com mshots"
+      ],
+      "children": [
+        {
+          "name": "Firefox 3 Mobile",
+          "aliases": [
+            "firefox/3.5 maemo"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox Mobile",
+          "aliases": [
+            "mobile"
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Firefox Mobile 23",
+              "aliases": [
+                "firefox/23"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Firefox Mobile (iOS)",
+              "aliases": [
+                "fxios"
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Firefox 59",
+          "aliases": [
+            "firefox/59"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 58",
+          "aliases": [
+            "firefox/58"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 57",
+          "aliases": [
+            "firefox/57"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 56",
+          "aliases": [
+            "firefox/56"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 55",
+          "aliases": [
+            "firefox/55"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 54",
+          "aliases": [
+            "firefox/54"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 53",
+          "aliases": [
+            "firefox/53"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 52",
+          "aliases": [
+            "firefox/52"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 51",
+          "aliases": [
+            "firefox/51"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 50",
+          "aliases": [
+            "firefox/50"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 49",
+          "aliases": [
+            "firefox/49"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 48",
+          "aliases": [
+            "firefox/48"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 47",
+          "aliases": [
+            "firefox/47"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 46",
+          "aliases": [
+            "firefox/46"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 45",
+          "aliases": [
+            "firefox/45"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 44",
+          "aliases": [
+            "firefox/44"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 43",
+          "aliases": [
+            "firefox/43"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 42",
+          "aliases": [
+            "firefox/42"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 41",
+          "aliases": [
+            "firefox/41"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 40",
+          "aliases": [
+            "firefox/40"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 39",
+          "aliases": [
+            "firefox/39"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 38",
+          "aliases": [
+            "firefox/38"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 37",
+          "aliases": [
+            "firefox/37"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 36",
+          "aliases": [
+            "firefox/36"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 35",
+          "aliases": [
+            "firefox/35"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 34",
+          "aliases": [
+            "firefox/34"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 33",
+          "aliases": [
+            "firefox/33"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 32",
+          "aliases": [
+            "firefox/32"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 31",
+          "aliases": [
+            "firefox/31"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 30",
+          "aliases": [
+            "firefox/30"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 29",
+          "aliases": [
+            "firefox/29"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 28",
+          "aliases": [
+            "firefox/28"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 27",
+          "aliases": [
+            "firefox/27"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 26",
+          "aliases": [
+            "firefox/26"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 25",
+          "aliases": [
+            "firefox/25"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 24",
+          "aliases": [
+            "firefox/24"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 23",
+          "aliases": [
+            "firefox/23"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 22",
+          "aliases": [
+            "firefox/22"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 21",
+          "aliases": [
+            "firefox/21"
+          ],
+          "exclude": [
+            "wordpress.com mshots"
+          ],
+          "children": []
+        },
+        {
+          "name": "Firefox 20",
+          "aliases": [
+            "firefox/20"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 19",
+          "aliases": [
+            "firefox/19"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 18",
+          "aliases": [
+            "firefox/18"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 17",
+          "aliases": [
+            "firefox/17"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 16",
+          "aliases": [
+            "firefox/16"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 15",
+          "aliases": [
+            "firefox/15"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 14",
+          "aliases": [
+            "firefox/14"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 13",
+          "aliases": [
+            "firefox/13"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 12",
+          "aliases": [
+            "firefox/12"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 11",
+          "aliases": [
+            "firefox/11"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 10",
+          "aliases": [
+            "firefox/10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 9",
+          "aliases": [
+            "firefox/9"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 8",
+          "aliases": [
+            "firefox/8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 7",
+          "aliases": [
+            "firefox/7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 6",
+          "aliases": [
+            "firefox/6."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 5",
+          "aliases": [
+            "firefox/5."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 4",
+          "aliases": [
+            "firefox/4."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Firefox 3",
+          "aliases": [
+            "firefox/3."
+          ],
+          "exclude": [
+            "camino",
+            "flock",
+            "ggpht.com"
+          ],
+          "children": []
+        },
+        {
+          "name": "Firefox 2",
+          "aliases": [
+            "firefox/2."
+          ],
+          "exclude": [
+            "camino",
+            "wordpress.com mshots"
+          ],
+          "children": []
+        },
+        {
+          "name": "Firefox 1.5",
+          "aliases": [
+            "firefox/1.5"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Safari",
+      "aliases": [
+        "safari"
+      ],
+      "exclude": [
+        "bot",
+        "preview",
+        "opr/",
+        "coast/",
+        "vivaldi",
+        "cfnetwork",
+        "phantom"
+      ],
+      "children": [
+        {
+          "name": "BlackBerry",
+          "aliases": [
+            "bb10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Mobile Safari",
+          "aliases": [
+            "mobile safari",
+            "mobile/"
+          ],
+          "exclude": [
+            "bot",
+            "preview",
+            "opr/",
+            "coast/",
+            "vivaldi",
+            "cfnetwork",
+            "fxios"
+          ],
+          "children": []
+        },
+        {
+          "name": "Silk",
+          "aliases": [
+            "silk/"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Safari 11",
+          "aliases": [
+            "version/11"
+          ],
+          "exclude": [
+            "bot"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 10",
+          "aliases": [
+            "version/10"
+          ],
+          "exclude": [
+            "bot"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 9",
+          "aliases": [
+            "version/9"
+          ],
+          "exclude": [
+            "bot"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 8",
+          "aliases": [
+            "version/8"
+          ],
+          "exclude": [
+            "bot"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 7",
+          "aliases": [
+            "version/7"
+          ],
+          "exclude": [
+            "bing"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 6",
+          "aliases": [
+            "version/6"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Safari 5",
+          "aliases": [
+            "version/5",
+            "applewebkit/533",
+            "applewebkit/534"
+          ],
+          "exclude": [
+            "google web preview"
+          ],
+          "children": []
+        },
+        {
+          "name": "Safari 4",
+          "aliases": [
+            "version/4"
+          ],
+          "exclude": [
+            "googlebot-mobile"
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Opera",
+      "aliases": [
+        " coast/"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Opera",
+          "aliases": [
+            " coast/1."
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Opera",
+      "aliases": [
+        " opr/",
+        "opera"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Opera Mobile",
+          "aliases": [
+            "mobile safari"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera Mini",
+          "aliases": [
+            "opera mini"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 51",
+          "aliases": [
+            "opr/51."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 50",
+          "aliases": [
+            "opr/50."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 49",
+          "aliases": [
+            "opr/49."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 48",
+          "aliases": [
+            "opr/48."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 47",
+          "aliases": [
+            "opr/47."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 46",
+          "aliases": [
+            "opr/46."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 45",
+          "aliases": [
+            "opr/45."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 44",
+          "aliases": [
+            "opr/44."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 43",
+          "aliases": [
+            "opr/43."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 42",
+          "aliases": [
+            "opr/42."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 34",
+          "aliases": [
+            "opr/34."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 33",
+          "aliases": [
+            "opr/33."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 32",
+          "aliases": [
+            "opr/32."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 31",
+          "aliases": [
+            "opr/31."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 30",
+          "aliases": [
+            "opr/30."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 29",
+          "aliases": [
+            "opr/29."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 28",
+          "aliases": [
+            "opr/28."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 27",
+          "aliases": [
+            "opr/27."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 26",
+          "aliases": [
+            "opr/26."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 25",
+          "aliases": [
+            "opr/25."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 24",
+          "aliases": [
+            "opr/24."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 23",
+          "aliases": [
+            "opr/23."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 20",
+          "aliases": [
+            "opr/20."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 19",
+          "aliases": [
+            "opr/19."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 18",
+          "aliases": [
+            "opr/18."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 17",
+          "aliases": [
+            "opr/17."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 16",
+          "aliases": [
+            "opr/16."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 15",
+          "aliases": [
+            "opr/15."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 12",
+          "aliases": [
+            "opera/12",
+            "version/12."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 11",
+          "aliases": [
+            "version/11."
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 10",
+          "aliases": [
+            "opera/9.8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Opera 9",
+          "aliases": [
+            "opera/9"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Konqueror",
+      "aliases": [
+        "konqueror"
+      ],
+      "exclude": [
+        "exabot"
+      ],
+      "children": []
+    },
+    {
+      "name": "Samsung Dolphin 2",
+      "aliases": [
+        "dolfin/2"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Apple WebKit",
+      "aliases": [
+        "applewebkit"
+      ],
+      "exclude": [
+        "bot",
+        "preview",
+        "opr/",
+        "coast/",
+        "vivaldi",
+        "phantom"
+      ],
+      "children": [
+        {
+          "name": "iTunes",
+          "aliases": [
+            "itunes"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "App Store",
+          "aliases": [
+            "macappstore"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Adobe AIR application",
+          "aliases": [
+            "adobeair"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Lotus Notes",
+      "aliases": [
+        "lotus-notes"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Camino",
+      "aliases": [
+        "camino"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Camino 2",
+          "aliases": [
+            "camino/2"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Flock",
+      "aliases": [
+        "flock"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Thunderbird",
+      "aliases": [
+        "thunderbird"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Thunderbird 12",
+          "aliases": [
+            "thunderbird/12"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 11",
+          "aliases": [
+            "thunderbird/11"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 10",
+          "aliases": [
+            "thunderbird/10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 8",
+          "aliases": [
+            "thunderbird/8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 7",
+          "aliases": [
+            "thunderbird/7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 6",
+          "aliases": [
+            "thunderbird/6"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 3",
+          "aliases": [
+            "thunderbird/3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Thunderbird 2",
+          "aliases": [
+            "thunderbird/2"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Vivaldi",
+      "aliases": [
+        "vivaldi"
+      ],
+      "exclude": [],
+      "children": []
+    },
+    {
+      "name": "SeaMonkey",
+      "aliases": [
+        "seamonkey"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Robot/Spider",
+      "aliases": [
+        "googlebot",
+        "mediapartners-google",
+        "web preview",
+        "bot",
+        "applebot",
+        "spider",
+        "crawler",
+        "feedfetcher",
+        "slurp",
+        "twiceler",
+        "nutch",
+        "becomebot",
+        "bingbot",
+        "bingpreview",
+        "google web preview",
+        "wordpress.com mshots",
+        "seznam",
+        "facebookexternalhit",
+        "yandexmarket",
+        "teoma",
+        "thumbsniper",
+        "phantom",
+        "go-http-client",
+        "java/",
+        "python-requests",
+        "yandexbot",
+        "adsbot-google",
+        "ahrefsbot"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Mobile Robot/Spider",
+          "aliases": [
+            "googlebot-mobile"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Mozilla",
+      "aliases": [
+        "mozilla",
+        "moozilla"
+      ],
+      "exclude": [
+        "ggpht.com"
+      ],
+      "children": []
+    },
+    {
+      "name": "CFNetwork",
+      "aliases": [
+        "cfnetwork"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Eudora",
+      "aliases": [
+        "eudora",
+        "eudora"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "PocoMail",
+      "aliases": [
+        "pocomail"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "The Bat!",
+      "aliases": [
+        "the bat"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "NetFront",
+      "aliases": [
+        "netfront"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Evolution",
+      "aliases": [
+        "camelhttpstream"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Lynx",
+      "aliases": [
+        "lynx"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Downloading Tool",
+      "aliases": [
+        "curl",
+        "wget",
+        "ggpht.com",
+        "apache-httpclient"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Unknown",
+      "aliases": [],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Apple Mail",
+      "aliases": [],
+      "exclude": null,
+      "children": []
+    }
+  ],
+  "operatingSystems": [
+    {
+      "name": "Windows",
+      "aliases": [
+        "windows"
+      ],
+      "exclude": [
+        "palm",
+        "ggpht.com"
+      ],
+      "children": [
+        {
+          "name": "Windows 10",
+          "aliases": [
+            "windows nt 6.4",
+            "windows nt 10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows 8.1",
+          "aliases": [
+            "windows nt 6.3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows 8",
+          "aliases": [
+            "windows nt 6.2"
+          ],
+          "exclude": [
+            "xbox",
+            "xbox one"
+          ],
+          "children": []
+        },
+        {
+          "name": "Windows 7",
+          "aliases": [
+            "windows nt 6.1"
+          ],
+          "exclude": [
+            "xbox",
+            "xbox one"
+          ],
+          "children": []
+        },
+        {
+          "name": "Windows Vista",
+          "aliases": [
+            "windows nt 6"
+          ],
+          "exclude": [
+            "xbox",
+            "xbox one"
+          ],
+          "children": []
+        },
+        {
+          "name": "Windows 2000",
+          "aliases": [
+            "windows nt 5.0"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows XP",
+          "aliases": [
+            "windows nt 5"
+          ],
+          "exclude": [
+            "ggpht.com"
+          ],
+          "children": []
+        },
+        {
+          "name": "Windows 10 Mobile",
+          "aliases": [
+            "windows phone 10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows Phone 8.1",
+          "aliases": [
+            "windows phone 8.1"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows Phone 8",
+          "aliases": [
+            "windows phone 8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows Phone 7",
+          "aliases": [
+            "windows phone os 7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows Mobile",
+          "aliases": [
+            "windows ce"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Windows 98",
+          "aliases": [
+            "windows 98",
+            "win98"
+          ],
+          "exclude": [
+            "palm"
+          ],
+          "children": []
+        },
+        {
+          "name": "Xbox OS",
+          "aliases": [
+            "xbox"
+          ],
+          "exclude": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Android",
+      "aliases": [
+        "android"
+      ],
+      "exclude": [
+        "ubuntu"
+      ],
+      "children": [
+        {
+          "name": "Android 8.x",
+          "aliases": [
+            "android 8",
+            "android-8"
+          ],
+          "exclude": [
+            "glass"
+          ],
+          "children": [
+            {
+              "name": "Android 8.x Tablet",
+              "aliases": [
+                "android 8",
+                "android-8"
+              ],
+              "exclude": [
+                "mobile",
+                "glass"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 7.x",
+          "aliases": [
+            "android 7",
+            "android-7"
+          ],
+          "exclude": [
+            "glass"
+          ],
+          "children": [
+            {
+              "name": "Android 7.x Tablet",
+              "aliases": [
+                "android 7",
+                "android-7"
+              ],
+              "exclude": [
+                "mobile",
+                "glass"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 6.x",
+          "aliases": [
+            "android 6",
+            "android-6"
+          ],
+          "exclude": [
+            "glass"
+          ],
+          "children": [
+            {
+              "name": "Android 6.x Tablet",
+              "aliases": [
+                "android 6",
+                "android-6"
+              ],
+              "exclude": [
+                "mobile",
+                "glass"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 5.x",
+          "aliases": [
+            "android 5",
+            "android-5"
+          ],
+          "exclude": [
+            "glass"
+          ],
+          "children": [
+            {
+              "name": "Android 5.x Tablet",
+              "aliases": [
+                "android 5",
+                "android-5"
+              ],
+              "exclude": [
+                "mobile",
+                "glass"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 4.x",
+          "aliases": [
+            "android 4",
+            "android-4"
+          ],
+          "exclude": [
+            "glass",
+            "ubuntu"
+          ],
+          "children": [
+            {
+              "name": "Android 4.x Tablet",
+              "aliases": [
+                "android 4",
+                "android-4"
+              ],
+              "exclude": [
+                "mobile",
+                "glass",
+                "ubuntu"
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 4.x",
+          "aliases": [
+            "android 4"
+          ],
+          "exclude": [
+            "ubuntu"
+          ],
+          "children": []
+        },
+        {
+          "name": "Android 3.x Tablet",
+          "aliases": [
+            "android 3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Android 2.x",
+          "aliases": [
+            "android 2"
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Android 2.x Tablet",
+              "aliases": [
+                "kindle fire",
+                "gt-p1000",
+                "sch-i800"
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Android 1.x",
+          "aliases": [
+            "android 1"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Android Mobile",
+          "aliases": [
+            "mobile"
+          ],
+          "exclude": [
+            "ubuntu"
+          ],
+          "children": []
+        },
+        {
+          "name": "Android Tablet",
+          "aliases": [
+            "tablet"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Chrome OS",
+      "aliases": [
+        "cros"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "WebOS",
+      "aliases": [
+        "webos"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "PalmOS",
+      "aliases": [
+        "palm"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "MeeGo",
+      "aliases": [
+        "meego"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "iOS",
+      "aliases": [
+        "iphone",
+        "like mac os x"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "iOS 11 (iPhone)",
+          "aliases": [
+            "iphone os 11"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 10 (iPhone)",
+          "aliases": [
+            "iphone os 10"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 9 (iPhone)",
+          "aliases": [
+            "iphone os 9"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 8.4 (iPhone)",
+          "aliases": [
+            "iphone os 8_4"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 8.3 (iPhone)",
+          "aliases": [
+            "iphone os 8_3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 8.2 (iPhone)",
+          "aliases": [
+            "iphone os 8_2"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 8.1 (iPhone)",
+          "aliases": [
+            "iphone os 8_1"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 8 (iPhone)",
+          "aliases": [
+            "iphone os 8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 7 (iPhone)",
+          "aliases": [
+            "iphone os 7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 6 (iPhone)",
+          "aliases": [
+            "iphone os 6"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 5 (iPhone)",
+          "aliases": [
+            "iphone os 5"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "iOS 4 (iPhone)",
+          "aliases": [
+            "iphone os 4"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Mac OS X (iPad)",
+          "aliases": [
+            "ipad"
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "iOS 11 (iPad)",
+              "aliases": [
+                "os 11"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 10 (iPad)",
+              "aliases": [
+                "os 10"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 9 (iPad)",
+              "aliases": [
+                "os 9"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 8.4 (iPad)",
+              "aliases": [
+                "os 8_4"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 8.3 (iPad)",
+              "aliases": [
+                "os 8_3"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 8.2 (iPad)",
+              "aliases": [
+                "os 8_2"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 8.1 (iPad)",
+              "aliases": [
+                "os 8_1"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 8 (iPad)",
+              "aliases": [
+                "os 8_0"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 7 (iPad)",
+              "aliases": [
+                "os 7"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "iOS 6 (iPad)",
+              "aliases": [
+                "os 6"
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Mac OS X (iPhone)",
+          "aliases": [
+            "iphone"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Mac OS X (iPod)",
+          "aliases": [
+            "ipod"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Mac OS X",
+      "aliases": [
+        "mac os x",
+        "cfnetwork"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Mac OS",
+      "aliases": [
+        "mac"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Maemo",
+      "aliases": [
+        "maemo"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Bada",
+      "aliases": [
+        "bada"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Android (Google TV)",
+      "aliases": [
+        "googletv"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Tizen",
+      "aliases": [
+        "tizen"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Tizen 3",
+          "aliases": [
+            "tizen 3."
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Tizen 3 (Mobile)",
+              "aliases": [
+                "mobile"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Tizen 3 (SmartTV)",
+              "aliases": [
+                "smart-tv",
+                " tv "
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Tizen 2",
+          "aliases": [
+            "tizen 2."
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Tizen 2 (Mobile)",
+              "aliases": [
+                "mobile"
+              ],
+              "exclude": null,
+              "children": []
+            },
+            {
+              "name": "Tizen 2 (SmartTV)",
+              "aliases": [
+                "smart-tv",
+                " tv "
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Tizen (mobile)",
+          "aliases": [
+            "mobile"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Linux (Kindle)",
+      "aliases": [
+        "kindle"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Linux (Kindle 3)",
+          "aliases": [
+            "kindle/3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Linux (Kindle 2)",
+          "aliases": [
+            "kindle/2"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Linux",
+      "aliases": [
+        "linux",
+        "camelhttpstream"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Ubuntu",
+          "aliases": [
+            "ubuntu"
+          ],
+          "exclude": null,
+          "children": [
+            {
+              "name": "Ubuntu Touch (mobile)",
+              "aliases": [
+                "mobile"
+              ],
+              "exclude": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Linux (SmartTV)",
+          "aliases": [
+            "smarttv"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Symbian OS",
+      "aliases": [
+        "symbian",
+        "series60"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "Symbian OS 9.x",
+          "aliases": [
+            "symbianos/9",
+            "series60/3"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Symbian OS 8.x",
+          "aliases": [
+            "symbianos/8",
+            "series60/2.6",
+            "series60/2.8"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Symbian OS 7.x",
+          "aliases": [
+            "symbianos/7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "Symbian OS 6.x",
+          "aliases": [
+            "symbianos/6"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Series 40",
+      "aliases": [
+        "nokia6300"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Sony Ericsson",
+      "aliases": [
+        "sonyericsson"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "SunOS",
+      "aliases": [
+        "sunos"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Sony Playstation",
+      "aliases": [
+        "playstation"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Nintendo Wii",
+      "aliases": [
+        "wii"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "BlackBerryOS",
+      "aliases": [
+        "blackberry"
+      ],
+      "exclude": null,
+      "children": [
+        {
+          "name": "BlackBerry 7",
+          "aliases": [
+            "version/7"
+          ],
+          "exclude": null,
+          "children": []
+        },
+        {
+          "name": "BlackBerry 6",
+          "aliases": [
+            "version/6"
+          ],
+          "exclude": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "BlackBerry Tablet OS",
+      "aliases": [
+        "rim tablet os"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Roku OS",
+      "aliases": [
+        "roku"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Proxy",
+      "aliases": [
+        "ggpht.com"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Unknown mobile",
+      "aliases": [
+        "mobile"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Unknown tablet",
+      "aliases": [
+        "tablet"
+      ],
+      "exclude": null,
+      "children": []
+    },
+    {
+      "name": "Unknown",
+      "aliases": [],
+      "exclude": null,
+      "children": []
+    }
+  ]
+}

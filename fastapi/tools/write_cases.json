@@ -1,0 +1,5889 @@
+{
+ "POST /logout": [
+  {
+   "name": "logout"
+  }
+ ],
+ "POST /system/notice": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "noticeTitle": "停机维护通知",
+    "noticeType": "1",
+    "noticeContent": "<p>今晚 2 点到 3 点停机维护</p>",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-plain",
+   "body": {
+    "noticeTitle": "plain",
+    "noticeType": "2",
+    "noticeContent": "just text, no markup",
+    "status": "1"
+   }
+  },
+  {
+   "name": "add-script",
+   "body": {
+    "noticeTitle": "脚本测试",
+    "noticeType": "2",
+    "noticeContent": "<p>你好</p><script>alert(1)</script><img src=x onerror=alert(2)>",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-no-type",
+   "body": {
+    "noticeTitle": "缺少类型"
+   }
+  },
+  {
+   "name": "add-type-too-long",
+   "body": {
+    "noticeTitle": "类型过长",
+    "noticeType": "通知"
+   }
+  },
+  {
+   "name": "add-long-title",
+   "body": {
+    "noticeTitle": "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五",
+    "noticeType": "1"
+   }
+  }
+ ],
+ "PUT /system/notice": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "noticeId": 2,
+    "noticeTitle": "改后的公告",
+    "noticeType": "2",
+    "noticeContent": "<p>新内容</p>",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-no-id",
+   "body": {
+    "noticeTitle": "没有ID",
+    "noticeType": "1"
+   }
+  }
+ ],
+ "DELETE /system/notice/1": [
+  {
+   "name": "remove-many",
+   "path": "/system/notice/1,2"
+  },
+  {
+   "name": "remove-none",
+   "path": "/system/notice/999"
+  }
+ ],
+ "POST /system/config": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "configName": "测试参数",
+    "configKey": "sys.test.key",
+    "configValue": "1",
+    "configType": "N",
+    "remark": "remark"
+   }
+  },
+  {
+   "name": "add-dup-key",
+   "body": {
+    "configName": "重复",
+    "configKey": "sys.index.skinName",
+    "configValue": "x",
+    "configType": "N"
+   }
+  },
+  {
+   "name": "add-builtin",
+   "body": {
+    "configName": "内置",
+    "configKey": "sys.test.builtin",
+    "configValue": "true",
+    "configType": "Y"
+   }
+  }
+ ],
+ "PUT /system/config": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "configId": 1,
+    "configName": "皮肤名称2",
+    "configKey": "sys.index.skinName",
+    "configValue": "skin-name2",
+    "configType": "Y"
+   }
+  },
+  {
+   "name": "edit-rename-key",
+   "body": {
+    "configId": 6,
+    "configName": "验证码开关",
+    "configKey": "sys.account.captchaEnabled2",
+    "configValue": "false",
+    "configType": "Y"
+   }
+  },
+  {
+   "name": "edit-dup-key",
+   "body": {
+    "configId": 6,
+    "configName": "x",
+    "configKey": "sys.user.initPassword",
+    "configValue": "x",
+    "configType": "Y"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "configId": 999,
+    "configName": "x",
+    "configKey": "sys.none",
+    "configValue": "x",
+    "configType": "N"
+   }
+  }
+ ],
+ "DELETE /system/config/1": [
+  {
+   "name": "remove-builtin",
+   "path": "/system/config/1"
+  },
+  {
+   "name": "remove-none",
+   "path": "/system/config/999"
+  }
+ ],
+ "DELETE /system/config/refreshCache": [
+  {
+   "name": "refresh"
+  }
+ ],
+ "POST /system/config/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "builtin",
+   "query": "configType=Y"
+  },
+  {
+   "name": "by-name",
+   "query": "configName=%E5%AF%86%E7%A0%81"
+  }
+ ],
+ "POST /system/dict/data": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "dictSort": 9,
+    "dictLabel": "其他",
+    "dictValue": "9",
+    "dictType": "sys_user_sex",
+    "isDefault": "N",
+    "status": "0",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "add-new-type",
+   "body": {
+    "dictSort": 1,
+    "dictLabel": "标签",
+    "dictValue": "1",
+    "dictType": "sys_test_new_type",
+    "isDefault": "Y",
+    "status": "0"
+   }
+  }
+ ],
+ "PUT /system/dict/data": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "dictCode": 1,
+    "dictSort": 1,
+    "dictLabel": "男人",
+    "dictValue": "0",
+    "dictType": "sys_user_sex",
+    "isDefault": "Y",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-move-type",
+   "body": {
+    "dictCode": 3,
+    "dictSort": 1,
+    "dictLabel": "未知",
+    "dictValue": "2",
+    "dictType": "sys_show_hide",
+    "isDefault": "N",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "dictCode": 999,
+    "dictSort": 1,
+    "dictLabel": "x",
+    "dictValue": "x",
+    "dictType": "sys_user_sex",
+    "isDefault": "N",
+    "status": "0"
+   }
+  }
+ ],
+ "DELETE /system/dict/data/1": [
+  {
+   "name": "remove-one",
+   "path": "/system/dict/data/1"
+  },
+  {
+   "name": "remove-many",
+   "path": "/system/dict/data/1,2"
+  },
+  {
+   "name": "remove-none",
+   "path": "/system/dict/data/999"
+  }
+ ],
+ "POST /system/dict/data/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "one-type",
+   "query": "dictType=sys_user_sex"
+  }
+ ],
+ "POST /system/dict/type": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "dictName": "测试类型",
+    "dictType": "sys_test_type",
+    "status": "0",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "add-dup",
+   "body": {
+    "dictName": "性别",
+    "dictType": "sys_user_sex",
+    "status": "0"
+   }
+  }
+ ],
+ "PUT /system/dict/type": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "dictId": 1,
+    "dictName": "性别2",
+    "dictType": "sys_user_sex",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-rename",
+   "body": {
+    "dictId": 1,
+    "dictName": "性别",
+    "dictType": "sys_user_sex2",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-dup",
+   "body": {
+    "dictId": 1,
+    "dictName": "x",
+    "dictType": "sys_show_hide",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "dictId": 999,
+    "dictName": "x",
+    "dictType": "sys_none",
+    "status": "0"
+   }
+  }
+ ],
+ "DELETE /system/dict/type/1": [
+  {
+   "name": "remove-with-data",
+   "path": "/system/dict/type/1"
+  },
+  {
+   "name": "remove-free",
+   "path": "/system/dict/type/122"
+  },
+  {
+   "name": "remove-none",
+   "path": "/system/dict/type/999"
+  },
+  {
+   "name": "remove-many",
+   "path": "/system/dict/type/122,123,1"
+  }
+ ],
+ "DELETE /system/dict/type/refreshCache": [
+  {
+   "name": "refresh"
+  }
+ ],
+ "POST /system/dict/type/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "status",
+   "query": "status=0"
+  }
+ ],
+ "POST /system/translate/export": [
+  {
+   "name": "no-type"
+  },
+  {
+   "name": "dict-type",
+   "query": "type=dict_type"
+  },
+  {
+   "name": "dict-type-source",
+   "query": "type=dict_type&isSource=true"
+  },
+  {
+   "name": "menu",
+   "query": "type=menu"
+  },
+  {
+   "name": "menu-source",
+   "query": "type=menu&isSource=true&productId=1"
+  },
+  {
+   "name": "unknown-type",
+   "query": "type=nope"
+  },
+  {
+   "name": "things-model-source",
+   "query": "type=things_model&isSource=true"
+  }
+ ],
+ "POST /system/translate/import": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "no-type",
+   "files": {
+    "file": "tests/fixtures/excel/translate_import.xlsx"
+   }
+  },
+  {
+   "name": "dict-type",
+   "form": {
+    "type": "dict_type"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/translate_import.xlsx"
+   }
+  },
+  {
+   "name": "dict-data",
+   "form": {
+    "type": "dict_data",
+    "productId": "1"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/translate_import.xlsx"
+   }
+  },
+  {
+   "name": "unknown-type",
+   "form": {
+    "type": "nope"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/translate_import.xlsx"
+   }
+  }
+ ],
+ "POST /system/dept": [
+  {
+   "name": "add-valid",
+   "body": {
+    "parentId": 100,
+    "deptName": "测试部门",
+    "orderNum": 9,
+    "leader": "测试",
+    "phone": "15888888888",
+    "email": "test@example.com",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-under-disabled-parent",
+   "body": {
+    "parentId": 103,
+    "deptName": "停用下新增",
+    "orderNum": 0,
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-dup-name",
+   "body": {
+    "parentId": 101,
+    "deptName": "研发部门",
+    "orderNum": 0,
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-no-parent",
+   "body": {
+    "parentId": 9999,
+    "deptName": "孤儿",
+    "orderNum": 0,
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-blank-name",
+   "body": {
+    "parentId": 100,
+    "orderNum": 0,
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-name-too-long",
+   "body": {
+    "parentId": 100,
+    "deptName": "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十1",
+    "orderNum": 0,
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-email-invalid",
+   "body": {
+    "parentId": 100,
+    "deptName": "邮箱",
+    "orderNum": 0,
+    "email": "not-an-email",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-order-as-text",
+   "body": {
+    "parentId": 100,
+    "deptName": "文本顺序",
+    "orderNum": "abc",
+    "status": "0"
+   }
+  }
+ ],
+ "PUT /system/dept": [
+  {
+   "name": "edit-rename",
+   "body": {
+    "deptId": 108,
+    "deptName": "市场二部",
+    "orderNum": 1,
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-parent-self",
+   "body": {
+    "deptId": 108,
+    "parentId": 108,
+    "deptName": "市场部门"
+   }
+  },
+  {
+   "name": "edit-disable-with-children",
+   "body": {
+    "deptId": 101,
+    "parentId": 100,
+    "deptName": "北京总公司",
+    "orderNum": 1,
+    "status": "1"
+   }
+  },
+  {
+   "name": "edit-dup-name",
+   "body": {
+    "deptId": 108,
+    "parentId": 101,
+    "deptName": "市场部门",
+    "orderNum": 1,
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-move",
+   "body": {
+    "deptId": 108,
+    "parentId": 101,
+    "deptName": "南方市场",
+    "orderNum": 9,
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "deptId": 9999,
+    "parentId": 100,
+    "deptName": "不存在"
+   }
+  },
+  {
+   "name": "edit-no-parent",
+   "body": {
+    "deptId": 108,
+    "deptName": "南方市场"
+   }
+  },
+  {
+   "name": "edit-enable-disabled-parent",
+   "body": {
+    "deptId": 103,
+    "deptName": "研发部门",
+    "orderNum": 1,
+    "status": "0"
+   }
+  }
+ ],
+ "DELETE /system/dept/{deptId}": [
+  {},
+  {
+   "name": "has-children",
+   "path": "/system/dept/101"
+  },
+  {
+   "name": "has-users",
+   "path": "/system/dept/100"
+  },
+  {
+   "name": "ok",
+   "path": "/system/dept/109"
+  },
+  {
+   "name": "missing-id",
+   "path": "/system/dept/abc"
+  }
+ ],
+ "POST /system/post": [
+  {
+   "name": "add-valid",
+   "body": {
+    "postCode": "qa",
+    "postName": "测试岗",
+    "postSort": 9,
+    "status": "0",
+    "remark": "新增"
+   }
+  },
+  {
+   "name": "add-dup-name",
+   "body": {
+    "postCode": "qa2",
+    "postName": "项目经理",
+    "postSort": 9
+   }
+  },
+  {
+   "name": "add-dup-code",
+   "body": {
+    "postCode": "hr",
+    "postName": "人事",
+    "postSort": 9
+   }
+  },
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-no-sort",
+   "body": {
+    "postCode": "x",
+    "postName": "x岗"
+   }
+  },
+  {
+   "name": "add-sort-text",
+   "body": {
+    "postCode": "x",
+    "postName": "y岗",
+    "postSort": "abc"
+   }
+  }
+ ],
+ "PUT /system/post": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "postId": 4,
+    "postName": "普通员工2",
+    "postSort": 4,
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-dup-name",
+   "body": {
+    "postId": 3,
+    "postName": "项目经理",
+    "postSort": 3
+   }
+  },
+  {
+   "name": "edit-dup-code",
+   "body": {
+    "postId": 3,
+    "postCode": "se",
+    "postName": "人力资源"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "postId": 999,
+    "postName": "无",
+    "postCode": "none"
+   }
+  },
+  {
+   "name": "edit-blank",
+   "body": {
+    "postId": 3
+   }
+  }
+ ],
+ "DELETE /system/post/{postIds}": [
+  {},
+  {
+   "name": "ok",
+   "path": "/system/post/2"
+  },
+  {
+   "name": "many",
+   "path": "/system/post/2,3,4"
+  },
+  {
+   "name": "missing",
+   "path": "/system/post/999"
+  }
+ ],
+ "POST /system/menu": [
+  {
+   "name": "add-dir-valid",
+   "body": {
+    "menuName": "测试目录",
+    "parentId": 0,
+    "orderNum": 9,
+    "path": "test",
+    "isFrame": "1",
+    "isCache": "0",
+    "menuType": "M",
+    "visible": "0",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-menu-valid",
+   "body": {
+    "menuName": "测试菜单",
+    "parentId": 1,
+    "orderNum": 9,
+    "path": "test",
+    "component": "system/test/index",
+    "isFrame": "1",
+    "isCache": "0",
+    "menuType": "C",
+    "visible": "0",
+    "status": "0",
+    "perms": "system:test:list"
+   }
+  },
+  {
+   "name": "add-dup-name",
+   "body": {
+    "menuName": "用户管理",
+    "parentId": 1,
+    "orderNum": 9,
+    "menuType": "C"
+   }
+  },
+  {
+   "name": "add-frame-path-invalid",
+   "body": {
+    "menuName": "外链",
+    "parentId": 0,
+    "orderNum": 9,
+    "path": "not-a-url",
+    "isFrame": "0",
+    "menuType": "C"
+   }
+  },
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-order-text",
+   "body": {
+    "menuName": "顺序",
+    "parentId": 0,
+    "orderNum": "abc",
+    "menuType": "M"
+   }
+  },
+  {
+   "name": "add-order-real",
+   "body": {
+    "menuName": "小数",
+    "parentId": 0,
+    "orderNum": 1.5,
+    "menuType": "M"
+   }
+  }
+ ],
+ "PUT /system/menu": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "menuId": 116,
+    "menuName": "系统接口2",
+    "parentId": 3,
+    "orderNum": 3,
+    "path": "swagger",
+    "component": "tool/swagger/index",
+    "isFrame": "1",
+    "isCache": "0",
+    "menuType": "C",
+    "visible": "0",
+    "status": "0"
+   }
+  },
+  {
+   "name": "edit-parent-self",
+   "body": {
+    "menuId": 116,
+    "menuName": "系统接口",
+    "parentId": 116
+   }
+  },
+  {
+   "name": "edit-dup-name",
+   "body": {
+    "menuId": 116,
+    "menuName": "代码生成",
+    "parentId": 3
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "menuId": 9999,
+    "menuName": "无",
+    "parentId": 0
+   }
+  },
+  {
+   "name": "edit-no-id",
+   "body": {
+    "menuName": "无编号",
+    "parentId": 0
+   }
+  }
+ ],
+ "DELETE /system/menu/{menuId}": [
+  {},
+  {
+   "name": "has-role",
+   "path": "/system/menu/1001"
+  },
+  {
+   "name": "leaf",
+   "path": "/system/menu/124"
+  },
+  {
+   "name": "missing",
+   "path": "/system/menu/abc"
+  }
+ ],
+ "POST /system/post/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "one",
+   "query": "postCode=ceo"
+  }
+ ],
+ "POST /system/role/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "by-key",
+   "query": "roleKey=vis"
+  },
+  {
+   "name": "none",
+   "query": "roleName=nope"
+  }
+ ],
+ "POST /system/role": [
+  {
+   "name": "add-valid",
+   "body": {
+    "roleName": "测试角色",
+    "roleKey": "tester",
+    "roleSort": 9,
+    "status": "0",
+    "dataScope": "1",
+    "menuCheckStrictly": true,
+    "deptCheckStrictly": true,
+    "menuIds": [
+     1,
+     2,
+     3
+    ],
+    "remark": "新增"
+   }
+  },
+  {
+   "name": "add-custom",
+   "body": {
+    "roleName": "自定义角色",
+    "roleKey": "custom",
+    "roleSort": 10,
+    "status": "0",
+    "dataScope": "2",
+    "deptIds": [
+     100,
+     101
+    ]
+   }
+  },
+  {
+   "name": "add-dup-name",
+   "body": {
+    "roleName": "普通用户",
+    "roleKey": "dupname",
+    "roleSort": 9
+   }
+  },
+  {
+   "name": "add-dup-key",
+   "body": {
+    "roleName": "重复权限",
+    "roleKey": "general",
+    "roleSort": 9
+   }
+  },
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-name-too-long",
+   "body": {
+    "roleName": "一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一",
+    "roleKey": "long"
+   }
+  },
+  {
+   "name": "add-key-too-long",
+   "body": {
+    "roleName": "长",
+    "roleKey": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+   }
+  },
+  {
+   "name": "add-sort-text",
+   "body": {
+    "roleName": "排序",
+    "roleKey": "sort",
+    "roleSort": "abc"
+   }
+  },
+  {
+   "name": "add-id-taken",
+   "body": {
+    "roleId": 2,
+    "roleName": "占位",
+    "roleKey": "taken",
+    "menuIds": []
+   }
+  },
+  {
+   "name": "add-strictly-text",
+   "body": {
+    "roleName": "严格",
+    "roleKey": "strict",
+    "menuCheckStrictly": "yes"
+   }
+  }
+ ],
+ "PUT /system/role": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "roleId": 3,
+    "roleName": "普通用户2",
+    "roleKey": "general",
+    "roleSort": 3,
+    "status": "0",
+    "dataScope": "5",
+    "menuIds": [
+     1,
+     100,
+     101
+    ],
+    "remark": "改"
+   }
+  },
+  {
+   "name": "edit-admin",
+   "body": {
+    "roleId": 1,
+    "roleName": "超级管理员2",
+    "roleKey": "admin"
+   }
+  },
+  {
+   "name": "edit-dup-name",
+   "body": {
+    "roleId": 3,
+    "roleName": "设备租户",
+    "roleKey": "general"
+   }
+  },
+  {
+   "name": "edit-dup-key",
+   "body": {
+    "roleId": 3,
+    "roleName": "普通用户",
+    "roleKey": "visitor"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "roleId": 999,
+    "roleName": "无",
+    "menuIds": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "edit-none-no-menu",
+   "body": {
+    "roleId": 999,
+    "roleName": "无"
+   }
+  },
+  {
+   "name": "edit-no-menus",
+   "body": {
+    "roleId": 2,
+    "roleName": "设备租户",
+    "menuIds": []
+   }
+  },
+  {
+   "name": "edit-status",
+   "body": {
+    "roleId": 2,
+    "status": "1"
+   }
+  }
+ ],
+ "PUT /system/role/changeStatus": [
+  {
+   "name": "valid",
+   "body": {
+    "roleId": 2,
+    "status": "1"
+   }
+  },
+  {
+   "name": "admin",
+   "body": {
+    "roleId": 1,
+    "status": "1"
+   }
+  },
+  {
+   "name": "none",
+   "body": {
+    "roleId": 999,
+    "status": "1"
+   }
+  },
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "same",
+   "body": {
+    "roleId": 3,
+    "status": "0"
+   }
+  }
+ ],
+ "PUT /system/role/dataScope": [
+  {
+   "name": "custom",
+   "body": {
+    "roleId": 2,
+    "roleName": "设备租户",
+    "dataScope": "2",
+    "deptIds": [
+     100,
+     101,
+     103
+    ]
+   }
+  },
+  {
+   "name": "all",
+   "body": {
+    "roleId": 3,
+    "dataScope": "1"
+   }
+  },
+  {
+   "name": "admin",
+   "body": {
+    "roleId": 1,
+    "dataScope": "2",
+    "deptIds": [
+     100
+    ]
+   }
+  },
+  {
+   "name": "custom-no-dept",
+   "body": {
+    "roleId": 3,
+    "dataScope": "2"
+   }
+  },
+  {
+   "name": "custom-empty-dept",
+   "body": {
+    "roleId": 3,
+    "dataScope": "2",
+    "deptIds": []
+   }
+  },
+  {
+   "name": "none",
+   "body": {
+    "roleId": 999,
+    "dataScope": "2",
+    "deptIds": [
+     100
+    ]
+   }
+  }
+ ],
+ "DELETE /system/role/{roleIds}": [
+  {},
+  {
+   "name": "has-user",
+   "path": "/system/role/2"
+  },
+  {
+   "name": "ok",
+   "path": "/system/role/5"
+  },
+  {
+   "name": "admin",
+   "path": "/system/role/1"
+  },
+  {
+   "name": "many-ok",
+   "path": "/system/role/5,5"
+  },
+  {
+   "name": "many-blocked",
+   "path": "/system/role/5,2"
+  },
+  {
+   "name": "missing",
+   "path": "/system/role/999"
+  },
+  {
+   "name": "text",
+   "path": "/system/role/abc"
+  }
+ ],
+ "PUT /system/role/authUser/cancel": [
+  {
+   "name": "ok",
+   "body": {
+    "userId": 4,
+    "roleId": 3
+   }
+  },
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "missing",
+   "body": {
+    "userId": 4,
+    "roleId": 999
+   }
+  }
+ ],
+ "PUT /system/role/authUser/cancelAll": [
+  {
+   "name": "ok",
+   "query": "roleId=3&userIds=5,999"
+  },
+  {
+   "name": "no-user",
+   "query": "roleId=3"
+  },
+  {
+   "name": "empty-user",
+   "query": "roleId=3&userIds="
+  },
+  {
+   "name": "bad",
+   "query": "roleId=3&userIds=x"
+  }
+ ],
+ "PUT /system/role/authUser/selectAll": [
+  {
+   "name": "ok",
+   "query": "roleId=3&userIds=1,2"
+  },
+  {
+   "name": "dup",
+   "query": "roleId=3&userIds=4"
+  },
+  {
+   "name": "no-user",
+   "query": "roleId=3"
+  }
+ ],
+ "POST /system/user/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "one",
+   "query": "userName=admin"
+  },
+  {
+   "name": "none",
+   "query": "userName=nope"
+  }
+ ],
+ "POST /system/user/importData": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "new-rows",
+   "files": {
+    "file": "tests/fixtures/excel/user_import.xlsx"
+   }
+  },
+  {
+   "name": "update",
+   "files": {
+    "file": "tests/fixtures/excel/user_import.xlsx"
+   },
+   "form": {
+    "updateSupport": "true"
+   }
+  },
+  {
+   "name": "update-off",
+   "files": {
+    "file": "tests/fixtures/excel/user_import.xlsx"
+   },
+   "form": {
+    "updateSupport": "false"
+   }
+  },
+  {
+   "name": "empty",
+   "files": {
+    "file": "tests/fixtures/excel/user_import_empty.xlsx"
+   }
+  },
+  {
+   "name": "not-excel",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /system/user": [
+  {
+   "name": "add-valid",
+   "body": {
+    "userName": "tester",
+    "nickName": "测试员",
+    "deptId": 105,
+    "password": "Test@12345",
+    "phonenumber": "13300001111",
+    "email": "tester@test.io",
+    "sex": "0",
+    "status": "0",
+    "roleIds": [
+     3
+    ],
+    "postIds": [
+     4
+    ],
+    "remark": "新增"
+   }
+  },
+  {
+   "name": "add-plain",
+   "body": {
+    "userName": "plain",
+    "password": "Test@12345",
+    "status": "0"
+   }
+  },
+  {
+   "name": "add-dup-name",
+   "body": {
+    "userName": "fastbee-u1",
+    "password": "Test@12345"
+   }
+  },
+  {
+   "name": "add-dup-phone",
+   "body": {
+    "userName": "dup-phone",
+    "password": "Test@12345",
+    "phonenumber": "15888888888"
+   }
+  },
+  {
+   "name": "add-dup-email",
+   "body": {
+    "userName": "dup-email",
+    "password": "Test@12345",
+    "email": "164770707@qq.com"
+   }
+  },
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-no-password",
+   "body": {
+    "userName": "nopwd",
+    "nickName": "无密码"
+   }
+  },
+  {
+   "name": "add-id-taken",
+   "body": {
+    "userId": 2,
+    "userName": "taken",
+    "password": "Test@12345"
+   }
+  },
+  {
+   "name": "add-empty-roles",
+   "body": {
+    "userName": "norole",
+    "password": "Test@12345",
+    "roleIds": [],
+    "postIds": []
+   }
+  },
+  {
+   "name": "add-dept-zero",
+   "body": {
+    "userName": "dept0",
+    "password": "Test@12345",
+    "deptId": 0
+   }
+  }
+ ],
+ "PUT /system/user": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "userId": 4,
+    "userName": "fastbee-u1",
+    "nickName": "U1 改",
+    "deptId": 105,
+    "email": "u1@new.io",
+    "phonenumber": "13300002222",
+    "sex": "1",
+    "status": "0",
+    "roleIds": [
+     3,
+     2
+    ],
+    "postIds": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "edit-admin",
+   "body": {
+    "userId": 1,
+    "nickName": "x"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "userId": 999,
+    "nickName": "x"
+   }
+  },
+  {
+   "name": "edit-status",
+   "body": {
+    "userId": 2,
+    "status": "1"
+   }
+  },
+  {
+   "name": "edit-dup-phone",
+   "body": {
+    "userId": 4,
+    "phonenumber": "15888888888"
+   }
+  },
+  {
+   "name": "edit-dup-email",
+   "body": {
+    "userId": 4,
+    "email": "164770707@qq.com"
+   }
+  },
+  {
+   "name": "edit-roles",
+   "body": {
+    "userId": 5,
+    "roleIds": [
+     4
+    ],
+    "postIds": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "edit-clear",
+   "body": {
+    "userId": 1,
+    "status": "1"
+   }
+  }
+ ],
+ "PUT /system/user/changeStatus": [
+  {
+   "name": "valid",
+   "body": {
+    "userId": 2,
+    "status": "1"
+   }
+  },
+  {
+   "name": "admin",
+   "body": {
+    "userId": 1,
+    "status": "1"
+   }
+  },
+  {
+   "name": "none",
+   "body": {
+    "userId": 999,
+    "status": "1"
+   }
+  },
+  {
+   "name": "blank",
+   "body": {}
+  }
+ ],
+ "PUT /system/user/resetPwd": [
+  {
+   "name": "valid",
+   "body": {
+    "userId": 2,
+    "password": "NewPass@123"
+   }
+  },
+  {
+   "name": "admin",
+   "body": {
+    "userId": 1,
+    "password": "NewPass@123"
+   }
+  },
+  {
+   "name": "none",
+   "body": {
+    "userId": 999,
+    "password": "NewPass@123"
+   }
+  },
+  {
+   "name": "no-password",
+   "body": {
+    "userId": 2
+   }
+  }
+ ],
+ "DELETE /system/user/{userIds}": [
+  {},
+  {
+   "name": "self",
+   "path": "/system/user/1"
+  },
+  {
+   "name": "ok",
+   "path": "/system/user/6"
+  },
+  {
+   "name": "many",
+   "path": "/system/user/5,6"
+  },
+  {
+   "name": "with-admin",
+   "path": "/system/user/6,1"
+  },
+  {
+   "name": "missing",
+   "path": "/system/user/999"
+  },
+  {
+   "name": "already-deleted",
+   "path": "/system/user/7"
+  },
+  {
+   "name": "text",
+   "path": "/system/user/abc"
+  }
+ ],
+ "PUT /system/user/authRole": [
+  {
+   "name": "ok",
+   "query": "userId=4&roleIds=2,3"
+  },
+  {
+   "name": "clear",
+   "query": "userId=4"
+  },
+  {
+   "name": "admin",
+   "query": "userId=1&roleIds=2"
+  },
+  {
+   "name": "no-role",
+   "query": "roleIds=2"
+  }
+ ],
+ "PUT /system/user/profile": [
+  {
+   "name": "valid",
+   "body": {
+    "nickName": "管理员改",
+    "email": "admin2@fastbee.io",
+    "phonenumber": "15800000000",
+    "sex": "1"
+   }
+  },
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "dup-phone",
+   "body": {
+    "phonenumber": "15888888880"
+   }
+  },
+  {
+   "name": "dup-email",
+   "body": {
+    "email": "u1@test.io",
+    "phonenumber": "15888888880"
+   }
+  },
+  {
+   "name": "own-again",
+   "body": {
+    "phonenumber": "15888888888",
+    "email": "164770707@qq.com"
+   }
+  }
+ ],
+ "PUT /system/user/profile/updatePwd": [
+  {
+   "name": "ok",
+   "body": {
+    "oldPassword": "Admin@12345",
+    "newPassword": "NewPass@123"
+   }
+  },
+  {
+   "name": "short",
+   "body": {
+    "oldPassword": "Admin@12345",
+    "newPassword": "123"
+   }
+  },
+  {
+   "name": "long",
+   "body": {
+    "oldPassword": "Admin@12345",
+    "newPassword": "aaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "default",
+   "body": {
+    "oldPassword": "Admin@12345",
+    "newPassword": "admin123"
+   }
+  },
+  {
+   "name": "wrong-old",
+   "body": {
+    "oldPassword": "nope",
+    "newPassword": "NewPass@123"
+   }
+  },
+  {
+   "name": "same",
+   "body": {
+    "oldPassword": "Admin@12345",
+    "newPassword": "Admin@12345"
+   }
+  },
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "no-old",
+   "body": {
+    "newPassword": "NewPass@123"
+   }
+  }
+ ],
+ "POST /system/user/profile/avatar": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "png",
+   "files": {
+    "avatarfile": "tests/fixtures/upload/avatar.png"
+   }
+  },
+  {
+   "name": "gif",
+   "files": {
+    "avatarfile": "tests/fixtures/upload/avatar.gif"
+   }
+  },
+  {
+   "name": "txt",
+   "files": {
+    "avatarfile": "tests/fixtures/upload/note.txt"
+   }
+  },
+  {
+   "name": "noext",
+   "files": {
+    "avatarfile": "tests/fixtures/upload/noext"
+   }
+  }
+ ],
+ "POST /monitor/logininfor/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "failed",
+   "query": "status=1"
+  },
+  {
+   "name": "by-user",
+   "query": "userName=admin&status=1"
+  },
+  {
+   "name": "by-ip",
+   "query": "ipaddr=127.0.0.1&status=1"
+  },
+  {
+   "name": "none",
+   "query": "userName=nobody"
+  }
+ ],
+ "DELETE /monitor/logininfor/{infoIds}": [
+  {
+   "name": "one",
+   "path": "/monitor/logininfor/1"
+  },
+  {
+   "name": "many",
+   "path": "/monitor/logininfor/2,3,4"
+  },
+  {
+   "name": "missing",
+   "path": "/monitor/logininfor/999"
+  },
+  {
+   "name": "not-a-number",
+   "path": "/monitor/logininfor/abc"
+  },
+  {
+   "name": "mixed",
+   "path": "/monitor/logininfor/1,abc"
+  }
+ ],
+ "DELETE /monitor/logininfor/clean": [
+  {
+   "name": "clean"
+  }
+ ],
+ "POST /monitor/operlog/export": [
+  {
+   "name": "all"
+  },
+  {
+   "name": "by-title",
+   "query": "title=%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86"
+  },
+  {
+   "name": "failed",
+   "query": "status=1"
+  },
+  {
+   "name": "none",
+   "query": "operName=nobody"
+  }
+ ],
+ "DELETE /monitor/operlog/{operIds}": [
+  {
+   "name": "one",
+   "path": "/monitor/operlog/1"
+  },
+  {
+   "name": "many",
+   "path": "/monitor/operlog/2,3,4"
+  },
+  {
+   "name": "missing",
+   "path": "/monitor/operlog/999"
+  },
+  {
+   "name": "not-a-number",
+   "path": "/monitor/operlog/abc"
+  }
+ ],
+ "DELETE /monitor/operlog/clean": [
+  {
+   "name": "clean"
+  }
+ ],
+ "DELETE /monitor/online/{tokenId}": [
+  {
+   "name": "missing",
+   "path": "/monitor/online/not-a-token"
+  }
+ ],
+ "DELETE /monitor/cache/clearCacheName/{cacheName}": [
+  {
+   "name": "dict",
+   "path": "/monitor/cache/clearCacheName/sys_dict:"
+  },
+  {
+   "name": "config",
+   "path": "/monitor/cache/clearCacheName/sys_config:"
+  },
+  {
+   "name": "none",
+   "path": "/monitor/cache/clearCacheName/nothing:"
+  }
+ ],
+ "DELETE /monitor/cache/clearCacheKey/{cacheKey}": [
+  {
+   "name": "missing",
+   "path": "/monitor/cache/clearCacheKey/sys_config:sys.index.skinName"
+  }
+ ],
+ "DELETE /monitor/cache/clearCacheAll": [
+  {
+   "name": "all"
+  }
+ ],
+ "POST /common/upload": [
+  {
+   "name": "txt",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  },
+  {
+   "name": "png-noext",
+   "files": {
+    "file": "tests/fixtures/upload/noext"
+   }
+  },
+  {
+   "name": "gif",
+   "files": {
+    "file": "tests/fixtures/upload/avatar.gif"
+   }
+  },
+  {
+   "name": "none"
+  },
+  {
+   "name": "plain-param",
+   "form": {
+    "file": "abc"
+   }
+  },
+  {
+   "name": "plain-part",
+   "plain_parts": {
+    "file": "abc"
+   }
+  },
+  {
+   "name": "other-part",
+   "files": {
+    "other": "tests/fixtures/upload/note.txt"
+   }
+  },
+  {
+   "name": "image-content-type",
+   "files": {
+    "file": "tests/fixtures/excel/user_import.xlsx"
+   }
+  }
+ ],
+ "POST /common/uploads": [
+  {
+   "name": "two",
+   "files_list": {
+    "files": [
+     "tests/fixtures/upload/note.txt",
+     "tests/fixtures/upload/avatar.png"
+    ]
+   }
+  },
+  {
+   "name": "one",
+   "files_list": {
+    "files": [
+     "tests/fixtures/upload/avatar.gif"
+    ]
+   }
+  },
+  {
+   "name": "xlsx-second",
+   "files_list": {
+    "files": [
+     "tests/fixtures/upload/note.txt",
+     "tests/fixtures/excel/user_import.xlsx"
+    ]
+   }
+  },
+  {
+   "name": "none"
+  },
+  {
+   "name": "plain-param",
+   "form": {
+    "files": "abc"
+   }
+  },
+  {
+   "name": "other-part",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /register": [
+  {
+   "name": "empty",
+   "body": {}
+  },
+  {
+   "name": "username-only",
+   "body": {
+    "username": "newuser",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "short-username",
+   "body": {
+    "username": "n",
+    "password": "123456",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "short-password",
+   "body": {
+    "username": "newuser",
+    "password": "123",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "long-username",
+   "body": {
+    "username": "nnnnnnnnnnnnnnnnnnnnn",
+    "password": "123456",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "taken",
+   "body": {
+    "username": "admin",
+    "password": "123456",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "wrong-captcha",
+   "body": {
+    "username": "newuser",
+    "password": "123456",
+    "uuid": "$captcha",
+    "code": "0000"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "null-code",
+   "body": {
+    "username": "newuser",
+    "password": "123456",
+    "uuid": "$captcha"
+   },
+   "captcha": "12a4"
+  },
+  {
+   "name": "ok",
+   "body": {
+    "username": "register-ok",
+    "password": "123456",
+    "uuid": "$captcha",
+    "code": "$captcha"
+   },
+   "captcha": "12a4"
+  }
+ ],
+ "POST /test/user/save": [
+  {
+   "name": "no-id",
+   "form": {
+    "username": "x"
+   }
+  },
+  {
+   "name": "new",
+   "form": {
+    "userId": "5",
+    "username": "five",
+    "password": "p"
+   }
+  },
+  {
+   "name": "again",
+   "form": {
+    "userId": "5",
+    "username": "five",
+    "password": "p"
+   }
+  },
+  {
+   "name": "bad-id",
+   "form": {
+    "userId": "abc"
+   }
+  }
+ ],
+ "PUT /test/user/update": [
+  {
+   "name": "no-id",
+   "body": {
+    "username": "x"
+   }
+  },
+  {
+   "name": "unknown",
+   "body": {
+    "userId": 9,
+    "username": "nine"
+   }
+  },
+  {
+   "name": "first",
+   "body": {
+    "userId": 1,
+    "username": "admin",
+    "password": "admin123",
+    "mobile": "15888888888"
+   }
+  },
+  {
+   "name": "second",
+   "body": {
+    "userId": 2,
+    "username": "ry",
+    "password": "admin123",
+    "mobile": "15666666666"
+   }
+  },
+  {
+   "name": "third",
+   "body": {
+    "userId": 5,
+    "username": "five",
+    "password": "p",
+    "mobile": null
+   }
+  }
+ ],
+ "DELETE /test/user/1": [
+  {
+   "name": "five",
+   "path": "/test/user/5"
+  },
+  {
+   "name": "five-again",
+   "path": "/test/user/5"
+  },
+  {
+   "name": "not-a-number",
+   "path": "/test/user/abc"
+  }
+ ],
+ "POST /iot/category": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "categoryName": "测试分类",
+    "parentId": 0,
+    "orderNum": 8,
+    "status": "0",
+    "remark": "比对用"
+   }
+  },
+  {
+   "name": "add-child",
+   "body": {
+    "categoryName": "插座",
+    "parentId": 1,
+    "orderNum": 1
+   }
+  },
+  {
+   "name": "add-no-name",
+   "body": {
+    "parentId": 0,
+    "orderNum": 9
+   }
+  }
+ ],
+ "PUT /iot/category": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "categoryId": 7,
+    "categoryName": "其他2",
+    "orderNum": 9,
+    "remark": "改"
+   }
+  },
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "categoryId": 999,
+    "categoryName": "无"
+   }
+  }
+ ],
+ "DELETE /iot/category/1": [
+  {},
+  {
+   "name": "empty",
+   "path": "/iot/category/7"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/category/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/category/6,7"
+  }
+ ],
+ "POST /iot/protocol": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "protocolCode": "MODBUS-RTU",
+    "protocolName": "modbus",
+    "protocolType": 1,
+    "protocolStatus": 1,
+    "jarSign": "x",
+    "protocolFileUrl": "/"
+   }
+  },
+  {
+   "name": "add-no-status",
+   "body": {
+    "protocolCode": "JSON2",
+    "protocolName": "json2"
+   }
+  }
+ ],
+ "PUT /iot/protocol": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "id": 1,
+    "protocolName": "JSON协议2"
+   }
+  },
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "id": 999,
+    "protocolName": "x"
+   }
+  }
+ ],
+ "DELETE /iot/protocol/1": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/protocol/999"
+  }
+ ],
+ "POST /iot/protocol/export": [
+  {},
+  {
+   "name": "status",
+   "query": "protocolStatus=1"
+  },
+  {
+   "name": "none",
+   "query": "protocolStatus=9"
+  }
+ ],
+ "POST /iot/authorize": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "productId": 41,
+    "authorizeCode": "ABCDEF0123456789ABCDEF0123456789",
+    "status": 1
+   }
+  }
+ ],
+ "PUT /iot/authorize": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "authorizeId": 1,
+    "deviceId": 108
+   }
+  }
+ ],
+ "POST /iot/authorize/addProductAuthorizeByNum": [
+  {
+   "name": "default"
+  },
+  {
+   "name": "no-num",
+   "body": {
+    "productId": 41
+   }
+  },
+  {
+   "name": "three",
+   "body": {
+    "productId": 41,
+    "createNum": 3
+   }
+  },
+  {
+   "name": "zero",
+   "body": {
+    "productId": 41,
+    "createNum": 0
+   }
+  }
+ ],
+ "DELETE /iot/authorize/1": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/authorize/999"
+  }
+ ],
+ "POST /iot/authorize/export": [
+  {},
+  {
+   "name": "product",
+   "query": "productId=41"
+  }
+ ],
+ "POST /iot/clientDetails": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "clientId": "qa_client",
+    "resourceIds": "speaker-service",
+    "clientSecret": "secret",
+    "scope": "read,write",
+    "authorizedGrantTypes": "password",
+    "webServerRedirectUri": "https://example.org/cb",
+    "accessTokenValidity": 3600,
+    "refreshTokenValidity": 7200,
+    "type": "1"
+   }
+  }
+ ],
+ "PUT /iot/clientDetails": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "clientId": "speaker",
+    "scope": "read"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "clientId": "nope",
+    "scope": "read"
+   }
+  }
+ ],
+ "DELETE /iot/clientDetails/1": [
+  {},
+  {
+   "name": "speaker",
+   "path": "/iot/clientDetails/speaker"
+  }
+ ],
+ "POST /iot/clientDetails/export": [
+  {},
+  {
+   "name": "type",
+   "query": "type=1"
+  }
+ ],
+ "POST /iot/product": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "productName": "测试产品",
+    "categoryId": 1,
+    "categoryName": "电工照明",
+    "status": 1,
+    "deviceType": 1,
+    "protocolCode": "JSON",
+    "transport": "MQTT",
+    "networkMethod": 1,
+    "vertificateMethod": 1,
+    "isAuthorize": 0,
+    "imgUrl": ""
+   }
+  },
+  {
+   "name": "add-credentials",
+   "body": {
+    "productName": "测试产品2",
+    "categoryId": 2,
+    "categoryName": "家居安防",
+    "mqttAccount": "acc",
+    "mqttPassword": "pw",
+    "mqttSecret": "K",
+    "status": 2,
+    "deviceType": 1
+   }
+  },
+  {
+   "name": "add-no-category",
+   "body": {
+    "productName": "测试产品3"
+   }
+  },
+  {
+   "name": "add-status-text",
+   "body": {
+    "productName": "测试产品4",
+    "categoryId": 1,
+    "categoryName": "电工照明",
+    "status": "abc"
+   }
+  }
+ ],
+ "PUT /iot/product": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "productId": 55,
+    "productName": "网关产品2",
+    "status": 1
+   }
+  },
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "productId": 999,
+    "productName": "x"
+   }
+  }
+ ],
+ "PUT /iot/product/status": [
+  {
+   "name": "default"
+  },
+  {
+   "name": "publish",
+   "body": {
+    "productId": 55,
+    "status": 2
+   }
+  },
+  {
+   "name": "unpublish",
+   "body": {
+    "productId": 41,
+    "status": 1
+   }
+  },
+  {
+   "name": "bad-value",
+   "body": {
+    "productId": 55,
+    "status": 5
+   }
+  },
+  {
+   "name": "video-no-models",
+   "body": {
+    "productId": 88,
+    "status": 2,
+    "deviceType": 3
+   }
+  },
+  {
+   "name": "no-models",
+   "body": {
+    "productId": 88,
+    "status": 2,
+    "deviceType": 1
+   }
+  },
+  {
+   "name": "none",
+   "body": {
+    "productId": 999,
+    "status": 2
+   }
+  },
+  {
+   "name": "no-device-type",
+   "body": {
+    "productId": 88,
+    "status": 2
+   }
+  }
+ ],
+ "DELETE /iot/product/1": [
+  {},
+  {
+   "name": "with-device",
+   "path": "/iot/product/88"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/product/999"
+  }
+ ],
+ "POST /iot/product/export": [
+  {},
+  {
+   "name": "name",
+   "query": "productName=%E5%BC%80%E5%85%B3"
+  }
+ ],
+ "POST /iot/template": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "templateName": "温度",
+    "identifier": "temp",
+    "type": 1,
+    "datatype": "decimal",
+    "unit": "℃",
+    "limitValue": "-20/120",
+    "isChart": 1,
+    "modelOrder": 1,
+    "specs": "{\"type\":\"decimal\",\"max\":120,\"min\":-20,\"step\":0.1,\"unit\":\"℃\"}"
+   }
+  },
+  {
+   "name": "add-reg-hex",
+   "body": {
+    "templateName": "寄存器H",
+    "regStr": "0020H",
+    "type": 1,
+    "datatype": "integer"
+   }
+  },
+  {
+   "name": "add-reg-dec",
+   "body": {
+    "templateName": "寄存器D",
+    "regStr": "32",
+    "type": 1,
+    "datatype": "integer"
+   }
+  },
+  {
+   "name": "add-reg-bad",
+   "body": {
+    "templateName": "寄存器X",
+    "regStr": "abc",
+    "type": 1,
+    "datatype": "integer"
+   }
+  },
+  {
+   "name": "add-repeat",
+   "body": {
+    "templateName": "重复",
+    "identifier": "temperature",
+    "type": 1,
+    "datatype": "decimal"
+   }
+  }
+ ],
+ "PUT /iot/template": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "templateId": 9999,
+    "templateName": "无"
+   }
+  },
+  {
+   "name": "edit-reg-hex",
+   "body": {
+    "templateId": 1,
+    "regStr": "0020H"
+   }
+  },
+  {
+   "name": "edit-reg-null",
+   "body": {
+    "templateId": 1,
+    "regStr": "null"
+   }
+  }
+ ],
+ "DELETE /iot/template/1": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/template/999"
+  }
+ ],
+ "POST /iot/template/export": [
+  {},
+  {
+   "name": "type",
+   "query": "type=1"
+  }
+ ],
+ "POST /iot/model": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "productId": 55,
+    "productName": "网关产品",
+    "modelName": "新属性",
+    "identifier": "new_prop",
+    "type": 1,
+    "datatype": "decimal",
+    "specs": "{\"type\":\"decimal\",\"max\":120,\"min\":-20,\"step\":0.1,\"unit\":\"℃\"}",
+    "isChart": 1,
+    "isHistory": 1,
+    "isReadonly": 1,
+    "modelOrder": 9
+   }
+  },
+  {
+   "name": "add-repeat",
+   "body": {
+    "productId": 41,
+    "modelName": "重复",
+    "identifier": "switch",
+    "type": 1,
+    "datatype": "bool"
+   }
+  },
+  {
+   "name": "add-no-product",
+   "body": {
+    "modelName": "无产品",
+    "identifier": "orphan",
+    "type": 1,
+    "datatype": "decimal"
+   }
+  }
+ ],
+ "PUT /iot/model": [
+  {
+   "name": "edit-valid",
+   "body": {
+    "modelId": 113,
+    "modelName": "设备开关2"
+   }
+  },
+  {
+   "name": "edit-repeat",
+   "body": {
+    "modelId": 125,
+    "identifier": "switch",
+    "type": 1,
+    "datatype": "bool"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "modelId": 999,
+    "modelName": "x",
+    "productId": 55
+   }
+  },
+  {
+   "name": "edit-move",
+   "body": {
+    "modelId": 113,
+    "productId": 55
+   }
+  }
+ ],
+ "DELETE /iot/model/1": [
+  {},
+  {
+   "name": "one",
+   "path": "/iot/model/113"
+  },
+  {
+   "name": "many",
+   "path": "/iot/model/113,125"
+  }
+ ],
+ "POST /iot/model/import": [
+  {
+   "name": "default"
+  },
+  {
+   "name": "three",
+   "body": {
+    "productId": 55,
+    "productName": "网关产品",
+    "templateIds": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "empty",
+   "body": {
+    "productId": 55,
+    "productName": "网关产品",
+    "templateIds": []
+   }
+  }
+ ],
+ "POST /iot/model/synchron": [
+  {
+   "name": "default"
+  },
+  {
+   "name": "one",
+   "body": {
+    "productIds": [
+     55
+    ],
+    "templateId": 1
+   }
+  },
+  {
+   "name": "empty",
+   "body": {
+    "productIds": [],
+    "templateId": 1
+   }
+  }
+ ],
+ "POST /iot/template/importData": [
+  {
+   "name": "no-slave",
+   "files": {
+    "file": "tests/fixtures/excel/things_model_import.xlsx"
+   }
+  },
+  {
+   "name": "points",
+   "form": {
+    "tempSlaveId": "1"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/things_model_import.xlsx"
+   }
+  },
+  {
+   "name": "not-excel",
+   "form": {
+    "tempSlaveId": "1"
+   },
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /iot/model/importData": [
+  {
+   "name": "no-slave",
+   "files": {
+    "file": "tests/fixtures/excel/things_model_import.xlsx"
+   }
+  },
+  {
+   "name": "points",
+   "form": {
+    "tempSlaveId": "1"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/things_model_import.xlsx"
+   }
+  },
+  {
+   "name": "slave-text",
+   "form": {
+    "tempSlaveId": "x"
+   },
+   "files": {
+    "file": "tests/fixtures/excel/things_model_import.xlsx"
+   }
+  },
+  {
+   "name": "not-excel",
+   "form": {
+    "tempSlaveId": "1"
+   },
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /iot/deviceUser": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "deviceId": 108,
+    "userId": 2,
+    "userName": "fastbee-t1",
+    "perms": "1,2,3"
+   }
+  },
+  {
+   "name": "add-dup",
+   "body": {
+    "deviceId": 109,
+    "userId": 3
+   }
+  },
+  {
+   "name": "add-other-user",
+   "body": {
+    "deviceId": 109,
+    "userId": 4,
+    "userName": "fastbee-u1"
+   }
+  },
+  {
+   "name": "add-text-id",
+   "body": {
+    "deviceId": "108",
+    "userId": "5",
+    "userName": "fastbee-u2"
+   }
+  }
+ ],
+ "PUT /iot/deviceUser": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "deviceId": 109,
+    "userId": 3,
+    "userName": "fastbee-t2x",
+    "perms": "1,2,3"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "deviceId": 108,
+    "userId": 9,
+    "userName": "x"
+   }
+  },
+  {
+   "name": "edit-owner",
+   "body": {
+    "deviceId": 109,
+    "userId": 1,
+    "isOwner": 0,
+    "remark": "r"
+   }
+  }
+ ],
+ "DELETE /iot/deviceUser": [
+  {
+   "name": "remove-blank",
+   "body": {}
+  },
+  {
+   "name": "remove-shared",
+   "body": {
+    "deviceId": 109,
+    "userId": 3
+   }
+  },
+  {
+   "name": "remove-owner",
+   "body": {
+    "deviceId": 109,
+    "userId": 1
+   }
+  },
+  {
+   "name": "remove-absent",
+   "body": {
+    "deviceId": 108,
+    "userId": 9
+   }
+  }
+ ],
+ "POST /iot/deviceUser/addDeviceUsers": [
+  {
+   "name": "blank",
+   "body": []
+  },
+  {
+   "name": "valid",
+   "body": [
+    {
+     "deviceId": 108,
+     "userId": 4,
+     "userName": "fastbee-u1"
+    },
+    {
+     "deviceId": 108,
+     "userId": 5,
+     "userName": "fastbee-u2"
+    }
+   ]
+  },
+  {
+   "name": "dup",
+   "body": [
+    {
+     "deviceId": 108,
+     "userId": 1,
+     "userName": "admin"
+    }
+   ]
+  },
+  {
+   "name": "mixed",
+   "body": [
+    {
+     "deviceId": 108,
+     "userId": 4,
+     "userName": "fastbee-u1"
+    },
+    {
+     "deviceId": 109,
+     "userId": 3,
+     "userName": "fastbee-t2"
+    }
+   ]
+  },
+  {
+   "name": "no-user",
+   "body": [
+    {
+     "deviceId": 108,
+     "userId": 6
+    }
+   ]
+  },
+  {
+   "name": "null-item",
+   "body": [
+    null
+   ]
+  }
+ ],
+ "GET /iot/deviceUser/list": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=109"
+  },
+  {
+   "name": "user",
+   "query": "deviceId=109&userId=3"
+  },
+  {
+   "name": "none",
+   "query": "deviceId=1&userId=1"
+  },
+  {
+   "name": "page",
+   "query": "deviceId=109&pageNum=1&pageSize=2"
+  },
+  {
+   "name": "text",
+   "query": "deviceId=x"
+  }
+ ],
+ "GET /iot/deviceUser/shareUser": [
+  {},
+  {
+   "name": "free",
+   "query": "deviceId=108&phonenumber=15888888881"
+  },
+  {
+   "name": "bound",
+   "query": "deviceId=109&phonenumber=15888888881"
+  }
+ ],
+ "GET /iot/deviceUser/1/1": [
+  {},
+  {
+   "name": "shared",
+   "path": "/iot/deviceUser/109/3"
+  }
+ ],
+ "POST /iot/group": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "groupName": "测试分组",
+    "groupOrder": 7,
+    "remark": "r"
+   }
+  }
+ ],
+ "PUT /iot/group": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "groupId": 2,
+    "groupName": "改名",
+    "groupOrder": 9
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "groupId": 999,
+    "groupName": "x"
+   }
+  }
+ ],
+ "PUT /iot/group/updateDeviceGroups": [
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "valid",
+   "body": {
+    "groupId": 2,
+    "deviceIds": [
+     108,
+     109
+    ]
+   }
+  },
+  {
+   "name": "empty",
+   "body": {
+    "groupId": 2,
+    "deviceIds": []
+   }
+  },
+  {
+   "name": "repeat",
+   "body": {
+    "groupId": 5,
+    "deviceIds": [
+     108,
+     108
+    ]
+   }
+  }
+ ],
+ "DELETE /iot/group/1": [
+  {},
+  {
+   "name": "many",
+   "path": "/iot/group/2,3"
+  },
+  {
+   "name": "none",
+   "path": "/iot/group/999"
+  }
+ ],
+ "POST /iot/group/export": [
+  {},
+  {
+   "name": "name",
+   "query": "groupName=%E6%B5%8B"
+  },
+  {
+   "name": "user",
+   "query": "userId=1"
+  }
+ ],
+ "GET /iot/group/list": [
+  {},
+  {
+   "name": "name",
+   "query": "groupName=%E6%B5%8B"
+  },
+  {
+   "name": "user",
+   "query": "userId=1"
+  },
+  {
+   "name": "other",
+   "query": "userId=2"
+  },
+  {
+   "name": "page",
+   "query": "pageNum=1&pageSize=2"
+  }
+ ],
+ "GET /iot/group/1": [
+  {},
+  {
+   "name": "none",
+   "path": "/iot/group/999"
+  }
+ ],
+ "POST /iot/deviceLog": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "property",
+   "body": {
+    "deviceId": 108,
+    "deviceName": "d",
+    "serialNumber": "D1ELV3A5TOJS",
+    "logType": 1,
+    "logValue": "23.5",
+    "identify": "temperature",
+    "modelName": "温度",
+    "isMonitor": 1
+   }
+  },
+  {
+   "name": "event",
+   "body": {
+    "deviceId": 109,
+    "deviceName": "d2",
+    "serialNumber": "D1PGLPG58KZ2",
+    "logType": 3,
+    "logValue": "1",
+    "identify": "switch",
+    "modelName": "开关"
+   }
+  },
+  {
+   "name": "online",
+   "body": {
+    "deviceId": 108,
+    "serialNumber": "D1ELV3A5TOJS",
+    "logType": 5
+   }
+  },
+  {
+   "name": "text-type",
+   "body": {
+    "deviceId": 108,
+    "serialNumber": "D1ELV3A5TOJS",
+    "logType": "x"
+   }
+  }
+ ],
+ "GET /iot/deviceLog/list": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=108"
+  },
+  {
+   "name": "type",
+   "query": "deviceId=108&logType=1"
+  },
+  {
+   "name": "monitor",
+   "query": "deviceId=108&isMonitor=1"
+  }
+ ],
+ "GET /iot/deviceLog/monitor": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=108"
+  }
+ ],
+ "GET /iot/device/list": [
+  {},
+  {
+   "name": "name",
+   "query": "deviceName=%E7%BD%91%E5%85%B3"
+  },
+  {
+   "name": "product",
+   "query": "productId=55"
+  },
+  {
+   "name": "status",
+   "query": "status=4"
+  },
+  {
+   "name": "page",
+   "query": "pageNum=1&pageSize=2"
+  },
+  {
+   "name": "none",
+   "query": "deviceId=999"
+  }
+ ],
+ "GET /iot/device/unAuthlist": [
+  {},
+  {
+   "name": "product",
+   "query": "productId=55"
+  }
+ ],
+ "GET /iot/device/listByGroup": [
+  {},
+  {
+   "name": "group",
+   "query": "groupId=2"
+  }
+ ],
+ "GET /iot/device/shortList": [
+  {},
+  {
+   "name": "product",
+   "query": "productId=55"
+  },
+  {
+   "name": "page",
+   "query": "pageNum=2&pageSize=1"
+  }
+ ],
+ "GET /iot/device/runningStatus": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=109"
+  },
+  {
+   "name": "slave",
+   "query": "deviceId=109&slaveId=1"
+  },
+  {
+   "name": "other",
+   "query": "deviceId=108"
+  },
+  {
+   "name": "none",
+   "query": "deviceId=999"
+  }
+ ],
+ "GET /iot/device/listThingsModel": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=109"
+  },
+  {
+   "name": "page",
+   "query": "deviceId=109&pageNum=1&pageSize=2"
+  },
+  {
+   "name": "page2",
+   "query": "deviceId=109&pageNum=2&pageSize=2"
+  },
+  {
+   "name": "last",
+   "query": "deviceId=109&pageNum=1&pageSize=100"
+  },
+  {
+   "name": "zero",
+   "query": "deviceId=109&pageSize=0"
+  },
+  {
+   "name": "zero-page",
+   "query": "deviceId=109&pageNum=0&pageSize=2"
+  },
+  {
+   "name": "over",
+   "query": "deviceId=109&pageNum=9&pageSize=2"
+  },
+  {
+   "name": "no-page",
+   "query": "deviceId=109"
+  },
+  {
+   "name": "name",
+   "query": "deviceId=109&modelName=%E6%A1%A3"
+  },
+  {
+   "name": "type",
+   "query": "deviceId=109&type=2"
+  },
+  {
+   "name": "monitor",
+   "query": "deviceId=109&isMonitor=1"
+  },
+  {
+   "name": "readonly",
+   "query": "deviceId=109&isReadonly=0"
+  },
+  {
+   "name": "other",
+   "query": "deviceId=108"
+  },
+  {
+   "name": "none",
+   "query": "deviceId=999"
+  },
+  {
+   "name": "text",
+   "query": "deviceId=x"
+  }
+ ],
+ "GET /iot/device/generator": [
+  {},
+  {
+   "name": "letter",
+   "query": "type=1"
+  },
+  {
+   "name": "hex",
+   "query": "type=3"
+  },
+  {
+   "name": "text",
+   "query": "type=x"
+  }
+ ],
+ "GET /iot/device/gwDevCount": [
+  {},
+  {
+   "name": "device",
+   "query": "gwDevCode=D1PGLPG58KZ2"
+  }
+ ],
+ "GET /iot/device/getMqttConnectData": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=109"
+  },
+  {
+   "name": "other",
+   "query": "deviceId=140"
+  },
+  {
+   "name": "none",
+   "query": "deviceId=999"
+  }
+ ],
+ "GET /iot/device/getDeviceBySerialNumber/1": [
+  {},
+  {
+   "name": "device",
+   "path": "/iot/device/getDeviceBySerialNumber/D1PGLPG58KZ2"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/device/getDeviceBySerialNumber/NOPE"
+  }
+ ],
+ "GET /iot/device/synchronization/1": [
+  {},
+  {
+   "name": "device",
+   "path": "/iot/device/synchronization/D1PGLPG58KZ2"
+  },
+  {
+   "name": "other",
+   "path": "/iot/device/synchronization/D1ELV3A5TOJS"
+  }
+ ],
+ "GET /iot/device/1": [
+  {},
+  {
+   "name": "device",
+   "path": "/iot/device/109"
+  },
+  {
+   "name": "other",
+   "path": "/iot/device/108"
+  }
+ ],
+ "POST /iot/device": [
+  {
+   "name": "add-blank",
+   "body": {}
+  },
+  {
+   "name": "add-valid",
+   "body": {
+    "deviceName": "新设备",
+    "productId": 55,
+    "serialNumber": "DNEWDEVICE001"
+   }
+  },
+  {
+   "name": "add-dup",
+   "body": {
+    "deviceName": "x",
+    "productId": 55,
+    "serialNumber": "D1PGLPG58KZ2"
+   }
+  },
+  {
+   "name": "add-other-product",
+   "body": {
+    "productId": 41,
+    "serialNumber": "DNEWDEVICE041"
+   }
+  },
+  {
+   "name": "add-no-name",
+   "body": {
+    "productId": 55,
+    "serialNumber": "DNEWDEVICE002"
+   }
+  },
+  {
+   "name": "add-bad-product",
+   "body": {
+    "productId": 999,
+    "serialNumber": "DNEWDEVICE003"
+   }
+  },
+  {
+   "name": "add-firmware",
+   "body": {
+    "deviceName": "带版本",
+    "productId": 55,
+    "serialNumber": "DNEWDEVICE004",
+    "firmwareVersion": 1.2,
+    "status": 1,
+    "locationWay": 3,
+    "longitude": 116.397,
+    "latitude": 39.908,
+    "summary": "s",
+    "deviceType": 1
+   }
+  }
+ ],
+ "PUT /iot/device": [
+  {
+   "name": "edit-blank",
+   "body": {}
+  },
+  {
+   "name": "edit-valid",
+   "body": {
+    "deviceId": 109,
+    "deviceName": "网关设备2",
+    "serialNumber": "D1PGLPG58KZ2",
+    "status": 4
+   }
+  },
+  {
+   "name": "edit-dup-number",
+   "body": {
+    "deviceId": 108,
+    "serialNumber": "D1PGLPG58KZ2"
+   }
+  },
+  {
+   "name": "edit-none",
+   "body": {
+    "deviceId": 999,
+    "serialNumber": "X"
+   }
+  },
+  {
+   "name": "edit-change-product",
+   "body": {
+    "deviceId": 108,
+    "serialNumber": "D1ELV3A5TOJS",
+    "productId": 55,
+    "status": 1
+   }
+  },
+  {
+   "name": "edit-missing-serial",
+   "body": {
+    "deviceId": 108
+   }
+  },
+  {
+   "name": "edit-no-status",
+   "body": {
+    "deviceId": 108,
+    "serialNumber": "D1ELV3A5TOJS",
+    "productId": 55
+   }
+  },
+  {
+   "name": "edit-text-id",
+   "body": {
+    "deviceId": "109",
+    "deviceName": "文本"
+   }
+  }
+ ],
+ "POST /iot/device/relateUser": [
+  {
+   "name": "blank",
+   "body": {}
+  },
+  {
+   "name": "no-device",
+   "body": {
+    "userId": 2
+   }
+  },
+  {
+   "name": "bad-user",
+   "body": {
+    "userId": 999,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "D1PGLPG58KZ2",
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "zero-user",
+   "body": {
+    "userId": 0,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "D1PGLPG58KZ2",
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "same-owner",
+   "body": {
+    "userId": 1,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "D1PGLPG58KZ2",
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "transfer",
+   "body": {
+    "userId": 2,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "D1PGLPG58KZ2",
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "add-auto",
+   "body": {
+    "userId": 2,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "DNEWSN000001",
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "add-auto-bad-product",
+   "body": {
+    "userId": 2,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "DNEWSN000002",
+      "productId": 999
+     }
+    ]
+   }
+  },
+  {
+   "name": "two",
+   "body": {
+    "userId": 3,
+    "deviceNumberAndProductIds": [
+     {
+      "deviceNumber": "D1ELV3A5TOJS",
+      "productId": 41
+     },
+     {
+      "deviceNumber": "D1PGLPG58KZ2",
+      "productId": 55
+     }
+    ]
+   }
+  }
+ ],
+ "PUT /iot/device/reset/1": [
+  {},
+  {
+   "name": "device",
+   "path": "/iot/device/reset/D1PGLPG58KZ2"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/device/reset/NOPE"
+  }
+ ],
+ "DELETE /iot/device/1": [
+  {},
+  {
+   "name": "one",
+   "path": "/iot/device/108"
+  },
+  {
+   "name": "many",
+   "path": "/iot/device/108,109"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/device/999"
+  }
+ ],
+ "POST /iot/device/export": [
+  {},
+  {
+   "name": "name",
+   "query": "deviceName=%E7%BD%91"
+  },
+  {
+   "name": "product",
+   "query": "productId=55"
+  }
+ ],
+ "GET /iot/job/list": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=108"
+  },
+  {
+   "name": "device-missing",
+   "query": "deviceId=999"
+  },
+  {
+   "name": "page",
+   "query": "deviceId=108&pageNum=1&pageSize=1"
+  },
+  {
+   "name": "name",
+   "query": "deviceId=108&jobName=P"
+  },
+  {
+   "name": "name-none",
+   "query": "deviceId=108&jobName=zzz"
+  },
+  {
+   "name": "group",
+   "query": "deviceId=108&jobGroup=DEFAULT"
+  },
+  {
+   "name": "group-none",
+   "query": "deviceId=108&jobGroup=zzz"
+  },
+  {
+   "name": "status",
+   "query": "deviceId=108&status=1"
+  },
+  {
+   "name": "status-none",
+   "query": "deviceId=108&status=0"
+  },
+  {
+   "name": "text-device",
+   "query": "deviceId=x"
+  },
+  {
+   "name": "zero-page",
+   "query": "deviceId=108&pageNum=0&pageSize=0"
+  }
+ ],
+ "POST /iot/job/export": [
+  {},
+  {
+   "name": "device",
+   "query": "deviceId=108"
+  }
+ ],
+ "POST /iot/job": [
+  {},
+  {
+   "name": "valid",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-misfire",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-status",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "misfire-0",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "0",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "misfire-1",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "1",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "misfire-2",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "2",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "misfire-9",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "9",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "misfire-blank",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "concurrent-0",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "0",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "paused",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "1",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-group",
+   "body": {
+    "jobName": "灯定时",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "group-other",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "G2",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "never-fires",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 0 30 2 ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "past-year",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 0 1 1 ? 2020",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "last-weekday",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 LW * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "bad-cron",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "bad",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "empty-cron",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-cron",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "explicit-id",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r",
+    "jobId": 50
+   }
+  },
+  {
+   "name": "id-zero",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r",
+    "jobId": 0
+   }
+  },
+  {
+   "name": "no-name",
+   "body": {
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-type",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r",
+    "jobId": "x"
+   }
+  },
+  {
+   "name": "text-type",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": "abc",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "float-type",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1.5,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "alert-job",
+   "body": {
+    "jobName": "告警",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 2,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"type\": 2, \"value\": \"1\", \"productId\": 96, \"productName\": \"★网关产品\"}]",
+    "remark": "r",
+    "productId": 96,
+    "productName": "★网关产品",
+    "alertTrigger": "{\"type\": 1}"
+   }
+  }
+ ],
+ "PUT /iot/job": [
+  {},
+  {
+   "name": "valid",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "bare",
+   "body": {
+    "jobId": 4,
+    "jobName": "P2",
+    "cronExpression": "0 0 8 * * ?"
+   }
+  },
+  {
+   "name": "no-status",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "bad-cron",
+   "body": {
+    "jobName": "灯定时",
+    "jobGroup": "DEFAULT",
+    "cronExpression": "bad",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobType": 1,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "deviceId": 108,
+    "actions": "[{\"id\": \"gear\", \"name\": \"运行档位\", \"type\": 2, \"value\": \"2\", \"deviceId\": 108, \"deviceName\": \"★温湿度开关\"}]",
+    "remark": "r",
+    "jobId": 4
+   }
+  },
+  {
+   "name": "no-cron",
+   "body": {
+    "jobId": 4
+   }
+  },
+  {
+   "name": "empty-cron",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "jobId": 999,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "change-group",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "G2"
+   }
+  },
+  {
+   "name": "never-fires",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 0 30 2 ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "misfire-9",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "9",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "paused",
+   "body": {
+    "jobId": 4,
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "1",
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "jobId": "x",
+    "jobName": "P",
+    "cronExpression": "0 0 8 * * ?",
+    "misfirePolicy": "3",
+    "concurrent": "1",
+    "status": "0",
+    "jobGroup": "DEFAULT"
+   }
+  }
+ ],
+ "PUT /iot/job/changeStatus": [
+  {},
+  {
+   "name": "pause",
+   "body": {
+    "jobId": 4,
+    "status": "1"
+   }
+  },
+  {
+   "name": "resume",
+   "body": {
+    "jobId": 4,
+    "status": "0"
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "jobId": 999,
+    "status": "1"
+   }
+  },
+  {
+   "name": "other",
+   "body": {
+    "jobId": 4,
+    "status": "x"
+   }
+  },
+  {
+   "name": "no-status",
+   "body": {
+    "jobId": 4
+   }
+  },
+  {
+   "name": "blank-status",
+   "body": {
+    "jobId": 4,
+    "status": ""
+   }
+  },
+  {
+   "name": "number-status",
+   "body": {
+    "jobId": 4,
+    "status": 1
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "status": "1"
+   }
+  }
+ ],
+ "PUT /iot/job/run": [
+  {},
+  {
+   "name": "seed",
+   "body": {
+    "jobId": 4
+   }
+  },
+  {
+   "name": "alert",
+   "body": {
+    "jobId": 5
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "jobId": 999
+   }
+  },
+  {
+   "name": "other-group",
+   "body": {
+    "jobId": 4,
+    "jobGroup": "OTHER"
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "jobGroup": "DEFAULT"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "jobId": "x"
+   }
+  }
+ ],
+ "DELETE /iot/job/1": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/job/999"
+  },
+  {
+   "name": "alert",
+   "path": "/iot/job/5"
+  },
+  {
+   "name": "seed-then-missing",
+   "path": "/iot/job/4,999"
+  }
+ ],
+ "GET /iot/job/1": [
+  {},
+  {
+   "name": "seed",
+   "path": "/iot/job/4"
+  },
+  {
+   "name": "alert",
+   "path": "/iot/job/5"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/job/999"
+  },
+  {
+   "name": "text",
+   "path": "/iot/job/x"
+  },
+  {
+   "name": "negative",
+   "path": "/iot/job/-1"
+  }
+ ],
+ "GET /iot/social/bind/{platform}": [
+  {},
+  {
+   "name": "qq",
+   "path": "/iot/social/bind/qq_open_web"
+  },
+  {
+   "name": "wechat",
+   "path": "/iot/social/bind/wechat_open_web"
+  },
+  {
+   "name": "by-name",
+   "path": "/iot/social/bind/QQ_OPEN_WEB"
+  },
+  {
+   "name": "bad",
+   "path": "/iot/social/bind/alipay"
+  },
+  {
+   "name": "empty",
+   "path": "/iot/social/bind/ "
+  }
+ ],
+ "GET /iot/social/bindId/{bindId}": [
+  {},
+  {
+   "name": "absent",
+   "path": "/iot/social/bindId/none"
+  },
+  {
+   "name": "text",
+   "path": "/iot/social/bindId/x"
+  }
+ ],
+ "GET /iot/social/unbind/{socialUserId}": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/social/unbind/999"
+  },
+  {
+   "name": "text",
+   "path": "/iot/social/unbind/x"
+  }
+ ],
+ "GET /iot/runtime/runState": [
+  {},
+  {
+   "name": "device",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=55&type=1"
+  },
+  {
+   "name": "functions",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=55&type=2"
+  },
+  {
+   "name": "slave",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=55&type=1&slaveId=1"
+  },
+  {
+   "name": "no-product",
+   "query": "serialNumber=D1PGLPG58KZ2&type=1"
+  },
+  {
+   "name": "missing-product",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=999&type=1"
+  },
+  {
+   "name": "text-type",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=55&type=x"
+  },
+  {
+   "name": "big-type",
+   "query": "serialNumber=D1PGLPG58KZ2&productId=55&type=9"
+  }
+ ],
+ "GET /iot/runtime/funcLog": [
+  {},
+  {
+   "name": "device",
+   "query": "serialNumber=D1PGLPG58KZ2"
+  },
+  {
+   "name": "none",
+   "query": "serialNumber=NOPE"
+  },
+  {
+   "name": "page",
+   "query": "serialNumber=D1PGLPG58KZ2&pageNum=1&pageSize=1"
+  }
+ ],
+ "GET /iot/runtime/fun/get": [
+  {},
+  {
+   "name": "both",
+   "query": "serialNumber=D1PGLPG58KZ2&messageId=m1"
+  },
+  {
+   "name": "no-serial",
+   "query": "messageId=m1"
+  },
+  {
+   "name": "no-message",
+   "query": "serialNumber=D1PGLPG58KZ2"
+  }
+ ],
+ "POST /iot/runtime/service/invoke": [
+  {},
+  {
+   "name": "valid",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": true
+   }
+  },
+  {
+   "name": "mqtt-shadow-false",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": false
+   }
+  },
+  {
+   "name": "no-serial",
+   "body": {
+    "productId": 55,
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": true
+   }
+  },
+  {
+   "name": "no-identifier",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": true
+   }
+  },
+  {
+   "name": "no-type",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "isShadow": true
+   }
+  },
+  {
+   "name": "no-shadow",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2
+   }
+  },
+  {
+   "name": "no-product",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "identifier": "gear",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": true
+   }
+  },
+  {
+   "name": "no-command",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "gear",
+    "type": 2,
+    "isShadow": true
+   }
+  },
+  {
+   "name": "missing-identifier",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "productId": 55,
+    "identifier": "zzz",
+    "remoteCommand": {
+     "gear": "1"
+    },
+    "type": 2,
+    "isShadow": true
+   }
+  }
+ ],
+ "POST /iot/event": [
+  {
+   "name": "valid",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": 3,
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "minimal",
+   "body": {
+    "identify": "x",
+    "logType": 3,
+    "logValue": "v",
+    "serialNumber": "D1ELV3A5TOJS"
+   }
+  },
+  {
+   "name": "no-identify",
+   "body": {
+    "logType": 3,
+    "logValue": "v"
+   }
+  },
+  {
+   "name": "text-device",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": 3,
+    "logValue": "1",
+    "deviceId": "x",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-logtype",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": "abc",
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "no-type",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r"
+   }
+  }
+ ],
+ "PUT /iot/event": [
+  {},
+  {
+   "name": "missing",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": 3,
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r",
+    "logId": 999
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": 3,
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "identify": "door_open",
+    "modelName": "开门事件",
+    "logType": 3,
+    "logValue": "1",
+    "deviceId": 108,
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "isMonitor": 1,
+    "mode": 2,
+    "userId": 1,
+    "userName": "admin",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "remark": "r",
+    "logId": "x"
+   }
+  }
+ ],
+ "POST /iot/event/export": [
+  {},
+  {
+   "name": "device",
+   "query": "serialNumber=D1ELV3A5TOJS"
+  },
+  {
+   "name": "text-page",
+   "query": "pageNum=x"
+  }
+ ],
+ "DELETE /iot/event/1": [
+  {
+   "name": "missing",
+   "path": "/iot/event/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/event/1,2,3"
+  }
+ ],
+ "POST /iot/log": [
+  {
+   "name": "valid",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r"
+   }
+  },
+  {
+   "name": "minimal",
+   "body": {
+    "identify": "gear",
+    "funType": 1,
+    "funValue": "1",
+    "serialNumber": "D1ELV3A5TOJS"
+   }
+  },
+  {
+   "name": "no-funtype",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-funtype",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": "abc",
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-result",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": "x",
+    "remark": "r"
+   }
+  },
+  {
+   "name": "reply-time",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r",
+    "replyTime": "2026-01-02 03:04:05"
+   }
+  }
+ ],
+ "PUT /iot/log": [
+  {},
+  {
+   "name": "missing",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r",
+    "id": 999
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "identify": "gear",
+    "prefixIdentify": "gear",
+    "modelName": "运行档位",
+    "funType": 1,
+    "funValue": "2",
+    "showValue": "2",
+    "messageId": "922900000000000001",
+    "deviceName": "★温湿度开关",
+    "serialNumber": "D1ELV3A5TOJS",
+    "mode": 2,
+    "userId": 1,
+    "resultMsg": "指令下发成功",
+    "resultCode": 203,
+    "remark": "r",
+    "id": "x"
+   }
+  }
+ ],
+ "POST /iot/log/export": [
+  {},
+  {
+   "name": "device",
+   "query": "serialNumber=D1ELV3A5TOJS"
+  },
+  {
+   "name": "funtime",
+   "query": "funType=2"
+  }
+ ],
+ "DELETE /iot/log/1": [
+  {
+   "name": "missing",
+   "path": "/iot/log/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/log/1,2,3"
+  }
+ ],
+ "POST /iot/news": [
+  {
+   "name": "valid",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "script-content",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p onclick=\"x()\">a<script>b</script></p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "no-title",
+   "body": {
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "no-category",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "text-category",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": "x",
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "text-status",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": "y",
+    "author": "admin"
+   }
+  },
+  {
+   "name": "bad-category",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 999,
+    "status": 1,
+    "author": "admin"
+   }
+  }
+ ],
+ "PUT /iot/news": [
+  {
+   "name": "valid",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin",
+    "newsId": 1
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin",
+    "newsId": 999
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin"
+   }
+  },
+  {
+   "name": "text-id",
+   "body": {
+    "title": "复刻进度",
+    "content": "<p>物联网第一批完成</p>",
+    "imgUrl": "/profile/news/1.png",
+    "isTop": 1,
+    "isBanner": 0,
+    "categoryId": 1,
+    "status": 1,
+    "author": "admin",
+    "newsId": "x"
+   }
+  }
+ ],
+ "POST /iot/news/export": [
+  {},
+  {
+   "name": "category",
+   "query": "categoryId=1"
+  },
+  {
+   "name": "status",
+   "query": "status=1"
+  }
+ ],
+ "DELETE /iot/news/{newsIds}": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/news/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/news/1,2"
+  }
+ ],
+ "POST /iot/newsCategory": [
+  {
+   "name": "valid",
+   "body": {
+    "categoryName": "测试分类",
+    "orderNum": 5
+   }
+  },
+  {
+   "name": "no-name",
+   "body": {
+    "orderNum": 1
+   }
+  },
+  {
+   "name": "text-order",
+   "body": {
+    "categoryName": "x",
+    "orderNum": "abc"
+   }
+  }
+ ],
+ "PUT /iot/newsCategory": [
+  {
+   "name": "valid",
+   "body": {
+    "categoryId": 1,
+    "categoryName": "新闻资讯",
+    "orderNum": 1
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "categoryId": 999,
+    "categoryName": "x"
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "categoryName": "x"
+   }
+  }
+ ],
+ "POST /iot/newsCategory/export": [
+  {},
+  {
+   "name": "name",
+   "query": "categoryName=新闻"
+  }
+ ],
+ "DELETE /iot/newsCategory/{categoryIds}": [
+  {},
+  {
+   "name": "holds-news",
+   "path": "/iot/newsCategory/1"
+  },
+  {
+   "name": "missing",
+   "path": "/iot/newsCategory/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/newsCategory/1,2"
+  }
+ ],
+ "POST /iot/script": [
+  {
+   "name": "valid",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy",
+    "scriptType": "script",
+    "scriptPurpose": 3,
+    "enable": 1
+   }
+  },
+  {
+   "name": "empty-data",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "",
+    "scriptLanguage": "groovy",
+    "scriptType": "script",
+    "scriptPurpose": 3,
+    "enable": 1
+   }
+  },
+  {
+   "name": "no-language",
+   "body": {
+    "scriptName": "x",
+    "scriptData": "return 1"
+   }
+  },
+  {
+   "name": "bad-language",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "js",
+    "scriptType": "script",
+    "scriptPurpose": 3,
+    "enable": 1
+   }
+  },
+  {
+   "name": "no-type",
+   "body": {
+    "scriptName": "x",
+    "scriptData": "return 1",
+    "scriptLanguage": "groovy",
+    "scriptPurpose": 1
+   }
+  },
+  {
+   "name": "bad-type",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy",
+    "scriptType": "quantum",
+    "scriptPurpose": 3,
+    "enable": 1
+   }
+  },
+  {
+   "name": "no-purpose",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy",
+    "scriptType": "script",
+    "enable": 1
+   }
+  },
+  {
+   "name": "enable-null",
+   "body": {
+    "scriptName": "加法脚本",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy",
+    "scriptType": "script",
+    "scriptPurpose": 3
+   }
+  }
+ ],
+ "PUT /iot/script": [
+  {
+   "name": "seed",
+   "body": {
+    "scriptId": "D1782337038486474752",
+    "scriptName": "消息转发规则",
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy",
+    "scriptPurpose": 3
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "scriptId": "D999",
+    "scriptData": "return 1",
+    "scriptLanguage": "groovy"
+   }
+  },
+  {
+   "name": "no-id",
+   "body": {
+    "scriptName": "x",
+    "scriptData": "return 1",
+    "scriptLanguage": "groovy"
+   }
+  }
+ ],
+ "POST /iot/script/export": [
+  {},
+  {
+   "name": "name",
+   "query": "scriptName=消息"
+  }
+ ],
+ "POST /iot/script/validate": [
+  {
+   "name": "valid",
+   "body": {
+    "scriptData": "return payload.size()",
+    "scriptLanguage": "groovy"
+   }
+  },
+  {
+   "name": "empty",
+   "body": {
+    "scriptData": "",
+    "scriptLanguage": "groovy"
+   }
+  },
+  {
+   "name": "wrong-language",
+   "body": {
+    "scriptData": "return 1",
+    "scriptLanguage": "js"
+   }
+  },
+  {
+   "name": "no-language",
+   "body": {
+    "scriptData": "return 1"
+   }
+  },
+  {
+   "name": "dangerous",
+   "body": {
+    "scriptData": "System.exit(1)",
+    "scriptLanguage": "groovy"
+   }
+  },
+  {
+   "name": "blank",
+   "body": {
+    "scriptData": "   ",
+    "scriptLanguage": "groovy"
+   }
+  }
+ ],
+ "DELETE /iot/script/{scriptIds}": [
+  {},
+  {
+   "name": "missing",
+   "path": "/iot/script/D999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/script/D1,D2"
+  }
+ ],
+ "POST /iot/scene": [
+  {
+   "name": "valid",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "timing-trigger",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 2,
+      "scriptPurpose": 2,
+      "id": null,
+      "value": null,
+      "cronExpression": "0 0 8 * * ?",
+      "isAdvance": null
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-triggers",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "no-actions",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": []
+   }
+  },
+  {
+   "name": "when-mode",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 2,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "and-cond",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 2,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "delay-over",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 200,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "text-enable",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": "x",
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "timing-bad-cron",
+   "body": {
+    "sceneName": "高温开档",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 2,
+      "scriptPurpose": 2,
+      "id": null,
+      "value": null,
+      "cronExpression": "bad",
+      "isAdvance": null
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  }
+ ],
+ "PUT /iot/scene": [
+  {
+   "name": "seed",
+   "body": {
+    "sceneId": 3,
+    "sceneName": "改名场景",
+    "cond": 1,
+    "executeMode": 1,
+    "silentPeriod": 0,
+    "executeDelay": 0,
+    "enable": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "sceneId": 999,
+    "sceneName": "x",
+    "cond": 1,
+    "executeMode": 1,
+    "triggers": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 2,
+      "id": "device_temperature",
+      "value": "30",
+      "operator": ">",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ],
+    "actions": [
+     {
+      "type": 1,
+      "source": 1,
+      "scriptPurpose": 3,
+      "id": "gear",
+      "value": "2",
+      "operator": "=",
+      "deviceNums": [
+       "D1PGLPG58KZ2"
+      ],
+      "productId": 55
+     }
+    ]
+   }
+  }
+ ],
+ "PUT /iot/scene/updateStatus": [
+  {},
+  {
+   "name": "enable",
+   "body": {
+    "sceneId": 3,
+    "enable": 1
+   }
+  },
+  {
+   "name": "disable",
+   "body": {
+    "sceneId": 3,
+    "enable": 0
+   }
+  },
+  {
+   "name": "missing",
+   "body": {
+    "sceneId": 999,
+    "enable": 1
+   }
+  }
+ ],
+ "POST /iot/scene/export": [
+  {},
+  {
+   "name": "name",
+   "query": "sceneName=场景"
+  }
+ ],
+ "DELETE /iot/scene/{sceneIds}": [
+  {
+   "name": "missing",
+   "path": "/iot/scene/999"
+  },
+  {
+   "name": "many",
+   "path": "/iot/scene/1,2"
+  }
+ ],
+ "POST /data/center/deviceHistory": [
+  {},
+  {
+   "name": "device-identifiers",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "deviceId": 109,
+    "identifierList": [
+     {
+      "identifier": "gear",
+      "type": 2
+     }
+    ],
+    "beginTime": "2026-01-01 00:00:00",
+    "endTime": "2026-12-31 23:59:59"
+   }
+  },
+  {
+   "name": "no-identifiers",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "deviceId": 109,
+    "beginTime": "2026-01-01 00:00:00",
+    "endTime": "2026-12-31 23:59:59"
+   }
+  },
+  {
+   "name": "missing-device",
+   "body": {
+    "serialNumber": "NOPE",
+    "deviceId": 999,
+    "beginTime": "2026-01-01 00:00:00",
+    "endTime": "2026-12-31 23:59:59"
+   }
+  },
+  {
+   "name": "no-serial",
+   "body": {
+    "deviceId": 109
+   }
+  },
+  {
+   "name": "text-time",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "deviceId": 109,
+    "identifierList": [
+     {
+      "identifier": "gear",
+      "type": 2
+     }
+    ],
+    "beginTime": "x",
+    "endTime": "y"
+   }
+  },
+  {
+   "name": "text-type",
+   "body": {
+    "serialNumber": "D1PGLPG58KZ2",
+    "deviceId": 109,
+    "identifierList": [
+     {
+      "identifier": "gear",
+      "type": "abc"
+     }
+    ]
+   }
+  }
+ ],
+ "GET /data/center/countThingsModelInvoke": [
+  {},
+  {
+   "name": "device",
+   "query": "serialNumber=D1PGLPG58KZ2"
+  },
+  {
+   "name": "no-serial",
+   "query": ""
+  },
+  {
+   "name": "times",
+   "query": "serialNumber=D1PGLPG58KZ2&beginTime=2026-01-01 00:00:00&endTime=2026-12-31 23:59:59"
+  },
+  {
+   "name": "text-time",
+   "query": "serialNumber=D1PGLPG58KZ2&beginTime=x"
+  }
+ ],
+ "GET /bashBoard/stats": [
+  {}
+ ],
+ "GET /bashBoard/metrics": [
+  {}
+ ]
+}

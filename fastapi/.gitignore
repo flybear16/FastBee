@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.class
+*.egg-info/
+dist/
+build/
+.run/
+# log4j2 log path of the Java oracle when it is started from this directory
+D:/
+.v2c/
