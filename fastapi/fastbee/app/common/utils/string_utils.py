@@ -69,6 +69,31 @@ def isNotBlank(value: str | None) -> bool:
     return not isBlank(value)
 
 
+ASTERISK = "*"
+
+
+def hide(value: str | None, startInclude: int, endExclude: int) -> str | None:  # noqa: N802, A002
+    """StringUtils.hide: the characters between the two indexes replaced with asterisks.  An empty
+    (trim) value, a start past the end, or a start after the end answers null."""
+    if isEmpty(value):
+        return None
+    strLength = len(value)
+    if startInclude > strLength:
+        return None
+    if endExclude > strLength:
+        endExclude = strLength
+    if startInclude > endExclude:
+        # 如果起始位置大于结束位置，不替换
+        return None
+    chars = []
+    for i in range(strLength):
+        if startInclude <= i < endExclude:
+            chars.append(ASTERISK)
+        else:
+            chars.append(value[i])
+    return "".join(chars)
+
+
 def substring(value: str | None, start: int, end: int) -> str:
     if value is None:
         return ""

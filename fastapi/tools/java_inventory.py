@@ -58,18 +58,20 @@ def unescape(body: str) -> str:
     return _ESC_RE.sub(repl, body)
 
 
-def value(node):
+def value(node, constants: dict[str, str] | None = None):
     kind = node.type
     if kind == "string_literal":
         return unescape(text(node)[1:-1])
     if kind == "element_value_array_initializer":
-        return [value(child) for child in node.children if child.type not in ("{", "}", ",")]
+        return [value(child, constants) for child in node.children if child.type not in ("{", "}", ",")]
     if kind == "annotation":
-        return annotation(node)
+        return annotation(node, constants)
+    if kind == "identifier" and constants and text(node) in constants:
+        return constants[text(node)]  # a constant's name: javac inlines its value
     return text(node)
 
 
-def annotation(node) -> dict:
+def annotation(node, constants: dict[str, str] | None = None) -> dict:
     out = {"name": text(node.child_by_field_name("name"))}
     args = next((c for c in node.children if c.type == "annotation_argument_list"), None)
     if args is None:
@@ -77,9 +79,9 @@ def annotation(node) -> dict:
     named, bare = {}, []
     for child in args.children:
         if child.type == "element_value_pair":
-            named[text(child.child_by_field_name("key"))] = value(child.child_by_field_name("value"))
+            named[text(child.child_by_field_name("key"))] = value(child.child_by_field_name("value"), constants)
         elif child.type not in ("(", ")", ","):
-            bare.append(value(child))
+            bare.append(value(child, constants))
     if named:  # a "name" argument names the request parameter; "name" itself stays the annotation's
         out.update({key: item for key, item in named.items() if key != "name"})
         if "name" in named:
@@ -89,14 +91,14 @@ def annotation(node) -> dict:
     return out
 
 
-def annotations(decl) -> list[dict]:
+def annotations(decl, constants: dict[str, str] | None = None) -> list[dict]:
     found = []
     for child in decl.children:
         if child.type == "modifiers":
             found += [c for c in child.children if c.type in ("annotation", "marker_annotation")]
         elif child.type in ("annotation", "marker_annotation"):
             found.append(child)
-    return [annotation(a) for a in found]
+    return [annotation(a, constants) for a in found]
 
 
 def mapping(ann: dict) -> dict | None:
@@ -128,13 +130,13 @@ def join_path(prefix: str, suffix: str) -> str:
     return (prefix + suffix) or "/"
 
 
-def parameters(method) -> list[dict]:
+def parameters(method, constants: dict[str, str] | None = None) -> list[dict]:
     plist = method.child_by_field_name("parameters")
     out = []
     for param in plist.children:
         if param.type not in ("formal_parameter", "spread_parameter"):
             continue
-        anns = annotations(param)
+        anns = annotations(param, constants)
         type_text = text(param.child_by_field_name("type"))
         name_node = param.child_by_field_name("name")
         if name_node is None:  # spread parameter: String... names
@@ -184,13 +186,18 @@ def package_and_types(parser: Parser, path: Path) -> tuple[str, list[str]]:
 
 class Scope:
     """What a controller's file lets javac resolve a simple type name to: its package, its
-    single-type imports and its star imports."""
+    single-type imports and its star imports; and the ``static final String`` constants it
+    declares, whose names an annotation may stand written for."""
 
     def __init__(self, path: Path, package: str):
         source = path.read_text(encoding="utf-8")
         self.package = package
         self.imports = {name: f"{prefix}.{name}" for prefix, name in re.findall(r"^import\s+([\w.]+)\.(\w+);\s*$", source, re.M)}
         self.stars = frozenset(re.findall(r"^import\s+([\w.]+)\.\*;\s*$", source, re.M))
+        self.constants = {
+            name: unescape(literal[1:-1])
+            for name, literal in re.findall(r"\bstatic\s+final\s+String\s+(\w+)\s*=\s*(\"(?:[^\"\\]|\\.)*\")\s*;", source)
+        }
 
     def qualify(self, java_type: str, by_simple: dict[str, list[str]]) -> str:
         """The type with every simple name that names more than one class in the source tree
@@ -215,7 +222,7 @@ class Scope:
 
 
 def handler_record(root: Path, path: Path, module: str, fqcn: str, class_mapping: dict, method, scope: Scope, by_simple: dict[str, list[str]]) -> dict | None:
-    anns = annotations(method)
+    anns = annotations(method, scope.constants)
     mappings = [m for m in (mapping(a) for a in anns) if m]
     if not mappings:
         return None
@@ -223,7 +230,7 @@ def handler_record(root: Path, path: Path, module: str, fqcn: str, class_mapping
     class_paths = class_mapping["paths"] or [""]
     paths = [join_path(cp, p) for cp in class_paths for p in (level["paths"] or [""])]
     methods = level["methods"] or (class_mapping["methods"] or [])
-    params = parameters(method)
+    params = parameters(method, scope.constants)
     for param in params:  # a simple name shared by classes (ThingsModel) becomes the class this file imports
         param["java_type"] = scope.qualify(param["java_type"], by_simple)
     ret = text(method.child_by_field_name("type"))
@@ -308,7 +315,8 @@ def main() -> None:
             if not any(a["name"] in CONTROLLERS for a in annotations(node)):
                 continue
             controllers += 1
-            class_anns = annotations(node)
+            scope = Scope(path, package)
+            class_anns = annotations(node, scope.constants)
             class_mapping = next((m for m in (mapping(a) for a in class_anns) if m), None)
             if class_mapping is None:
                 class_mapping = {"paths": [""], "methods": [], "consumes": None, "produces": None, "annotations": class_anns}
@@ -316,7 +324,6 @@ def main() -> None:
                 class_mapping = {**class_mapping, "annotations": class_anns}
             fqcn = f"{package}.{text(node.child_by_field_name('name'))}"
             module = module_of(path, root)
-            scope = Scope(path, package)
             body = node.child_by_field_name("body")
             for member in body.children if body else []:
                 if member.type != "method_declaration":

@@ -72,6 +72,14 @@ BEAN_PACKAGES = ("domain", "entity", "vo", "dto", "model", "bo", "mq")
 OUTSIDE_BEANS = {
     "UserEntity": "com.fastbee.web.controller.tool.UserEntity",
     "Direct": "com.fastbee.sip.enums.Direct",  # the @PathVariable enum of /sip/ptz
+    "DeCodeBo": "com.fastbee.common.core.iot.response.DeCodeBo",  # the /iot/tool/decode query bean
+    # the wechat bodies and results live under com.fastbee.common.wechat, no bean package
+    "WeChatLoginBody": "com.fastbee.common.wechat.WeChatLoginBody",
+    "WeChatLoginResult": "com.fastbee.common.wechat.WeChatLoginResult",
+    "WeChatAppResult": "com.fastbee.common.wechat.WeChatAppResult",
+    "WeChatMiniProgramResult": "com.fastbee.common.wechat.WeChatMiniProgramResult",
+    "WeChatPhoneInfo": "com.fastbee.common.wechat.WeChatPhoneInfo",
+    "WeChatUserInfo": "com.fastbee.common.wechat.WeChatUserInfo",
 }
 _index: dict[str, type] | None = None
 

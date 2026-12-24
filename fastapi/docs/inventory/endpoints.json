@@ -14158,7 +14158,7 @@
     "annotations": [
      {
       "name": "RequestHeader",
-      "value": "MQTT_CALLBACK_TOKEN_HEADER",
+      "value": "X-FastBee-Callback-Token",
       "required": "false"
      }
     ],
@@ -14269,7 +14269,7 @@
     "annotations": [
      {
       "name": "RequestHeader",
-      "value": "MQTT_CALLBACK_TOKEN_HEADER",
+      "value": "X-FastBee-Callback-Token",
       "required": "false"
      }
     ],
@@ -14343,7 +14343,7 @@
     "annotations": [
      {
       "name": "RequestHeader",
-      "value": "MQTT_WEBHOOK_TOKEN_HEADER",
+      "value": "X-FastBee-Webhook-Token",
       "required": "false"
      }
     ],
@@ -14416,7 +14416,7 @@
     "annotations": [
      {
       "name": "RequestHeader",
-      "value": "MQTT_WEBHOOK_TOKEN_HEADER",
+      "value": "X-FastBee-Webhook-Token",
       "required": "false"
      }
     ],

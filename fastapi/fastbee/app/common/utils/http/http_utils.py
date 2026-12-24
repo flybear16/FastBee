@@ -38,3 +38,20 @@ def sendGet(url: str, param: str = "", contentType: str = UTF8) -> str:
     except (httpx.HTTPError, OSError, LookupError, ValueError) as error:
         log.error("调用HttpUtils.sendGet IOException, url=%s,param=%s", url, param, exc_info=error)
     return "".join(result)
+
+
+def sendPost(url: str, param: str, contentType: str = "application/x-www-form-urlencoded") -> str:
+    """POST the param as the body, content-type as Java's two-arg sendPost defaults it; the body
+    is read in UTF-8 and its lines are joined without the line ends."""
+    result: list[str] = []
+    try:
+        log.info("sendPost - %s", url)
+        headers = {**_HEADERS, "Accept-Charset": "utf-8", "Content-Type": contentType}
+        with httpx.Client(trust_env=False, timeout=None, follow_redirects=True) as client:
+            response = client.post(url, headers=headers, content=param.encode("utf-8"))
+        if response.status_code < 400:  # getInputStream() throws IOException for an error status
+            result = _LINE_END.split(response.content.decode(UTF8, errors="replace"))
+        log.info("recv - %s", "".join(result))
+    except (httpx.HTTPError, OSError, LookupError, ValueError) as error:
+        log.error("调用HttpUtils.sendPost IOException, url=%s,param=%s", url, param, exc_info=error)
+    return "".join(result)

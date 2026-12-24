@@ -6,12 +6,24 @@
 
 ## 现状
 
-- 427 个接口中，382 个已移植并通过比对：验证码、登录、`getInfo`、`getRouters`（另有登出），通知公告的 5 个接口，参数配置、字典类型、字典数据、翻译导入导出的 25 个接口，部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个接口，监控的 19 个接口，通用的 12 个接口，NTP 接口，物联网的产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4 个接口，设备的 20 个、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3 个接口（MQTT 客户端管理的 2 个留待运行时），新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2 个接口，定时任务 8、调度日志 5 个接口，代码生成的 13 个接口，视频 49 个接口（监控设备与通道、SIP 配置、流媒体服务器、播放器、云台、ZLMediaKit 回调）。Quartz 的 cron 表达式解析与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 quartz-2.3.2 的 jar 逐条核验。`/profile/**` 下的静态文件（头像、图片、上传的文件）按 Spring MVC 的 `ResourceHttpRequestHandler` 回答：媒体类型来自 Spring Boot 自己的映射表，条件请求和字节范围与 Java 版一致（`fastbee/web/resources.py`）。通知公告的新增和修改走移植过来的 OWASP 富文本净化器。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它，导出文件按单元格与 Java 的比较。
+- 427 个接口全部移植并通过比对，没有桩：验证码、登录、`getInfo`、`getRouters`（另有登出），通知公告的 5 个接口，参数配置、字典类型、字典数据、翻译导入导出的 25 个接口，部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个接口，监控的 19 个接口，通用的 12 个接口，NTP 接口，物联网的产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4 个接口，设备的 20 个、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3、MQTT 客户端管理 2 个接口，新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2 个接口，定时任务 8、调度日志 5 个接口，代码生成的 13 个接口，视频 49 个接口（监控设备与通道、SIP 配置、流媒体服务器、播放器、云台、ZLMediaKit 回调），应用端 32 个接口（语言、偏好、三方平台、三方登录、微信），工具 12 个接口（注册、用户选择列表、MQTT 认证与事件回调、上传下载、SDK 生成、话题与指令编解码）。其中 MQTT 客户端列表（`/iot/mqtt/clients`、`/iot/mqtt/client/out`）的 HTTP 层已移植，列表的内容要等运行时的内嵌 broker 填充（见“已知留待运行时的部分”）。Quartz 的 cron 表达式解析与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 quartz-2.3.2 的 jar 逐条核验。`/profile/**` 下的静态文件（头像、图片、上传的文件）按 Spring MVC 的 `ResourceHttpRequestHandler` 回答：媒体类型来自 Spring Boot 自己的映射表，条件请求和字节范围与 Java 版一致（`fastbee/web/resources.py`）。通知公告的新增和修改走移植过来的 OWASP 富文本净化器。Excel 的导出和导入（`ExcelUtil`）已经移植，36 个导出接口共用它，导出文件按单元格与 Java 的比较。
 - 代码生成（`/tool/gen/**`）按 Java 模块逐行移植。预览、下载和写出的后端代码是 Python，模板键名沿用 Java 的（`vm/java/domain.java.vm` 等）：前端用键名推导预览页的标签和高亮语言，所以页面不改。模板引擎是 Velocity 2.3 的子集（`fastbee/app/generator/util/velocity.py`），与后端自带的 velocity jar 对照过（`tests/test_velocity.py`）；vue、js、sql、xml 四类模板是 Java 模块的原文件，渲染结果与 Java 逐字节一致（`tests/test_gen_templates.py`，夹具由 `tools/gen_fixtures.py` 从对照实例采集）。
 - 视频（`/sip/**`、`/zlmhook/**`）的 HTTP 层按 Java 模块逐行移植：对 ZLMediaKit 的 HTTP 调用用标准库实现，连不上时的回答与 Java 相同；对 SIP 协议栈的依赖收在 `fastbee/app/sip/server/transport.py` 一个接缝上，SIP 信令本身（UDP 监听与发送）留到运行时；`@RateLimiter` 的限流切面在这里第一次用上。真实数据的路径（通道树、播放、云台、带令牌的回调）由 `tools/sip_journey.py` 在两边各走一遍来比。
-- 其余 45 个接口由桩回答，清单在 `docs/inventory/stubs.txt`。运行 `uv run tools/stubs.py --check` 可以确认清单是最新的。其中 30 个属于 `fastbee-http` 模块，该模块不在 Java 运行包里，不移植。
-- 比对台有四层。写接口层对每个写接口恢复数据库、登录、发请求，再比较响应和数据库前后变化的行。
+- 应用端（`/app/language/**`、`/app/preferences/**`、`/iot/platform/**`、`/auth/**`、`/wechat/**`）按 Java 模块逐行移植。三方登录用的 JustAuth 和微信 SDK 里，这个部署走得到的部分移植在 `fastbee/app/iot/service/impl/just_auth.py` 和 `fastbee/app/iot/wechat/`；两个服务的 MyBatis-Plus `BaseMapper` 调用在 `fastbee/app/system/service/impl/mybatis_plus_base_mapper.py`。真实数据的路径（三方平台增删改查与跳转、绑定登录与注册、微信登录与绑定）由 `tools/app_journey.py` 在两边各走一遍来比。
+- 工具接口（`/iot/tool/**`）按 Java 模块逐行移植：设备认证（简单认证、加密认证、授权码绑定、自动添加设备、失败限流）和事件回调（设备上下线）在默认配置下走不到——Java 先校验回调令牌，而令牌默认为空。对照实例和复刻版都从 `tools/harness_tokens.env` 加载一组仅供本地比对使用的令牌，`tools/tool_journey.py` 带上令牌在两边各走一遍真实路径，比较认证结果、自动添加的设备行、设备状态变化和 Redis 里的失败计数。不带令牌的请求两边仍答 401 / deny。
+- 比对台有四层。写接口层对每个写接口恢复数据库、登录、发请求，再比较响应和数据库前后变化的行。定时任务存在内存里（Java 与复刻版都是），删除任务后恢复数据库不会把它放回内存，所以写层全量要从刚重启的实例上跑：先 `bash tools/candidate.sh restart`，再比对。
 - `/monitor/server` 的 CPU、内存、主机和磁盘读数与 Java 后端读的是同一批文件（`fastbee/oshi/`，按后端自带的 OSHI 6.6.5 移植，与它自带的 jar 在同一台机器上对照）。JVM 那一段报告的是 Python 进程自己：`total` 是常驻内存，`free` 是其中的文件页，`max` 是 cgroup 的内存上限（没有就取物理内存），`version` 和 `home` 是解释器的。`/monitor/server` 和 `/monitor/cache` 的数值每次都变，比对台只比形状。
+- 桩清单 `docs/inventory/stubs.txt` 现在是空的（清单里的 30 个 `fastbee-http` 接口不在 Java 运行包里，不移植）。运行 `uv run tools/stubs.py --check` 可以确认清单是最新的。
+
+## 已知留待运行时的部分
+
+HTTP 层之外，Java 后端还内嵌了一个 MQTT broker、一个连到它的客户端、定时任务的执行和 SIP 信令。这些在移植计划里是运行时阶段，目前是只记日志的接缝，接口的回答不受影响：
+
+- MQTT 发布（`fastbee/app/mqttclient/pub_mqtt_client.py`）和 SIP 发送（`fastbee/app/sip/server/transport.py`）只记日志，不发报文。
+- `/iot/mqtt/clients` 读的是 broker 的会话表（`fastbee/app/base/service/impl/session_store_impl.py`），表在 broker 移植之前是空的；Java 那边列表里至少有服务端自己的会话。
+- 定时任务按 cron 触发、Python 脚本执行、设备的 MQTT 上行处理都没有接上。
+
+其余已知偏差列在 [docs/architecture.md](architecture.md) 的“已知偏差”一节。
 
 ## 准备环境
 
@@ -65,7 +77,7 @@ uv run python tools/conformance.py compare --layer authed --target http://localh
 
 首行给出结论，例如 `MATCH=33, STUB=157`。桩接口上的差异计为 `STUB`，它是还没移植的接口，不是回归；`DIFF` 只统计已移植接口上的差异。
 
-四层走不到的路径另有一条旅程：`uv run python tools/gen_journey.py` 在两边各把代码生成从头走一遍（导入、编辑、同步、预览、下载、生成到路径、删除），比较每一步的响应、zip 里的文件和 `gen_table` 的行；`uv run python tools/sip_journey.py` 对视频模块做同样的事（真实设备与通道的列表、通道树、播放、云台、带令牌与不带令牌的回调、导出）。写层的默认用例不带 query，读层只请求 id 为 1 的记录，所以“导入→预览”这条链只有它能验。
+四层走不到的路径另有旅程：`uv run python tools/gen_journey.py` 在两边各把代码生成从头走一遍（导入、编辑、同步、预览、下载、生成到路径、删除），比较每一步的响应、zip 里的文件和 `gen_table` 的行；`uv run python tools/sip_journey.py` 对视频模块做同样的事（真实设备与通道的列表、通道树、播放、云台、带令牌与不带令牌的回调、导出）；`tools/app_journey.py` 走应用端的三方平台、三方登录、微信和语言偏好；`tools/tool_journey.py` 带上 broker 令牌走注册、用户列表、设备认证、事件回调、上传下载和 SDK 生成。写层的默认用例不带 query，读层只请求 id 为 1 的记录，所以“导入→预览”这类链路只有旅程能验。四个旅程都会恢复两个数据库，不要和比对同时跑。
 
 加 `--verbose` 列出比对通过的请求，加 `--filter` 只比对键里含有该子串的请求。Java 代码有改动时，先在对照实例上重新录制基线：
 
@@ -101,6 +113,8 @@ uv run python tools/upload_fixtures.py
 uv run pytest -q
 bash tools/lint.sh
 ```
+
+`tools/lint.sh` 先检查源码里每一个 `fastbee.*`、`tools.*` 的导入都能按写的拼写找到模块（Java 包名是驼峰的，Linux 上模块名区分大小写，写错的导入只在走到那条路径时才报错），再跑 ruff。
 
 部分测试除了 JDK 8 还需要 Java 端的构建产物：各模块的 `target/classes`、从 `fastbee-admin.jar` 解压到 `.run/bootjar/` 的依赖 jar、`~/.m2` 里的 jar，以及运行中的对照实例和比对 Redis。缺少任何一项时，对应的测试会跳过。
 

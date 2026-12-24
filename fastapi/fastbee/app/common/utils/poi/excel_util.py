@@ -454,7 +454,7 @@ class ExcelUtil:
                     cell.setCellValue(self.dataFormatHandlerAdapter(value, attr, cell))
                 else:
                     self.setCellVo(value, attr, cell)
-                self.addStatisticsData(column, convert.to_str(value), attr)
+                self.addStatisticsData(column, self._java_text(value), attr)
         except Exception as e:  # Java logs it and goes on with the next column
             log.error("导出Excel失败{}", e)
         return cell
@@ -472,7 +472,8 @@ class ExcelUtil:
 
     def setCellVo(self, value: Any, attr: Excel, cell: poi.Cell) -> None:  # noqa: N802
         if attr.cellType in (STRING, TEXT):
-            cellValue = convert.to_str(value)
+            # Convert.toStr(Object): a Date answers its own toString, e.g. Fri May 31 14:25:30 CST 2024
+            cellValue = self._java_text(value)
             if cellValue is not None and string_utils.startsWithAny(cellValue, *FORMULA_STR):
                 # a cell that starts with =, -, + or @ would be a formula: a tab goes in front
                 cellValue = re.sub(FORMULA_REGEX_STR, lambda match: "\t" + match.group(0), cellValue, count=1)

@@ -1,12 +1,14 @@
 """com.fastbee.mqtt.service.impl.MqttMessagePublishImpl (springboot/fastbee-server/mqtt-broker/src/main/java/com/fastbee/mqtt/service/impl/MqttMessagePublishImpl.java):
-so far the publish paths an HTTP endpoint reaches: the device data synchronization and the
-service invocation.  The MQTT client behind them is built in P4; until then a publish answers
-the connection failure the broker would, which the Java code catches into the invocation log."""
+so far the publish paths an HTTP endpoint reaches: the device data synchronization, the service
+invocation and the status/property/function publishes the webhook calls.  The MQTT client behind
+them is built in P4 (the broker phase); until then every publish goes to the client seam, which
+logs it and returns instead of putting frames on a broker."""
 
 from __future__ import annotations
 
 from typing import Any
 
+import fastbee.fastjson as fastjson
 from fastbee.app.common.constant.fast_bee_constant import FastBeeConstant
 from fastbee.app.common.enums.function_reply_status import FunctionReplyStatus
 from fastbee.app.common.enums.server_type import explain
@@ -23,6 +25,8 @@ class MqttMessagePublishImpl:
         self.productService = container.bean("com.fastbee.iot.service.IProductService")
         self.redisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
         self.functionLogService = container.bean("com.fastbee.iot.service.IFunctionLogService")
+        self.mqttClient = container.bean("com.fastbee.mqttclient.PubMqttClient")
+        self.topicsUtils = container.bean("com.fastbee.common.utils.gateway.mq.TopicsUtils")
 
     def deviceSynchronization(self, deviceNumber: str | None) -> Any:  # noqa: N802
         device = self.deviceService.selectDeviceBySerialNumber(deviceNumber)
@@ -38,6 +42,36 @@ class MqttMessagePublishImpl:
     def publishInfo(self, productId: int | None, deviceNum: str | None) -> None:  # noqa: N802
         """发布设备信息: mqttClient.publish(1, false, topic, "") to the broker, which the port
         does not run yet (P4)."""
+        topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("INFO_GET"))
+        self.mqttClient.publish(1, False, topic, "")
+
+    # 1.发布设备状态
+    def publishStatus(self, productId: int, deviceNum: str | None, deviceStatus: int, isShadow: int, rssi: int) -> None:  # noqa: N802
+        message = '{"status":' + str(deviceStatus) + ',"isShadow":' + str(isShadow) + ',"rssi":' + str(rssi) + "}"
+        topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("STATUS_POST"))
+        self.mqttClient.publish(1, False, topic, message)
+
+    # 4.发布属性, delay 延时，秒为单位
+    def publishProperty(self, productId: int | None, deviceNum: str | None, thingsList: list | None, delay: int) -> None:  # noqa: N802
+        pre = ""  # the $delayed prefix the Java code builds and never uses  # noqa: F841
+        if delay > 0:
+            pre = "$delayed/" + str(delay) + "/"  # noqa: F841 -- built and unread, as in Java
+        topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("FUNCTION_GET"))
+        if thingsList is None:
+            self.mqttClient.publish(1, True, topic, "")
+        else:
+            self.mqttClient.publish(1, True, topic, fastjson.dumps(thingsList, class_names=False))
+
+    # 5.发布功能, delay 延时，秒为单位
+    def publishFunction(self, productId: int | None, deviceNum: str | None, thingsList: list | None, delay: int) -> None:  # noqa: N802
+        pre = ""  # the $delayed prefix the Java code builds and never uses  # noqa: F841
+        if delay > 0:
+            pre = "$delayed/" + str(delay) + "/"  # noqa: F841 -- built and unread, as in Java
+        topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("FUNCTION_GET"))
+        if thingsList is None:
+            self.mqttClient.publish(1, True, topic, "")
+        else:
+            self.mqttClient.publish(1, True, topic, fastjson.dumps(thingsList, class_names=False))
 
     def funcSend(self, bo: Any) -> None:
         """下发服务: the shadow branch hands the values to the device service (P4, the runtime
@@ -147,6 +181,12 @@ def _type_code(bo: Any) -> int:
     if bo.type is None:
         raise NullPointerException(None)
     return bo.type.code if hasattr(bo.type, "code") else int(bo.type)
+
+
+def _topic_type(name: str):
+    from fastbee.app.common.enums.topic_type import TopicType
+
+    return getattr(TopicType, name)
 
 
 def _topic(product_id: int | None, serial_number: str | None) -> str:

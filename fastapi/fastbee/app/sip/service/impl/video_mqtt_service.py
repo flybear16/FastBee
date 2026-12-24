@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from decimal import Decimal
 
-from fastbee.app.common.core.thingsmodel.things_model_simple_item import ThingsModelSimpleItem
+from fastbee.app.common.core.thingsModel.things_model_simple_item import ThingsModelSimpleItem
 from fastbee.app.common.enums.topic_type import TopicType
 from fastbee.app.iot.domain.device import Device
 from fastbee.app.sip.model.sip_device_summary import SipDeviceSummary

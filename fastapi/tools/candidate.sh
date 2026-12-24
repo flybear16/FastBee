@@ -37,6 +37,8 @@ start() {
   if status; then exit 0; fi
   if ss -tlnH "( sport = :$HTTP_PORT )" | grep -q .; then echo "port $HTTP_PORT is already in use"; exit 1; fi
   mkdir -p "$RUN/candidate-upload"
+  # the MQTT server password and the callback and webhook tokens, the same on the oracle
+  set -a; . "$ROOT/tools/harness_tokens.env"; set +a
   setsid nohup env LC_ALL=zh_CN.UTF-8 TZ=Asia/Shanghai uv run --project "$ROOT" fastbee-server \
     --server.port=$HTTP_PORT \
     --spring.datasource.dynamic.datasource.master.url="$URL" \

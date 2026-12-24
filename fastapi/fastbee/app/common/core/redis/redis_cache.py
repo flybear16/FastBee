@@ -61,7 +61,8 @@ class RedisCache:
         if timeout is None:
             self.redisTemplate.set(key, raw)
         else:
-            self.redisTemplate.set(key, raw, ex=timeout * _UNIT_SECONDS[timeUnit or SECONDS])
+            # Spring hands the driver a long in the unit's millis; the float product must not leak
+            self.redisTemplate.set(key, raw, ex=round(timeout * _UNIT_SECONDS[timeUnit or SECONDS]))
 
     def expire(self, key: str, timeout: int, unit: str = SECONDS) -> bool:
         """设置有效时间；true=设置成功"""

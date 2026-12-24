@@ -29,6 +29,7 @@ from typing import Any
 from fastbee.app import aliases
 from fastbee.web import context
 from fastbee.web.convert import (
+    NFE,
     ConversionError,
     parse_date,
     parse_number,
@@ -60,6 +61,7 @@ WRAPPER = {
     "Date": "java.util.Date",
 }
 COLLECTIONS = {"List", "ArrayList", "Collection", "Set"}
+_PRIMITIVE_NUMBER = {"int": "Integer", "long": "Long", "short": "Short", "byte": "Byte", "float": "Float", "double": "Double"}
 
 
 def _split(java_type: str) -> tuple[str, list[str]]:
@@ -169,6 +171,13 @@ def _scalar(text: str, base: str, service: bool = False) -> Any:
         return text
     if base in ("Boolean", "java.lang.Boolean", "boolean"):
         return to_bool_cs(text) if service else to_bool(text)
+    if base in _PRIMITIVE_NUMBER:
+        # a primitive parameter is converted as its wrapper class, and an empty text is a
+        # NumberFormatException there: no property editor reads it as null
+        number = parse_number_cs(text, f"java.lang.{_PRIMITIVE_NUMBER[base]}")
+        if number is None:
+            raise ConversionError(NFE, f'For input string: "{text}"')
+        return number
     if base in INTEGERS or base in ("BigDecimal", "Float", "Double", "float", "double"):
         return (parse_number_cs if service else parse_number)(text, WRAPPER.get(base, base))
     if base in ("Date", "java.util.Date", "LocalDateTime", "LocalDate", "java.time.LocalDateTime"):

@@ -14,7 +14,7 @@
 | 2 | 193 个 GET 接口的响应与 Java 逐字节一致，含键顺序 | 同上，`--layer authed` |
 | 3 | HTTP 层行为一致：尾斜杠、未知路径、错误方法、HEAD、OPTIONS、CORS、错误输入 | 同上，`--layer edge` |
 | 4 | 204 个写接口的响应一致，调用后的数据库逐行一致 | 同上，`--layer write` |
-| 5 | 设备通过 MQTT 接入、上报、下发，两边留下的数据库行和下发的报文一致 | `uv run python tools/device_journey.py`（尚未建成，见 P4） |
+| 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（尚未建成，见“运行时（P4）的设计”） |
 | 6 | 种子里的定时任务按计划触发，`sys_job_log` 两边一致 | `uv run python tools/job_journey.py`（尚未建成，见 P4） |
 | 7 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
 | 8 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
@@ -23,7 +23,7 @@
 
 ## 现状
 
-框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册，其中 382 个已移植（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3（MQTT 客户端管理 2 个留待 P4），I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4）（I5 的 NTP 1 个；登出属于安全链路，不在清单里），30 个未部署，其余 45 个由桩回答。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它。
+框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册并移植，没有桩（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3、MQTT 客户端管理 2（HTTP 层已完成，列表内容待 P4 的 broker 填充），I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4），I4 应用端 32（语言 6、偏好 6、三方平台 6、三方登录 7、微信 7），I5 工具 12（注册、用户选择列表、MQTT 认证与回调、上传下载、SDK 生成、话题与编解码；登出属于安全链路，不在清单里），30 个未部署。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，36 个导出接口共用它。
 
 ## 工作单元
 
@@ -37,10 +37,10 @@
 | S3 | 监控：缓存、登录日志、操作日志、在线用户、服务（已完成） | 19 | 10 | 231–262 | `CacheController`、`SysLogininforController`、`SysOperlogController`、`SysUserOnlineController`、`ServerController` |
 | S4 | 通用：文件上传下载、注册、接口文档页、测试接口（已完成，连同 `/profile/**` 静态文件和 I5 的 NTP 接口） | 12 | 6 | 030–404 | `CommonController`、`SysRegisterController`、`SwaggerController`、`TestController`、`TestController2` |
 | I1 | 产品、物模型、协议、分类、授权、客户端、物模型模板（已完成） | 58 | 35 | 057–263 | `ThingsModelController`、`ThingsModelTemplateController`、`ProductController`、`ProtocolController`、`CategoryController`、`ProductAuthorizeController`、`OauthClientDetailsController`、`AuthResourceController` |
-| I2 | 设备、设备用户、分组、设备日志、设备任务、运行时、用户社交（已完成；MQTT 客户端管理 2 个留待 P4） | 56 | 23 | 077–208 | `DeviceController`、`DeviceUserController`、`DeviceLogController`、`DeviceJobController`、`GroupController`、`DeviceRuntimeController`、`NettyManagerController`、`UserSocialController` |
+| I2 | 设备、设备用户、分组、设备日志、设备任务、运行时、用户社交（已完成；MQTT 客户端管理 2 个的 HTTP 层已完成，内容待 P4） | 56 | 23 | 077–208 | `DeviceController`、`DeviceUserController`、`DeviceLogController`、`DeviceJobController`、`GroupController`、`DeviceRuntimeController`、`NettyManagerController`、`UserSocialController` |
 | I3 | 新闻、新闻分类、事件日志、功能日志、脚本、场景联动、统计（已完成） | 46 | 27 | 027–205 | `NewsController`、`NewsCategoryController`、`EventLogController`、`FunctionLogController`、`ScriptController`、`SceneController`、`DataCenterController`、`DashBoardController` |
-| I4 | 应用端：语言、偏好、三方登录、三方平台、微信 | 32 | 18 | 006–414 | `AppLanguageController`、`AppPreferencesController`、`SocialLoginController`、`SocialPlatformController`、`WeChatController` |
-| I5 | 工具：解码、NTP、MQTT 认证与回调 | 12 | 6 | 218–229 | `ToolController` |
+| I4 | 应用端：语言、偏好、三方登录、三方平台、微信（已完成） | 32 | 18 | 006–414 | `AppLanguageController`、`AppPreferencesController`、`SocialLoginController`、`SocialPlatformController`、`WeChatController` |
+| I5 | 工具：注册、用户选择列表、解码、NTP、MQTT 认证与回调、上传下载、SDK 生成、话题（已完成） | 12 | 6 | 218–229 | `ToolController` |
 | I6 | 视频：SIP 设备与通道、SIP 配置、流媒体、播放器、云台、ZLM 回调（已完成 HTTP 层；SIP 信令留到 P4） | 49 | 34 | 266–427 | `SipDeviceController`、`SipDeviceChannelController`、`SipConfigController`、`MediaServerController`、`PlayerController`、`PtzController`、`ZmlHookController` |
 | G1 | 代码生成（已完成） | 13 | 3 | 391–403 | `GenController` |
 | H1 | HTTP 插件：Forest 示例、异步、上传、下载、拦截器 | 30 | 12 | 002–407 | `ForestExampleController`、`TestAsyncController`、`TestUploadController`、`TestDownloadController`、`InterceptorController` |
@@ -69,9 +69,11 @@ uv run python tools/conformance.py compare --layer write --target http://localho
 uv run pytest -q && bash tools/lint.sh
 ```
 
-单元通过的条件是：该单元的接口在前两条命令里全部 `MATCH`，桩清单 `docs/inventory/stubs.txt` 里不再有这些接口，第三条命令通过。
+单元通过的条件是：该单元的接口在前两条命令里全部 `MATCH`，桩清单 `docs/inventory/stubs.txt` 里不再有这些接口，第三条命令通过。四层只发默认请求，真实数据的路径另写一条旅程脚本在两边各走一遍（范式是 `tools/gen_journey.py`、`tools/sip_journey.py`、`tools/app_journey.py`、`tools/tool_journey.py`）。子代理报告的“与本单元无关的差异”，主线程先在对照实例上复现，再下结论。
 
 比对台只把录制时刻 `at` 附近的时间戳当作易变值，基线放多久都不会过期。每条基线记录带着自己的 `at`。
+
+写层全量要从刚重启的候选实例上跑（先 `bash tools/candidate.sh restart`）。定时任务存在内存里：删除任务的用例把它从内存里拿掉，下一个用例前的数据库恢复不会放回去，所以接着再跑一遍时 `PUT /iot/job/run` 的用例会差一条。Java 对照实例连跑两遍出现的是同一条差异。
 
 ## 执行顺序
 
@@ -83,12 +85,43 @@ uv run pytest -q && bash tools/lint.sh
 | P0.8（已完成） | 第一个 CRUD 切片：移植 `SysNoticeController` 和它用到的切面（操作日志、分页、数据权限），移植 OWASP 富文本净化器 | 用最小的控制器把 CRUD 需要的框架缺口一次暴露出来。`SysNoticeController` 没有导出接口，Excel 导出顺延到 S2 |
 | S2（已完成） | 系统模块的第一组：先给比对台加上按单元格录制 Excel 的能力，移植 `ExcelUtil` 的导出和导入、`SimpleDateFormat`、Hutool `Convert`，再移植 `SysConfigController`、`SysDictTypeController`、`SysDictDataController`、`SysTranslateController` | 前端登录后首先调用系统模块的接口。S2 最简单，32 个导出接口从这里开始有验收 |
 | S1 → S3 → S4（已完成） | 系统模块的其余部分。S1 的用户导出带提示框的数据校验，是第一个用到它的导出。S4 带上 `/profile/**` 静态文件：媒体类型表、HTTP 日期头、字节范围、线框规则（HEAD、分块、长度） | S1 引入数据权限和缓存；S4 的静态文件是前端加载头像和图片的路径，也是响应线框第一次被原始字节比对的单元 |
-| I1（已完成）→ I2（已完成）→ I3（已完成）→ I6（已完成）→ I5 → I4 | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 的 HTTP 层在 SIP 决策后先行：它对 SIP 栈的依赖收在一个接缝上 |
+| I1（已完成）→ I2（已完成）→ I3（已完成）→ I6（已完成）→ I4（已完成）→ I5（已完成） | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 的 HTTP 层在 SIP 决策后先行：它对 SIP 栈的依赖收在一个接缝上 |
 | Q1（已完成）→ G1（已完成）→ H1 | 插件模块 | 独立于业务，可以随时插入。H1 未部署，不做 |
-| P4 | 运行时：MQTT 接入、定时任务执行、SIP 信令（UDP 监听与发送，接缝在 `fastbee/app/sip/server/transport.py`） | 依赖 I1、I2、Q1 的接口都已移植 |
-| P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、Groovy 脚本执行、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
+| P4 | 运行时，分四个单元 R1 内嵌 MQTT broker、R2 平台发布与上行处理、R3 定时触发与 Python 脚本、R4 SIP 信令（设计见下文） | HTTP 接口全部移植后，剩下的都是不经过 HTTP 的行为；R1 是 R2 和 `/iot/mqtt/clients` 内容的前提 |
+| P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、Collator（中文按拼音排序）用真实数据实测、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
 
 S1 到 S4 已完成。扇出需要的提交基点已经有了：分支 `fastapi-port`（82e074cd，不推送，master 未动）。
+
+## 运行时（P4）的设计
+
+Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run/notes/broker-digest.md`（不属于版本库），下面是与移植有关的事实和决定。
+
+**范围**
+
+- 内嵌 MQTT broker（`fastbee-server` 的 boot-strap、iot-server-core、base-server、mqtt-broker，约 5100 行）：TCP 监听 `server.broker.port`（1884），WebSocket 监听 `server.broker.websocket-port`（8083）的 `/mqtt`；MQTT 3.1.1 编解码；空闲 70 秒断开；连接、订阅、发布、QoS 应答、保留消息、ACL；会话表以设备编号为键。非 MQTT 的 TCP/UDP 服务没有启动。
+- 服务端自己的客户端（`fastbee-mqtt-client`，Paho）：clientId 是 `server-<毫秒时间戳>`，连 `tcp://127.0.0.1:<端口>`。内嵌模式下行的处理由 broker 自己做（`MqttPublish.sendToMQ`），只把 `property/post` 落库。
+- 平台发布（`MqttMessagePublishImpl`）：状态、属性与功能、NTP、设备信息，主题 `/{productId}/{sn}/...`。
+- 定时：Quartz 用内存存储，启动时清空后装载 `iot_device_job` 和 `sys_job`；可调用的目标只有白名单里的 5 个；每次执行写一行 `sys_job_log`。`deviceJob.syncDeviceStatus` 是设备异常掉线后唯一把它改成离线的机制。
+- 脚本：`RuleProcess.processRuleScript`（LiteFlow 加 Groovy）。按已拍板的决定用 Python 执行。
+- SIP 信令（`sip-server`，约 9100 行）：`sip.enabled` 默认关闭；UDP 5061；REGISTER 的摘要认证、心跳、目录查询、INVITE 与 BYE。
+
+**决定**
+
+1. broker 与 HTTP 层在同一个进程里。`ISessionStore`、`ClientManager` 这些 bean 被 `/iot/mqtt/clients` 和平台发布直接读写，Java 也是如此。
+2. 网络 I/O 在 uvicorn 的事件循环上（`asyncio.start_server` 和 `websockets`），认证、落库、上下线这些业务调用经 `asyncio.to_thread` 进线程池：现有的服务代码和数据库引擎是线程绑定的。一条连接的报文按顺序处理，上一条的业务完成后再读下一条，对应 Netty 事件循环的顺序语义。Java 在设备上线时于 I/O 线程里睡 500 毫秒，复刻版在业务线程里同样睡。
+3. 服务端自己的客户端用 `paho-mqtt`（Java 用的也是 Paho），真实地经 TCP 回连自己的 broker，这样会话表里同样有一条 `server-<毫秒>`，订阅、ACL、踢出的行为与 Java 一致。`PubMqttClient` 和 `PubMqttCallBack` 逐行移植。
+4. 模块布局照 Java 包：`fastbee/app/mqtt/{server,handler,manager,service,auth,acl,codec,model,utils}`、`fastbee/app/base/...`。I5 留下的接缝（`session_store_impl`、`session_manger`、`client_manager`、`mqtt_message_publish_impl`、`pub_mqtt_client`、`transport`）扩成完整的类。
+5. 对照实例和复刻版不能监听同一个端口。复刻版的监听端口可以用环境变量 `FASTBEE_BROKER_LISTEN_PORT`、`FASTBEE_BROKER_WS_LISTEN_PORT`、`FASTBEE_SIP_LISTEN_PORT` 改写；`server.broker.port` 等配置值不变，接口里回答的仍是配置值。这是复刻版多出来的配置面，只有 `tools/candidate.sh` 使用。
+6. Java 的缺陷照搬，并记入 architecture.md 的已知行为：连接异常断开时没有回调，设备直到对账任务才改成离线；遗嘱消息存了不发；`$delayed/` 前缀算出来就丢弃；内嵌模式只处理 `property/post`；场景联动 `SceneContext` 没有调用方；QoS 2 不去重；`removeClient` 的 `endsWith` 守卫不生效。
+
+**单元和验收**
+
+| 单元 | 内容 | 验收 |
+|---|---|---|
+| R1 | 内嵌 broker：监听、编解码、连接与认证、订阅、发布、QoS 应答、保留消息、ACL、会话与路由表、空闲断开 | `tools/broker_journey.py`：一个独立的 MQTT 客户端分别连两边的 broker，按服务端、Web 端、设备端（简单认证、加密认证、授权码、自动添加设备）连接，订阅、发布、断开；比较应答码、收到的报文、`iot_device` 与 `iot_device_log` 的行、Redis 键（在线列表、失败计数、消息计数）和 `/iot/mqtt/clients` 的回答 |
+| R2 | 服务端自己的客户端、平台发布、上行处理（属性落库、物模型值缓存、影子） | 同一条旅程加上订阅端收到的下发报文；`tools/tool_journey.py` 里留给 P4 的那一步转为严格比对 |
+| R3 | 定时任务真实触发、两个设备任务、Python 脚本执行 | `tools/job_journey.py`：两边各建一个每几秒触发一次的任务，等固定时间后比较 `sys_job_log` 的行 |
+| R4 | SIP 信令：UDP 监听与发送、REGISTER、心跳、目录、INVITE 与 BYE | `tools/sip_signal_journey.py`：一个脚本扮演设备，向两边的 SIP 端口发请求，比较应答和 `sip_device`、`sip_device_channel` 的行。对照实例要临时开启 `sip.enabled` |
 
 ## 扇出
 

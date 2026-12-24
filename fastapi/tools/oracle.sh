@@ -33,6 +33,8 @@ start() {
   [ -f "$JAR" ] || { echo "missing $JAR; run: cd springboot && JAVA_HOME=$JAVA_HOME8 mvn package -DskipTests"; exit 1; }
   if ss -tlnH "( sport = :$HTTP_PORT )" | grep -q .; then echo "port $HTTP_PORT is already in use"; exit 1; fi
   mkdir -p "$RUN/oracle-upload"
+  # the MQTT server password and the callback and webhook tokens, the same on the candidate
+  set -a; . "$ROOT/tools/harness_tokens.env"; set +a
   # logback.xml logs to D:/logs, a relative directory on Linux: keep it out of the project root
   (cd "$RUN" && setsid nohup "$JAVA" -Duser.timezone=Asia/Shanghai -Xms512m -Xmx1024m -jar "$JAR" \
     --server.port=$HTTP_PORT \
