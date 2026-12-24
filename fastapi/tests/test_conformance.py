@@ -59,8 +59,9 @@ def test_hashes_and_upload_names_made_by_the_run_become_placeholders():
         f"/profile/avatar/2024/12/20/a_{moment}A017.png "
         "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
     )
-    assert conformance.normalize(text, AT) == "/profile/avatar/2024/12/20/a_<uploaded>.png <bcrypt>"
-    # an upload of another day is plain data again, as it is against now: AT is long past
+    # the day in an upload's folder goes too: the two backends need not run on the same day
+    assert conformance.normalize(text, AT) == "/profile/avatar/2024/<month>/<day>/a_<uploaded>.png <bcrypt>"
+    # a name of another moment is plain data again, as it is against now: AT is long past
     old = "/profile/avatar/2020/01/01/a_20200101120000A001.png"
-    assert conformance.normalize(old, AT) == old
-    assert conformance.normalize(text) == f"/profile/avatar/2024/12/20/a_{moment}A017.png <bcrypt>"
+    assert conformance.normalize(old, AT) == "/profile/avatar/2020/<month>/<day>/a_20200101120000A001.png"
+    assert conformance.normalize(text) == f"/profile/avatar/2024/<month>/<day>/a_{moment}A017.png <bcrypt>"

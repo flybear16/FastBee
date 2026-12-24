@@ -187,7 +187,8 @@ def count_sql(sql: str) -> str:
     ``sql`` is the rendered statement text with named parameters. A top-level
     distinct, group by or union wraps; otherwise the select list becomes
     ``count(0)`` and a top-level ``order by`` is dropped, with the structural
-    keywords uppercased the way jsqlparser reprints them.
+    keywords uppercased and the commas of expression lists followed by a
+    space, the way jsqlparser reprints them.
     """
     top_level = _top_level_mask(sql)
     lowered = sql.lower()
@@ -196,7 +197,7 @@ def count_sql(sql: str) -> str:
         or _has_top(sql, lowered, r"\bgroup\s+by\b")
         or _has_top(sql, lowered, r"(?<!\w)distinct(?!\w)")
     ):
-        return f"select count(0) from ({sql}) tmp_count"
+        return _space_commas(f"select count(0) from ({sql}) tmp_count")
 
     from_match = None
     for match in re.finditer(r"\bfrom\b", lowered):
@@ -204,7 +205,7 @@ def count_sql(sql: str) -> str:
             from_match = match
             break
     if from_match is None:
-        return f"select count(0) from ({sql}) tmp_count"
+        return _space_commas(f"select count(0) from ({sql}) tmp_count")
 
     body = sql[from_match.start() :]
     order = None
@@ -216,7 +217,22 @@ def count_sql(sql: str) -> str:
         body = body[: order.start()].rstrip()
 
     count = f"SELECT count(0) {body}"
-    return _uppercase_keywords(count)
+    return _space_commas(_uppercase_keywords(count))
+
+
+def _space_commas(sql: str) -> str:
+    """jsqlparser joins the expressions of a list by ", " (a function's arguments, an IN list), so
+    a comma it reprints is followed by one space whatever the mapper XML wrote.  A comma inside a
+    string literal is not reprinted and stays."""
+    out = []
+    quoted = False
+    for index, char in enumerate(sql):
+        out.append(char)
+        if char == "'":  # '' inside a literal toggles twice and leaves the literal open
+            quoted = not quoted
+        elif char == "," and not quoted and (index + 1 == len(sql) or sql[index + 1] not in " \t\r\n"):
+            out.append(" ")
+    return "".join(out)
 
 
 def _has_top(sql: str, lowered: str, pattern: str) -> bool:

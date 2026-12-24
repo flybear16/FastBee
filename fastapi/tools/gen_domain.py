@@ -51,8 +51,9 @@ MAX_INT = 2147483647
 PARSER = Parser(Language(tree_sitter_java.language()))
 
 # getDeclaredMethods() order is not source order.  The monitor getters serialize in
-# the order recorded in docs/baseline/authed.json (GET /monitor/server); all other
-# getter-only properties follow source declaration order.
+# the order recorded in docs/baseline/authed.json (GET /monitor/server) and a generator
+# column's in the order of GET /tool/gen/list with a table imported; all other getter-only
+# properties follow source declaration order.
 GETTER_ORDER_OVERRIDES: dict[str, list[str]] = {
     "com.fastbee.framework.web.domain.server.Jvm": [
         "startTime",
@@ -61,6 +62,18 @@ GETTER_ORDER_OVERRIDES: dict[str, list[str]] = {
         "runTime",
         "used",
         "name",
+    ],
+    "com.fastbee.generator.domain.GenTableColumn": [
+        "list",
+        "pk",
+        "insert",
+        "edit",
+        "usableColumn",
+        "superColumn",
+        "required",
+        "increment",
+        "query",
+        "capJavaField",
     ],
 }
 

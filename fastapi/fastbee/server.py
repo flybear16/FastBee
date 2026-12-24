@@ -36,9 +36,11 @@ from fastbee.app.common.core.redis.string_redis_template import StringRedisTempl
 from fastbee.app.framework import wiring as framework
 from fastbee.app.system import wiring as system
 from fastbee.db import engine as db
+from fastbee.mybatis.identifier_generator import DefaultIdentifierGenerator
 from fastbee.settings import RESOURCES, Settings, duration_seconds, load
 from fastbee.web import container
 from fastbee.web.dispatch import Application
+from fastbee.web.registry import load as load_endpoints
 from fastbee.web.tomcat import page
 
 log = logging.getLogger("fastbee")
@@ -82,6 +84,9 @@ def wire_quartz() -> None:
     from fastbee.quartz import Scheduler
 
     container.register("org.quartz.Scheduler", Scheduler())
+    container.register(
+        "com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator", DefaultIdentifierGenerator()
+    )
     container.bean("com.fastbee.data.service.IDeviceJobService").init()
 
 
@@ -105,6 +110,9 @@ async def multipart(scope: dict[str, Any], body: bytes) -> Any:
     ).parse()
 
 
+DOCS_PATHS = {"/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"}
+
+
 class Dispatcher:
     """A pure ASGI middleware that answers every HTTP request itself."""
 
@@ -114,6 +122,8 @@ class Dispatcher:
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        if scope["path"] in DOCS_PATHS:  # FastAPI's own OpenAPI page, below the Java contract
             return await self.app(scope, receive, send)
         body = b""
         while True:
@@ -153,9 +163,22 @@ class Dispatcher:
 def create_app(settings: Settings | None = None) -> FastAPI:
     """The application uvicorn runs: ``fastbee.app:app`` after ``wire`` has configured it."""
     application = wire(settings)
-    app = FastAPI(title="fastbee", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="FastBee", docs_url="/docs", redoc_url="/redoc", openapi_url="/openapi.json")
+    _register_inventory(app)
     app.add_middleware(Dispatcher, application=application)
     return app
+
+
+def _register_inventory(app: FastAPI) -> None:
+    """The OpenAPI schema lists every endpoint of the Java contract, grouped by module tag.  The
+    dispatcher answers the requests before any route would run; the routes only populate /docs."""
+    for endpoint in load_endpoints():
+        methods = [m.lower() for m in endpoint.methods] or ["get"]
+        app.add_api_route(endpoint.paths[0], _catalog_stub, methods=methods, name=endpoint.key)
+
+
+async def _catalog_stub() -> dict:
+    return {}
 
 
 # ---------------------------------------------------------------- running it

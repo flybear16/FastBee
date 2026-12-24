@@ -40,3 +40,8 @@ GET /bashBoard/metrics: shape
 # The job log rows come from Quartz actually firing the seed jobs (P4): the oracle's scheduler
 # writes one every minute, the candidate's does not fire yet, so the row count drifts.
 GET /monitor/jobLog/list: shape
+
+# The table times are information_schema's own CREATE_TIME/UPDATE_TIME of the database each run
+# restored, which the Java backend reads through a metadata cache filled at its first use while
+# the port reads them live.  Names and comments are the contract.
+GET /tool/gen/db/list: shape

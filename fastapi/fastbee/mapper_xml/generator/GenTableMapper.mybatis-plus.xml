@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- GenTableServiceImpl.importGenTable calls genTableMapper.insert(table), which is MyBatis-Plus
+     BaseMapper.insert: an INSERT of every non-null field of the entity in its declaration order
+     (GenTable's own fields, then BaseEntity's), the id being the table's AUTO_INCREMENT.  The
+     generator module's own XML is copied verbatim from the Java module, so the statement lives
+     here, under the same namespace. -->
+<mapper namespace="com.fastbee.generator.mapper.GenTableMapper">
+    <insert id="insert" parameterType="GenTable" useGeneratedKeys="true" keyProperty="tableId">
+        insert into gen_table
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="dataName != null">data_name,</if>
+			<if test="tableName != null">table_name,</if>
+			<if test="tableComment != null">table_comment,</if>
+			<if test="subTableName != null">sub_table_name,</if>
+			<if test="subTableFkName != null">sub_table_fk_name,</if>
+			<if test="className != null">class_name,</if>
+			<if test="tplCategory != null">tpl_category,</if>
+			<if test="packageName != null">package_name,</if>
+			<if test="moduleName != null">module_name,</if>
+			<if test="businessName != null">business_name,</if>
+			<if test="functionName != null">function_name,</if>
+			<if test="functionAuthor != null">function_author,</if>
+			<if test="genType != null">gen_type,</if>
+			<if test="genPath != null">gen_path,</if>
+			<if test="options != null">options,</if>
+			<if test="createBy != null">create_by,</if>
+			<if test="createTime != null">create_time,</if>
+			<if test="updateBy != null">update_by,</if>
+			<if test="updateTime != null">update_time,</if>
+			<if test="remark != null">remark,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="dataName != null">#{dataName},</if>
+			<if test="tableName != null">#{tableName},</if>
+			<if test="tableComment != null">#{tableComment},</if>
+			<if test="subTableName != null">#{subTableName},</if>
+			<if test="subTableFkName != null">#{subTableFkName},</if>
+			<if test="className != null">#{className},</if>
+			<if test="tplCategory != null">#{tplCategory},</if>
+			<if test="packageName != null">#{packageName},</if>
+			<if test="moduleName != null">#{moduleName},</if>
+			<if test="businessName != null">#{businessName},</if>
+			<if test="functionName != null">#{functionName},</if>
+			<if test="functionAuthor != null">#{functionAuthor},</if>
+			<if test="genType != null">#{genType},</if>
+			<if test="genPath != null">#{genPath},</if>
+			<if test="options != null">#{options},</if>
+			<if test="createBy != null">#{createBy},</if>
+			<if test="createTime != null">#{createTime},</if>
+			<if test="updateBy != null">#{updateBy},</if>
+			<if test="updateTime != null">#{updateTime},</if>
+			<if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+</mapper>

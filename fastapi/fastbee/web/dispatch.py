@@ -219,6 +219,8 @@ class Application:
             if item[0].lower() not in ("content-type", "content-length", "transfer-encoding")
         ]
         last = [*only(headers, "Content-Length"), *only(headers, "Transfer-Encoding")]
+        if response.was_reset:  # the servlet reset the response: CORS and Vary were the filters' own
+            chain = ()
         return (
             status,
             [*chain, *early, *security.X_HEADERS, *types, *language, *last],

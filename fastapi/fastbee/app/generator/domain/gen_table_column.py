@@ -49,37 +49,27 @@ class GenTableColumn(BaseEntity):
         Field('dictType', 'String', None, 'dictType'),
         # 排序
         Field('sort', 'Integer', None, 'sort'),
-        Field('capJavaField', 'String', None, 'capJavaField', derived=True),
+        Field('list', 'boolean', None, 'list', derived=True),
         Field('pk', 'boolean', None, 'pk', derived=True),
-        Field('increment', 'boolean', None, 'increment', derived=True),
-        Field('required', 'boolean', None, 'required', derived=True),
         Field('insert', 'boolean', None, 'insert', derived=True),
         Field('edit', 'boolean', None, 'edit', derived=True),
-        Field('list', 'boolean', None, 'list', derived=True),
-        Field('query', 'boolean', None, 'query', derived=True),
-        Field('superColumn', 'boolean', None, 'superColumn', derived=True),
         Field('usableColumn', 'boolean', None, 'usableColumn', derived=True),
+        Field('superColumn', 'boolean', None, 'superColumn', derived=True),
+        Field('required', 'boolean', None, 'required', derived=True),
+        Field('increment', 'boolean', None, 'increment', derived=True),
+        Field('query', 'boolean', None, 'query', derived=True),
+        Field('capJavaField', 'String', None, 'capJavaField', derived=True),
     )
 
-    # public String getCapJavaField() { return StringUtils.capitalize(javaField); }
+    # public boolean isList() { return isList(this.isList); }
     @property
-    def capJavaField(self) -> str:
-        return ((self.javaField)[:1].upper() + (self.javaField)[1:] if (self.javaField) else (self.javaField))
+    def list(self) -> bool:
+        return ((((self.isList) is not None)) and ((('1') == (self.isList))))
 
     # public boolean isPk() { return isPk(this.isPk); }
     @property
     def pk(self) -> bool:
         return ((((self.isPk) is not None)) and ((('1') == (self.isPk))))
-
-    # public boolean isIncrement() { return isIncrement(this.isIncrement); }
-    @property
-    def increment(self) -> bool:
-        return ((((self.isIncrement) is not None)) and ((('1') == (self.isIncrement))))
-
-    # public boolean isRequired() { return isRequired(this.isRequired); }
-    @property
-    def required(self) -> bool:
-        return ((((self.isRequired) is not None)) and ((('1') == (self.isRequired))))
 
     # public boolean isInsert() { return isInsert(this.isInsert); }
     @property
@@ -91,25 +81,35 @@ class GenTableColumn(BaseEntity):
     def edit(self) -> bool:
         return ((((self.isEdit) is not None)) and ((('1') == (self.isEdit))))
 
-    # public boolean isList() { return isList(this.isList); }
+    # public boolean isUsableColumn() { return isUsableColumn(javaField); }
     @property
-    def list(self) -> bool:
-        return ((((self.isList) is not None)) and ((('1') == (self.isList))))
-
-    # public boolean isQuery() { return isQuery(this.isQuery); }
-    @property
-    def query(self) -> bool:
-        return ((((self.isQuery) is not None)) and ((('1') == (self.isQuery))))
+    def usableColumn(self) -> bool:
+        return _matches_any(self.javaField, 'parentId', 'orderNum', 'remark')
 
     # public boolean isSuperColumn() { return isSuperColumn(this.javaField); }
     @property
     def superColumn(self) -> bool:
         return _matches_any(self.javaField, 'createBy', 'createTime', 'updateBy', 'updateTime', 'remark', 'parentName', 'parentId', 'orderNum', 'ancestors')
 
-    # public boolean isUsableColumn() { return isUsableColumn(javaField); }
+    # public boolean isRequired() { return isRequired(this.isRequired); }
     @property
-    def usableColumn(self) -> bool:
-        return _matches_any(self.javaField, 'parentId', 'orderNum', 'remark')
+    def required(self) -> bool:
+        return ((((self.isRequired) is not None)) and ((('1') == (self.isRequired))))
+
+    # public boolean isIncrement() { return isIncrement(this.isIncrement); }
+    @property
+    def increment(self) -> bool:
+        return ((((self.isIncrement) is not None)) and ((('1') == (self.isIncrement))))
+
+    # public boolean isQuery() { return isQuery(this.isQuery); }
+    @property
+    def query(self) -> bool:
+        return ((((self.isQuery) is not None)) and ((('1') == (self.isQuery))))
+
+    # public String getCapJavaField() { return StringUtils.capitalize(javaField); }
+    @property
+    def capJavaField(self) -> str:
+        return ((self.javaField)[:1].upper() + (self.javaField)[1:] if (self.javaField) else (self.javaField))
 
 def _matches_any(value, *options):
     """StringUtils.equalsAnyIgnoreCase."""

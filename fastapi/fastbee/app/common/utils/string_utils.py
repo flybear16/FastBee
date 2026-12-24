@@ -133,6 +133,16 @@ def endsWith(value: str | None, suffix: str | None) -> bool:  # noqa: N802
     return value is not None and suffix is not None and value.endswith(suffix)
 
 
+def endsWithIgnoreCase(value: str | None, suffix: str | None) -> bool:  # noqa: N802
+    """org.apache.commons.lang3.StringUtils.endsWithIgnoreCase: false when either side is null."""
+    return value is not None and suffix is not None and value.lower().endswith(suffix.lower())
+
+
+def startsWithIgnoreCase(value: str | None, prefix: str | None) -> bool:  # noqa: N802
+    """org.apache.commons.lang3.StringUtils.startsWithIgnoreCase: false when either side is null."""
+    return value is not None and prefix is not None and value.lower().startswith(prefix.lower())
+
+
 def substringBefore(value: str | None, separator: str) -> str | None:  # noqa: N802
     """org.apache.commons.lang3.StringUtils.substringBefore: the part before the first separator,
     the whole string when there is none."""
@@ -383,3 +393,60 @@ def _containsIgnoreCase(text: str, search: str | None) -> bool:
 
 def _same(left: str, right: str) -> bool:
     return left == right or left.upper() == right.upper() or left.lower() == right.lower()
+
+
+def containsIgnoreCase(cs: Any, search: str | None) -> bool:  # noqa: N802
+    """org.apache.commons.lang3.StringUtils.containsIgnoreCase(CharSequence, CharSequence)."""
+    if cs is None or search is None:
+        return False
+    return _containsIgnoreCase(java_str(cs), search)
+
+
+def equalsAnyIgnoreCase(string: str | None, *search: str | None) -> bool:  # noqa: N802
+    """org.apache.commons.lang3.StringUtils.equalsAnyIgnoreCase(CharSequence, CharSequence...):
+    null equals nothing, not even null."""
+    if search and string is not None:
+        for item in search:
+            if item is not None and string.lower() == item.lower():
+                return True
+    return False
+
+
+def uncapitalize(string: str | None) -> str | None:  # noqa: N802
+    """org.apache.commons.lang3.StringUtils.uncapitalize: the first character to lower case; null
+    and empty stay as they are."""
+    if isEmpty(string):
+        return string
+    first = string[0]
+    lower = first.lower()
+    return string if len(lower) != 1 else lower + string[1:]
+
+
+def convertToCamelCase(name: str | None) -> str:  # noqa: N802
+    """StringUtils.convertToCamelCase: user_name -> UserName, the parts split on underscores with
+    their first letter in upper case and the rest in lower case."""
+    if isEmpty(name):
+        return ""
+    if "_" not in name:
+        return name[0].upper() + name[1:]
+    return "".join(part[0].upper() + part[1:].lower() for part in name.split("_") if part)
+
+
+def toCamelCase(s: str | None) -> str | None:  # noqa: N802
+    """StringUtils.toCamelCase: user_name -> userName; a name without underscore is returned as
+    is, null as null."""
+    if s is None:
+        return None
+    if "_" not in s:
+        return s
+    out: list[str] = []
+    upper_case = False
+    for c in s.lower():
+        if c == "_":
+            upper_case = True
+        elif upper_case:
+            out.append(c.upper())
+            upper_case = False
+        else:
+            out.append(c)
+    return "".join(out)

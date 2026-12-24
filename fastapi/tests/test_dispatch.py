@@ -20,7 +20,7 @@ import pytest
 
 from fastbee.server import Dispatcher, wire
 from fastbee.settings import Settings
-from fastbee.web import registry
+from fastbee.web import container, registry
 from fastbee.web.dispatch import AjaxResult, Application, content_disposition
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -623,3 +623,67 @@ def test_the_error_page_carries_the_same_header():
         "Content-Type",
         "Transfer-Encoding",
     ]  # Boot writes the page through a view: no length, the body in chunks
+
+
+# ---------------------------------------------------------------- response.reset(), live
+
+
+def test_a_reset_response_keeps_only_what_was_written_after_it(application, oracle_token, monkeypatch):
+    """The generator's zip download (GET /tool/gen/download) calls response.reset() and then sets
+    its own headers.  Tomcat's reset clears what the filters wrote before the servlet, the Vary
+    and CORS headers; Spring Security's X- headers are written when the response is committed,
+    so they stay.  The oracle imports a table to have a zip to send; the candidate's action is
+    replaced by one that writes the same headers, as no table is imported on its database."""
+
+    def delete_everything() -> None:
+        listing = oracle_token.raw(
+            "GET", "/tool/gen/list?pageNum=1&pageSize=100", []
+        )  # skips without the oracle
+        ids = [str(row["tableId"]) for row in json.loads(listing[2])["rows"]]
+        if ids:
+            oracle_token.raw("DELETE", "/tool/gen/" + ",".join(ids), [])
+
+    delete_everything()
+    oracle_token.raw("POST", "/tool/gen/importTable?dataName=master&tables=iot_category", [])
+    endpoint = application.router.resolve("GET", "/tool/gen/download/iot_category").endpoint
+
+    class GenController:
+        def download(self, response, tableName):
+            response.reset()
+            response.addHeader("Access-Control-Allow-Origin", "*")
+            response.addHeader("Access-Control-Expose-Headers", "Content-Disposition")
+            response.setHeader("Content-Disposition", 'attachment; filename="fastbee.zip"')
+            response.setHeader("Content-Length", "2")
+            response.setContentType("application/octet-stream; charset=UTF-8")
+            response.getOutputStream().write(b"PK")
+
+    bean = container.bean
+    monkeypatch.setattr(
+        container, "bean", lambda name: GenController() if name == endpoint.controller else bean(name)
+    )
+
+    def view(result):
+        status, wire, body = result
+        keep = {
+            name: value
+            for name, value in wire.items()
+            if name.startswith("access-control-")
+            or name in (*SECURITY, "vary", "content-disposition", "content-type")
+        }
+        return status, keep, body[:2] == b"PK"
+
+    try:
+        for headers in ([], [("Origin", "http://a.example")]):
+            ours = view(
+                call(
+                    application,
+                    "GET",
+                    "/tool/gen/download/iot_category",
+                    [("Authorization", "Bearer stub"), *headers],
+                )
+            )
+            theirs = view(oracle_token.raw("GET", "/tool/gen/download/iot_category", headers))
+            assert ours == theirs, f"oracle: {theirs}\ncandidate: {ours}"
+        assert "vary" not in ours[1] and ours[1]["access-control-allow-origin"] == "*"
+    finally:
+        delete_everything()

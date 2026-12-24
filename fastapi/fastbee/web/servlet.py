@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import email.utils
 import io
+import re
 from collections.abc import Iterator
 from typing import Any
 
@@ -381,6 +382,7 @@ class HttpServletResponse:
         self._stream: ServletOutputStream | None = None
         self.locale: str | None = None  # Content-Language, written by the connector with the headers
         self.request = None  # the request the response answers, for the redirect location
+        self.was_reset = False  # reset() was called: what the filters set before the servlet is gone
 
     def setStatus(self, status: int) -> None:
         self.status = status
@@ -415,6 +417,13 @@ class HttpServletResponse:
     def setContentType(self, content_type: str | None) -> None:
         if content_type is None:
             self.headers = [(key, val) for key, val in self.headers if not _same(key, "Content-Type")]
+            return
+        charset = _charset(content_type)
+        if charset is not None:
+            # Tomcat takes a charset parameter out of the type and renders it back, unspaced
+            parts = [part.strip() for part in content_type.split(";") if not _CHARSET_PARAM.match(part)]
+            self.setHeader("Content-Type", ";".join(parts))
+            self.setCharacterEncoding(charset)
             return
         self.setHeader("Content-Type", content_type)
 
@@ -456,6 +465,7 @@ class HttpServletResponse:
         self.status = 200
         self.headers = []
         self.body = bytearray()
+        self.was_reset = True
 
     def isCommitted(self) -> bool:
         return False
@@ -591,6 +601,9 @@ class _StringBuilder(str):
 
     def toString(self) -> str:  # noqa: N802
         return str(self)
+
+
+_CHARSET_PARAM = re.compile(r"\s*charset\s*=", re.IGNORECASE)
 
 
 def _charset(content_type: str) -> str | None:

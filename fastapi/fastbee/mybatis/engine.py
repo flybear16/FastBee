@@ -20,6 +20,7 @@ attributes are the XML statements, called like the Java mapper methods.
 
 from __future__ import annotations
 
+import importlib
 import re
 from decimal import Decimal
 from pathlib import Path
@@ -843,6 +844,7 @@ _METHOD_RE = re.compile(
 )
 _PARAM_RE = re.compile(r'@Param\("([^"]+)"\)')
 _END_RE = re.compile(r"\s*(?:throws\s+[\w.,\s]+)?;")
+_KINDS = frozenset({"one", "list", "int", "bool", "none"})
 
 
 def _java_index() -> dict[str, list[Path]]:
@@ -899,8 +901,28 @@ def _parse_interface(namespace: str) -> dict[str, str]:
             else:
                 kinds[name] = "one"
             kinds[f"_params:{name}"] = _PARAM_RE.findall(params)
+    for name, kind in _generated_returns(namespace).items():
+        kinds.setdefault(name, kind)
     _INTERFACE_CACHE[namespace] = kinds
     return kinds
+
+
+def _generated_returns(namespace: str) -> dict[str, str]:
+    """RETURNS of a generated mapper: the code generator renders a mapper's statements as XML
+    and, having no Java interface to read, what each returns as ``<Class>_mapper.py`` beside the
+    port's own modules.  A hand-written mapper has no such module."""
+    from fastbee.app.aliases import module_for
+
+    dotted = module_for(namespace)
+    try:
+        module = importlib.import_module(dotted)
+    except ModuleNotFoundError as error:
+        # the mapper module or a package of it is what is missing; anything else is a module it imports
+        if not dotted.startswith(error.name or ""):
+            raise
+        return {}
+    returns = getattr(module, "RETURNS", None)
+    return {name: kind for name, kind in (returns or {}).items() if kind in _KINDS}
 
 
 def _param_names(namespace: str, id: str) -> list[str]:

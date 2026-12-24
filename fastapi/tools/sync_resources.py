@@ -31,6 +31,12 @@ COPIES = (
     (JAVA, "fastbee-admin/src/main/resources/mybatis/mybatis-config.xml", "resources/mybatis"),
     (JAVA, "fastbee-admin/src/main/resources/application*.yml", "resources"),
     (ROOT, "docs/inventory/endpoints.json", "resources"),  # written by tools/java_inventory.py
+    # the generator's configuration and the templates that are not about Java: vue, js, sql, xml
+    (JAVA, "fastbee-plugs/fastbee-generator/src/main/resources/generator.yml", "resources"),
+    (JAVA, "fastbee-plugs/fastbee-generator/src/main/resources/vm/xml/*.vm", "app/generator/templates"),
+    (JAVA, "fastbee-plugs/fastbee-generator/src/main/resources/vm/sql/**/*.vm", "app/generator/templates"),
+    (JAVA, "fastbee-plugs/fastbee-generator/src/main/resources/vm/js/*.vm", "app/generator/templates"),
+    (JAVA, "fastbee-plugs/fastbee-generator/src/main/resources/vm/vue/*.vm", "app/generator/templates"),
 )
 MODULES = APP / "mapper_xml" / "_modules.json"  # mapper path -> the jar it is packed in
 
@@ -60,6 +66,8 @@ def sync(check_only: bool) -> int:
         for src in sources(base, pattern):
             if "/mapper/" in pattern:
                 dst = APP / target / Path(*src.parts[src.parts.index("mapper") + 1 :])
+            elif "/vm/" in pattern:
+                dst = APP / target / Path(*src.parts[src.parts.index("vm") :])
             else:
                 dst = APP / target / src.name
             if dst.exists() and dst.read_bytes() == src.read_bytes():
@@ -80,7 +88,9 @@ def sync(check_only: bool) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--check", action="store_true", help="report stale copies without changing anything")
     args = parser.parse_args()
     return sync(args.check)

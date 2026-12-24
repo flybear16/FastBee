@@ -2,7 +2,7 @@
 
 The reference is the running Java backend: docs/notes/runtime-observations.md
 records the exact count and paged SQL it logs for a paged ``GET /system/user/list``,
-and data-access-anatomy.md censuses the 499 statements this engine must load.
+and data-access-anatomy.md censuses the statements this engine must load (500 with the port's own MyBatis-Plus `insert`).
 Runs against the ``fastbee_engine_test`` copy of the seed, restored first through
 tools/dbkit.py; the development databases are never touched.
 """
@@ -205,6 +205,22 @@ def test_single_object_select_returns_none_without_a_row() -> None:
 # ---------------------------------------------------------------- (c) PageHelper
 
 
+def test_count_sql_spaces_the_commas_of_expression_lists() -> None:
+    """PageHelper counts over the statement jsqlparser reprints, and jsqlparser joins the
+    expressions of a list (a function's arguments, an IN list) by ", " whatever the mapper XML
+    wrote.  GET /iot/template/getPoints fails on a table the seed has not, so its error text
+    shows the count query: this is where the difference showed."""
+    assert pagehelper.count_sql(
+        "select m.* from iot_var_temp t inner join iot_things_model_template m"
+        " on concat(s.device_temp_id,'#',s.slave_addr) = m.temp_slave_id"
+        " where t.template_id = ? and m.x in (1,2,3) and m.y = 'a,b' and m.z = 'it''s, here'"
+    ) == (
+        "SELECT count(0) FROM iot_var_temp t INNER JOIN iot_things_model_template m"
+        " ON concat(s.device_temp_id, '#', s.slave_addr) = m.temp_slave_id"
+        " WHERE t.template_id = ? AND m.x IN (1, 2, 3) AND m.y = 'a,b' AND m.z = 'it''s, here'"
+    )
+
+
 def test_count_sql_is_exactly_the_logged_text() -> None:
     with request_scope(make_request("pageNum=2&pageSize=2")) as ctx:
         pagehelper.startPage()
@@ -281,7 +297,7 @@ def _xml_test_count() -> int:
 
 def test_all_statements_load_and_every_test_compiles() -> None:
     statements = loader.all_statements()
-    assert len(statements) == 499
+    assert len(statements) == 500
     compiled = sum(1 for stmt in statements for node in stmt.node.walk() if node.compiled is not None)
     assert compiled == _xml_test_count()  # load compiles all of them, or refuses to start
 
@@ -311,11 +327,11 @@ def test_render_every_statement_with_an_empty_parameter_object(capsys) -> None:
             needs_property += 1
     capsys.readouterr()  # keep the report on stdout through -s
     print(
-        f"\n499 statements: {rendered} render with an empty parameter object, "
+        f"\n500 statements: {rendered} render with an empty parameter object, "
         f"{needs_property} need a property the empty object lacks"
     )
-    assert rendered == 401
-    assert needs_property == 483
+    assert rendered == 402
+    assert needs_property == 484
 
 
 def test_ognl_cross_type_comparison_matches_ognl() -> None:

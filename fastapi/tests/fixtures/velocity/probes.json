@@ -1,0 +1,38 @@
+{
+ "t2": {
+  "template": "A $unknown B\nthis.$nextTick(() => {\n  x\n});\n$modal.msgSuccess(\"ok\")\n${flagTrue} ${flagFalse} ${number} ${negNumber} ${emptyString}!\n${column.dictType} [$!{column.dictType}] [$column.columnComment] [$!{column.columnComment}]\n#set($x = $column.columnComment)\nx=$x\n#set($x = $column.nope)\nx=$x\n#set($y = $column.nope)\ny=[$y]\n#if($column.columnComment.indexOf(\"（\") != -1)yes#end\n#foreach($c in $columns)\n- $foreach.count/$foreach.index $c.javaField#if($foreach.count != $columns.size()),#end\n#end\n   #set($a = \"A\")\n   #set($a = \"A\") tail\n   \n#if(true) one-line #end after\n#if(false)\n  no\n#else\n  #set($b = 1)\n  yes $b\n#end\n#break\n",
+  "expected": "A $unknown B\nthis.$nextTick(() => {\n  x\n});\n$modal.msgSuccess(\"ok\")\ntrue false 3 -1 !\nsys_yes_no [sys_yes_no] [名称（备注）] [名称（备注）]\nx=名称（备注）\nx=$x\ny=[$y]\nyes- 1/0 demoId,\n- 2/1 demoName,\n- 3/2 remark\n tail\n   \n one-line  after\n  yes 1\n"
+ },
+ "t3": {
+  "template": "A1\n#if(true)\nA2\n#end\nA3\nB1 #if(true) B2\nB3\n#if(true) C1\nC2 #end\nC3\n#foreach($c in $strings)\nD1 $c\n#end\nD2\n#set($x = \"A\")\n1:$x\n#set($x = $column.nope)\n2:$x\n#set($x = \"B\")\n3:$x\n#foreach($c in $columns)\nE:#set($comment=$c.columnComment)[$comment]#if($comment.indexOf(\"（\") != -1)HIT#end\n#end\nE:${nothing} $!nothing $!{nothing} [$emptyString]\n#if($emptyString)ES-true#elseES-false#end\n#if($column.nope == \"a\")N-eq#else#end\n#if(\"\" != $column.nope)NE-true#end\n#if($column.dictType == \"sys_yes_no\")DICT#end\n#if($column.htmlType == \"checkbox\")CB#elseif($column.htmlType == \"select\" && $column.dictType != \"\")SEL#end\nF1 ## comment\nF2 #* block comment *# F3\n#*\nmulti\n*#\nF4\nG1 #end\nG2\n#set($n = 0)\n#foreach($c in $columns)\n#set($n = $n + 1)\n#break\n#end\nn=$n\nH:${column.columnComment.substring(0, 1)} ${column.columnComment.toUpperCase()} ${emptyList.size()} ${Author.length()} ${column.columnComment.indexOf(\"x\")} ${column.columnComment.substring(3)}\nI:#if($table.isSuperColumn(\"remark\"))SUP#end #if($table.isSuperColumn(\"demoName\"))NOT#else#end\nJ:$table.menuIds[0] $menuIds ${table.menuIds[5]} $table.sub $table.crud\nK:#if($column.queryType == \"LIKE\" && $column.list)L1#end #if(!$column.pk)L2#end #if($column.pk || $column.query)L3#end\nL:#if($number > 2)GT#end #if($negNumber < 0)LT#end #if($negNumber == -1)EQN#end #if($number == 3)EQ3#end\nM:${Author}x ${\"a\" + $number} #if(${Author.length()} > 2)LEN#end\nN:$dicts.replace(\"'\", \"\")\nO:#if($column.columnComment.indexOf(\"（\") >= 0)${column.columnComment.substring(0, 2)}#end\n",
+  "expected": "A1\nA2\nA3\nB1  B2\nB3\n C1\nC2 C3\nD1 a\nD1 b\nD2\n1:A\n2:$x\n3:B\nE:[主键]\nE:[名称（备注）]HIT\nE:[$comment]HIT\nE:${nothing}   []\nNE-trueDICTSELF1 F2  F3\n\nF4\nG1 \nG2\nn=1\nH:名 名称（备注） 0 9 -1 备注）\nI:SUP \nJ:1900000000000000001 $menuIds 1900000000000000006 $table.sub true\nK:L1 L2 L3\nL:GT LT EQN EQ3\nM:kerwincuix ${\"a\" + 3} LEN\nN:sys_yes_no, sys_normal_disable\nO:名称\n"
+ },
+ "t4": {
+  "template": "A:$table.menuIds[0] $menuIds ${table.menuIds[5]} $table.className ${table.sub}\n#set($s = \"a\" + $number)\nB:$s\n#set($s2 = $column.nope + \"x\")\nC:[$s2]\n#set($s3 = \"x\" + $column.nope)\nD:[$s3]\n#set($s4 = $s + \"b\")\nE:[$s4]\nx $foo(a b) y\nx $foo(1, 2) y\nx $foo(bar => baz) y\n$p $1 $ $ foo\nF:#set($n = $n + 1)$n\n#foreach($c in $column.nope)\nnever\n#end\nG:#endif #iffy #forEach\nH:#if($column.dictType.length() > 3 && $column.dictType.substring(0,3) == \"sys\")OK#end\nI:${table.menuIds[0]}#if($table.menuIds.size() == 6)S#end\nJ:#set($q = $column.queryType)\nK:#if($q == \"LIKE\")Q#end\n#if($number + 1 == 4)ADD#end\nL:#set($big = 1900000000000000001)\n$big #if($big == $table.menuIds[0])SAME#end\nM:$column.columnComment.replace(\"（\", \"(\") $column.columnComment.replace(\"x\", \"\")\nN:$column.columnComment.length() #if($column.columnComment.length() == 6)LEN6#end\nO:#if($column.columnComment.length() != 6)NE#end\nP:#set($u = $column.columnComment.substring(0,1).toUpperCase() + $column.columnComment.substring(1))\n$u\nQ:#if(true)T1\n#elseif(true)T2\n#end\nR:#if(false)R1#elseif(false)R2#else R3#end\nS:#foreach($c in $emptyList)\nS-body\n#end\nS-end\nT:#foreach($c in $strings)${foreach.count}#if($velocityCount == 1)first#end #end\nU:this.#[[$modal]]#.x #[[\nraw ${x} #if\n]]# end\n",
+  "expected": "A:1900000000000000001 $menuIds 1900000000000000006 Demo ${table.sub}\nB:a3\nC:[$column.nopex]\nD:[x$column.nope]\nE:[a3b]\nx $foo(a b) y\nx $foo(1, 2) y\nx $foo(bar => baz) y\n$p $1 $ $ foo\nF:$n\nG:#endif #iffy #forEach\nH:OK\nI:1900000000000000001S\nJ:\nK:Q\nADDL:\n1900000000000000001 SAME\nM:名称(备注） 名称（备注）\nN:6 LEN6\nO:\nP:\n名称（备注）\nQ:T1\n\nR: R3\nS:\nS-end\nT:1 2 \nU:this.$modal.x \nraw ${x} #if\n end\n"
+ },
+ "t5": {
+  "template": "Q1:#if(true)\na\n#elseif(true)\nb\n#end\nQ2:x\nQ2:#if(true)a\n#elseif(true)b\n#end\nQ3:x\nQ3:#if(true)a\n#else\nb\n#end\nQ4:x\nQ4:#if(true)\na\n#end\nQ5:x\nb1:x #if(true)\ny\n#end\nz\nb2:x #if(true)\ny\n#end\nz\nc1:x #foreach($i in $strings)\ny\n#end\nz\ng1:x #set($a=1)\ny\ne1:#if(true)\nx #end\ny\nf1:#if(true)\nx #else\ny #end\nz\nh1:#if(true)\nx#else\ny\n#end\nz\ni1:#if(false)x#else\ny#end\nz\nj1:#if(true)\na#elseif(false)\nb#end\nc\nk1:#if(true)\na#elseif(false)\nb#else\nc#end\nd\n",
+  "expected": "Q1:a\n\nQ2:x\nQ2:a\n\nQ3:x\nQ3:a\n\nQ4:x\nQ4:a\n\nQ5:x\nb1:x y\n\nz\nb2:x y\n\nz\nc1:x y\ny\n\nz\ng1:x \ny\ne1:x \ny\nf1:x \nz\nh1:x\nz\ni1:y\nz\nj1:a\nc\nk1:a\nd\n"
+ },
+ "t6": {
+  "template": "#set($a = $column.nope)\nA:$a\n#set($b = $column.nope + \"x\")\nB:$b\n#set($c = \"x\" + $column.nope)\nC:$c\n#set($d = $column.nope + 1)\nD:$d\n#set($e = 1 + $column.nope)\nE:$e\n#set($f = $nope.foo)\nF:$f\n#set($g = $column.nope == 1)\nG:$g\n#set($h = !$column.nope)\nH:$h\n#set($i = \"abc\")\nI:$i\n#set($j = $i + $column.nope)\nJ:$j\nK:$k\n#set($l = $column.nope.indexOf(\"x\"))\nL:$l\n#set($m = $a)\nM:$m\n#foreach($c in $columns)\nN:#set($comment=$c.columnComment)[$comment]#if($comment.indexOf(\"（\") != -1)HIT#end\n#end\n#set($p = \"pre\" + $column.nope + \"post\")\nP:$p\nQ:$!{a} $!b\n#set($r = $column.nope.toUpperCase())\nR:$r\n",
+  "expected": "A:$a\nB:$column.nopex\nC:x$column.nope\nD:$d\nE:$e\nF:$f\nG:false\nH:true\nI:abc\nJ:abc$column.nope\nK:$k\nL:$l\nM:$m\nN:[主键]\nN:[名称（备注）]HIT\nN:[$comment]HIT\nP:pre$column.nopepost\nQ: $column.nopex\nR:$r\n"
+ },
+ "t7": {
+  "template": "    #if(true)\n    a\n    #end\nb\n  #if(true) x\n  #end\nc\n#if(true)\nd#end\ne\n#if(true)\nf #end\ng\n#set($v = \"s\")\n  #set($v = \"t\")\n  $v\n#foreach($i in $strings)\n    #break\n    never\n#end\nh\n   #endif\ni\n #iffy\nj\n#foreach($i in $strings)k#end\nl\n#foreach($i in $emptyList)\nm\n#else\nn\n#end\no\np #if(false)\nq\n#else\nr\n#end\ns\n",
+  "expected": "    a\nb\n x\nc\nde\nf g\n  t\nh\n   #endif\ni\n #iffy\nj\nkkl\nn\no\np r\n\ns\n"
+ },
+ "t8": {
+  "template": "a\n#endif\ni\n#iffy\nj\n#endif x\ni\n#stop\n",
+  "expected": "a\n#endif\ni\n#iffy\nj\n#endif x\ni\n"
+ },
+ "t9": {
+  "template": "#if(true)A#elseB#end\nC\n#if(true)A#elseBC#end\nD\n#if(true)A#elseif(true)B#elseC#end\nE\n",
+  "expected": "A#elseBC\nA#elseBCD\nAE\n"
+ },
+ "t10": {
+  "template": "#if($emptyString)T1#else#end F1\n#if(\"x\")T2#else#end F2\n#if($number)T3#else#end F3\n#if($emptyList)T4#else#end F4\n#if($strings)T5#else#end F5\n#if($flagFalse)T6#else#end F6\n#if($Author)T7#else#end F7\n#if(\"false\")T8#else#end F8\n#if(0)T9#else#end F9\n#if($table.columns)T10#else#end F10\n#if(\" \")T11#else#end F11\n",
+  "expected": " F1\nT2 F2\nT3 F3\n F4\nT5 F5\n F6\nT7 F7\nT8 F8\n F9\nT10 F10\nT11 F11\n"
+ }
+}

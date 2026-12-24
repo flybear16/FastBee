@@ -6,8 +6,9 @@
 
 ## 现状
 
-- 427 个接口中，320 个已移植并通过比对：验证码、登录、`getInfo`、`getRouters`（另有登出），通知公告的 5 个接口，参数配置、字典类型、字典数据、翻译导入导出的 25 个接口，部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个接口，监控的 19 个接口，通用的 12 个接口，NTP 接口，物联网的产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4 个接口，设备的 20 个、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3 个接口（MQTT 客户端管理的 2 个留待运行时），新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2 个接口，以及定时任务 8、调度日志 5 个接口。Quartz 的 cron 表达式解析与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 quartz-2.3.2 的 jar 逐条核验。`/profile/**` 下的静态文件（头像、图片、上传的文件）按 Spring MVC 的 `ResourceHttpRequestHandler` 回答：媒体类型来自 Spring Boot 自己的映射表，条件请求和字节范围与 Java 版一致（`fastbee/web/resources.py`）。通知公告的新增和修改走移植过来的 OWASP 富文本净化器。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它，导出文件按单元格与 Java 的比较。
-- 其余 107 个接口由桩回答，清单在 `docs/inventory/stubs.txt`。运行 `uv run tools/stubs.py --check` 可以确认清单是最新的。其中 30 个属于 `fastbee-http` 模块，该模块不在 Java 运行包里，不移植。
+- 427 个接口中，333 个已移植并通过比对：验证码、登录、`getInfo`、`getRouters`（另有登出），通知公告的 5 个接口，参数配置、字典类型、字典数据、翻译导入导出的 25 个接口，部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个接口，监控的 19 个接口，通用的 12 个接口，NTP 接口，物联网的产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4 个接口，设备的 20 个、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3 个接口（MQTT 客户端管理的 2 个留待运行时），新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2 个接口，定时任务 8、调度日志 5 个接口，以及代码生成的 13 个接口。Quartz 的 cron 表达式解析与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 quartz-2.3.2 的 jar 逐条核验。`/profile/**` 下的静态文件（头像、图片、上传的文件）按 Spring MVC 的 `ResourceHttpRequestHandler` 回答：媒体类型来自 Spring Boot 自己的映射表，条件请求和字节范围与 Java 版一致（`fastbee/web/resources.py`）。通知公告的新增和修改走移植过来的 OWASP 富文本净化器。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它，导出文件按单元格与 Java 的比较。
+- 代码生成（`/tool/gen/**`）按 Java 模块逐行移植。预览、下载和写出的后端代码是 Python，模板键名沿用 Java 的（`vm/java/domain.java.vm` 等）：前端用键名推导预览页的标签和高亮语言，所以页面不改。模板引擎是 Velocity 2.3 的子集（`fastbee/app/generator/util/velocity.py`），与后端自带的 velocity jar 对照过（`tests/test_velocity.py`）；vue、js、sql、xml 四类模板是 Java 模块的原文件，渲染结果与 Java 逐字节一致（`tests/test_gen_templates.py`，夹具由 `tools/gen_fixtures.py` 从对照实例采集）。
+- 其余 94 个接口由桩回答，清单在 `docs/inventory/stubs.txt`。运行 `uv run tools/stubs.py --check` 可以确认清单是最新的。其中 30 个属于 `fastbee-http` 模块，该模块不在 Java 运行包里，不移植。
 - 比对台有四层。写接口层对每个写接口恢复数据库、登录、发请求，再比较响应和数据库前后变化的行。
 - `/monitor/server` 的 CPU、内存、主机和磁盘读数与 Java 后端读的是同一批文件（`fastbee/oshi/`，按后端自带的 OSHI 6.6.5 移植，与它自带的 jar 在同一台机器上对照）。JVM 那一段报告的是 Python 进程自己：`total` 是常驻内存，`free` 是其中的文件页，`max` 是 cgroup 的内存上限（没有就取物理内存），`version` 和 `home` 是解释器的。`/monitor/server` 和 `/monitor/cache` 的数值每次都变，比对台只比形状。
 
@@ -63,6 +64,8 @@ uv run python tools/conformance.py compare --layer authed --target http://localh
 
 首行给出结论，例如 `MATCH=33, STUB=157`。桩接口上的差异计为 `STUB`，它是还没移植的接口，不是回归；`DIFF` 只统计已移植接口上的差异。
 
+四层走不到的路径另有一条旅程：`uv run python tools/gen_journey.py` 在两边各把代码生成从头走一遍（导入、编辑、同步、预览、下载、生成到路径、删除），比较每一步的响应、zip 里的文件和 `gen_table` 的行。写层的默认用例不带 query，读层只请求 id 为 1 的记录，所以“导入→预览”这条链只有它能验。
+
 加 `--verbose` 列出比对通过的请求，加 `--filter` 只比对键里含有该子串的请求。Java 代码有改动时，先在对照实例上重新录制基线：
 
 ```bash
@@ -114,4 +117,4 @@ uv run python tools/gen_owasp_data.py
 uv run python tools/gen_mime_types.py
 ```
 
-七条命令依次更新接口清单、缺失请求体时的错误文本、mapper XML 与消息包与 YAML、实体类、桩清单、富文本净化器的数据表、静态文件的媒体类型表。最后一条编译并运行 `tests/oracle/RichTextOracle.java`，从 `springboot/fastbee-admin/target/fastbee-admin.jar` 捆绑的 OWASP jar 里读出实体表、CSS 属性表和 HTML 元素表，写进 `fastbee/owasp/owasp_data.json`。换了 OWASP jar 的版本后要重跑它。最后一条编译并运行 `tests/oracle/MimeMappingsDump.java`，把 Spring Boot 的 `MimeMappings.DEFAULT` 写进 `fastbee/resources/mime/boot.properties`，并从 spring-web 的 jar 里复制 `mime.types`；换了这两个 jar 的版本后要重跑它。
+七条命令依次更新接口清单、缺失请求体时的错误文本、mapper XML 与消息包与 YAML（含代码生成器的 `generator.yml` 和 vue/js/sql/xml 模板）、实体类、桩清单、富文本净化器的数据表、静态文件的媒体类型表。最后一条编译并运行 `tests/oracle/RichTextOracle.java`，从 `springboot/fastbee-admin/target/fastbee-admin.jar` 捆绑的 OWASP jar 里读出实体表、CSS 属性表和 HTML 元素表，写进 `fastbee/owasp/owasp_data.json`。换了 OWASP jar 的版本后要重跑它。最后一条编译并运行 `tests/oracle/MimeMappingsDump.java`，把 Spring Boot 的 `MimeMappings.DEFAULT` 写进 `fastbee/resources/mime/boot.properties`，并从 spring-web 的 jar 里复制 `mime.types`；换了这两个 jar 的版本后要重跑它。
