@@ -23,7 +23,7 @@
 
 ## 现状
 
-框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册，其中 333 个已移植（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3（MQTT 客户端管理 2 个留待 P4），I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13（I5 的 NTP 1 个；登出属于安全链路，不在清单里），30 个未部署，其余 94 个由桩回答。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它。
+框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册，其中 382 个已移植（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3（MQTT 客户端管理 2 个留待 P4），I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4）（I5 的 NTP 1 个；登出属于安全链路，不在清单里），30 个未部署，其余 45 个由桩回答。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，34 个导出接口共用它。
 
 ## 工作单元
 
@@ -41,7 +41,7 @@
 | I3 | 新闻、新闻分类、事件日志、功能日志、脚本、场景联动、统计（已完成） | 46 | 27 | 027–205 | `NewsController`、`NewsCategoryController`、`EventLogController`、`FunctionLogController`、`ScriptController`、`SceneController`、`DataCenterController`、`DashBoardController` |
 | I4 | 应用端：语言、偏好、三方登录、三方平台、微信 | 32 | 18 | 006–414 | `AppLanguageController`、`AppPreferencesController`、`SocialLoginController`、`SocialPlatformController`、`WeChatController` |
 | I5 | 工具：解码、NTP、MQTT 认证与回调 | 12 | 6 | 218–229 | `ToolController` |
-| I6 | 视频：SIP 设备与通道、SIP 配置、流媒体、播放器、云台、ZLM 回调 | 49 | 34 | 266–427 | `SipDeviceController`、`SipDeviceChannelController`、`SipConfigController`、`MediaServerController`、`PlayerController`、`PtzController`、`ZmlHookController` |
+| I6 | 视频：SIP 设备与通道、SIP 配置、流媒体、播放器、云台、ZLM 回调（已完成 HTTP 层；SIP 信令留到 P4） | 49 | 34 | 266–427 | `SipDeviceController`、`SipDeviceChannelController`、`SipConfigController`、`MediaServerController`、`PlayerController`、`PtzController`、`ZmlHookController` |
 | G1 | 代码生成（已完成） | 13 | 3 | 391–403 | `GenController` |
 | H1 | HTTP 插件：Forest 示例、异步、上传、下载、拦截器 | 30 | 12 | 002–407 | `ForestExampleController`、`TestAsyncController`、`TestUploadController`、`TestDownloadController`、`InterceptorController` |
 | Q1 | 定时任务与任务日志（已完成） | 13 | 9 | 238–250 | `SysJobController`、`SysJobLogController` |
@@ -83,9 +83,9 @@ uv run pytest -q && bash tools/lint.sh
 | P0.8（已完成） | 第一个 CRUD 切片：移植 `SysNoticeController` 和它用到的切面（操作日志、分页、数据权限），移植 OWASP 富文本净化器 | 用最小的控制器把 CRUD 需要的框架缺口一次暴露出来。`SysNoticeController` 没有导出接口，Excel 导出顺延到 S2 |
 | S2（已完成） | 系统模块的第一组：先给比对台加上按单元格录制 Excel 的能力，移植 `ExcelUtil` 的导出和导入、`SimpleDateFormat`、Hutool `Convert`，再移植 `SysConfigController`、`SysDictTypeController`、`SysDictDataController`、`SysTranslateController` | 前端登录后首先调用系统模块的接口。S2 最简单，32 个导出接口从这里开始有验收 |
 | S1 → S3 → S4（已完成） | 系统模块的其余部分。S1 的用户导出带提示框的数据校验，是第一个用到它的导出。S4 带上 `/profile/**` 静态文件：媒体类型表、HTTP 日期头、字节范围、线框规则（HEAD、分块、长度） | S1 引入数据权限和缓存；S4 的静态文件是前端加载头像和图片的路径，也是响应线框第一次被原始字节比对的单元 |
-| I1（已完成）→ I2（已完成）→ I3（已完成）→ I5 → I4 → I6 | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 依赖 SIP 决策 |
+| I1（已完成）→ I2（已完成）→ I3（已完成）→ I6（已完成）→ I5 → I4 | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 的 HTTP 层在 SIP 决策后先行：它对 SIP 栈的依赖收在一个接缝上 |
 | Q1（已完成）→ G1（已完成）→ H1 | 插件模块 | 独立于业务，可以随时插入。H1 未部署，不做 |
-| P4 | 运行时：MQTT 接入、定时任务执行、SIP 信令（待定） | 依赖 I1、I2、Q1 的接口都已移植 |
+| P4 | 运行时：MQTT 接入、定时任务执行、SIP 信令（UDP 监听与发送，接缝在 `fastbee/app/sip/server/transport.py`） | 依赖 I1、I2、Q1 的接口都已移植 |
 | P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、Groovy 脚本执行、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
 
 S1 到 S4 已完成。扇出需要的提交基点已经有了：分支 `fastapi-port`（82e074cd，不推送，master 未动）。

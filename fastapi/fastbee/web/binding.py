@@ -173,7 +173,31 @@ def _scalar(text: str, base: str, service: bool = False) -> Any:
         return (parse_number_cs if service else parse_number)(text, WRAPPER.get(base, base))
     if base in ("Date", "java.util.Date", "LocalDateTime", "LocalDate", "java.time.LocalDateTime"):
         return parse_date(text)
+    enum_type = _enum_type(base)
+    if enum_type is not None:  # StringToEnumConverterFactory: Enum.valueOf of the trimmed text
+        return parse_enum(text, enum_type)
     raise TypeError(f"no converter from String to {base}")
+
+
+def _enum_type(name: str) -> type | None:
+    """The port's enum class a Java type name names, or None when it names no enum."""
+    from fastbee.app import aliases
+    from fastbee.web.jackson import JavaEnum
+
+    try:
+        resolved = aliases.resolve(name.strip())
+    except (KeyError, ImportError, AttributeError):
+        return None
+    return resolved if isinstance(resolved, type) and issubclass(resolved, JavaEnum) else None
+
+
+def parse_enum(text: str, enum_type: type) -> Any:
+    """StringToEnumConverterFactory.StringToEnum.convert: the constant of the trimmed name; a name
+    the enum has not is IllegalArgumentException, which the binder reports as a type mismatch."""
+    name = text.strip()
+    if name in enum_type.__constants__:
+        return getattr(enum_type, name)
+    raise TypeError(f"no enum constant {getattr(enum_type, '__java_name__', enum_type.__name__)}.{name}")
 
 
 INTEGERS = {"Byte", "Short", "Integer", "Long", "int", "long", "short", "byte"}

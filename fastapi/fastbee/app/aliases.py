@@ -69,7 +69,10 @@ BUILTIN = {key.lower(): value for key, value in BUILTIN.items()}
 BEAN_PACKAGES = ("domain", "entity", "vo", "dto", "model", "bo", "mq")
 # a handler parameter type outside the bean packages: its simple name is no MyBatis alias, but the
 # binder reads it in the signature and has to find the class
-OUTSIDE_BEANS = {"UserEntity": "com.fastbee.web.controller.tool.UserEntity"}
+OUTSIDE_BEANS = {
+    "UserEntity": "com.fastbee.web.controller.tool.UserEntity",
+    "Direct": "com.fastbee.sip.enums.Direct",  # the @PathVariable enum of /sip/ptz
+}
 _index: dict[str, type] | None = None
 
 

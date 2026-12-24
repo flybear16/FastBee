@@ -32,6 +32,11 @@ class FileException(JavaBaseException):
         super().__init__("file", code, args)
 
 
+def getDefaultBaseDir() -> str | None:  # noqa: N802
+    """默认上传的地址: the static defaultBaseDir field, RuoYiConfig.getProfile()."""
+    return ruo_yi_config.RuoYiConfig.getProfile()
+
+
 class FileSizeLimitExceededException(FileException):
     def __init__(self, defaultMaxSize: int):
         super().__init__("upload.exceed.maxSize", (defaultMaxSize,))

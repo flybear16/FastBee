@@ -346,6 +346,10 @@ class Application:
 
             if not preauthorize(expression)():
                 raise errors.AccessDenied()
+        if endpoint.annotation("RateLimiter") is not None:  # the rate limiter wraps the handler too
+            from fastbee.app.framework.aspectj.rate_limiter import doBefore
+
+            doBefore(endpoint, endpoint.annotation("RateLimiter"))
         if endpoint.annotation("Log") is not None:  # the operation log wraps the handler
             from fastbee.app.framework.aspectj.log_aspect import around
 

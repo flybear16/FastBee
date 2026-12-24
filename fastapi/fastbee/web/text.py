@@ -164,7 +164,11 @@ def simple_match(pattern: str | None, text: str | None) -> bool:
 
 
 def java_split(text: str, separator: str) -> list[str]:
-    """String.split with a literal separator: trailing empty strings are dropped, so "-".split("-") is []."""
+    """String.split with a literal separator: trailing empty strings are dropped, so "-".split("-")
+    is []; a text the separator is not in is the one element, so "".split("=") is [""] (JDK 8,
+    tests/test_java_split.py)."""
+    if separator not in text:
+        return [text]
     parts = text.split(separator)
     while parts and parts[-1] == "":
         parts.pop()

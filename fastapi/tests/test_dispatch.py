@@ -687,3 +687,81 @@ def test_a_reset_response_keeps_only_what_was_written_after_it(application, orac
         assert "vary" not in ours[1] and ours[1]["access-control-allow-origin"] == "*"
     finally:
         delete_everything()
+
+
+# ---------------------------------------------------------------- the rate limiter aspect
+
+
+def candidate_token() -> str:
+    """An admin token on the running candidate, read the same way the oracle's is."""
+    import redis
+
+    with httpx.Client(base_url="http://localhost:8090", trust_env=False, timeout=20) as probe:
+        cache = redis.Redis(host="localhost", port=6380, db=1, socket_connect_timeout=2)
+        captcha = probe.get("/captchaImage").json()
+        answer = json.loads(cache.get(f"captcha_codes:{captcha['uuid']}"))
+        return (
+            "Bearer "
+            + probe.post(
+                "/login",
+                json={
+                    "username": "admin",
+                    "password": "Admin@12345",
+                    "code": answer,
+                    "uuid": captcha["uuid"],
+                },
+            ).json()["token"]
+        )
+
+
+def test_rate_limiter_leaves_the_same_key_and_value(oracle_token):
+    """@RateLimiter(count = 120, LimitType.USER) of PlayerController#play: the aspect counts one
+    request under rate_limit:{userId}-{class}-{method} before the handler denies the channel."""
+    import redis
+
+    try:
+        candidate = httpx.Client(base_url="http://localhost:8090", trust_env=False, timeout=30)
+        candidate.get("/captchaImage")
+    except httpx.HTTPError:
+        pytest.skip("the candidate is not running")
+    stores = (
+        redis.Redis(host="localhost", port=6380, db=0),
+        redis.Redis(host="localhost", port=6380, db=1),
+    )
+    try:
+        for store in stores:  # a fresh count on both sides
+            for key in store.keys("rate_limit:*"):
+                store.delete(key)
+        theirs = oracle_token.raw("GET", "/sip/player/play/1/1", [])
+        token = candidate_token()
+        ours = candidate.get("/sip/player/play/1/1", headers={"Authorization": token})
+        assert theirs[0] == ours.status_code, f"oracle: {theirs[0]}\ncandidate: {ours.status_code}"
+        assert json.loads(theirs[2])["code"] == json.loads(ours.text)["code"]
+        keys = []
+        for store in stores:
+            names = sorted(key.decode() for key in store.keys("rate_limit:*"))
+            keys.append(names)
+        assert keys[0] == keys[1], f"oracle keys: {keys[0]}\ncandidate keys: {keys[1]}"
+        for name in keys[0]:
+            oracle_value = stores[0].get(name)
+            candidate_value = stores[1].get(name)
+            assert oracle_value == candidate_value, f"{name}: {oracle_value} != {candidate_value}"
+    finally:
+        candidate.close()
+
+
+# ---------------------------------------------------------------- a String to an enum, live
+
+
+@pytest.mark.parametrize(
+    ("direct", "runs"),
+    [("LEFT", True), ("%20left%20", True), ("BAD", False)],
+)
+def test_a_path_variable_binds_to_an_enum_like_the_live_server(application, oracle_token, direct, runs):
+    """A @PathVariable of an enum type goes through StringToEnumConverterFactory: the trimmed name
+    of a constant runs the handler, any other text is a type mismatch with the enum's class name."""
+    ours = call(application, "POST", f"/sip/ptz/ptz/1/1/{direct}/4", [("Authorization", "Bearer stub")])
+    theirs = oracle_token.raw("POST", f"/sip/ptz/ptz/1/1/{direct}/4", [])
+    if not runs:
+        assert "类型为：'com.fastbee.sip.enums.Direct'" in json.loads(ours[2])["msg"]
+    assert (ours[0], json.loads(ours[2])) == (theirs[0], json.loads(theirs[2])), f"oracle: {theirs[2]!r}"

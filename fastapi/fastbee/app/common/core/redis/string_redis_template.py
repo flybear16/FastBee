@@ -156,6 +156,18 @@ class _ValueOperations:
     def get(self, key: str) -> str | None:
         return _utf8(self._template.redisTemplate.get(key.encode()))
 
+    def set(self, key: str, value: str, timeout_seconds: int | None = None) -> None:
+        """ValueOperations.set: with a timeout, SET EX of the Duration's seconds."""
+        if timeout_seconds is None:
+            self._template.redisTemplate.set(key.encode(), value.encode())
+        else:
+            self._template.redisTemplate.set(key.encode(), value.encode(), ex=timeout_seconds)
+
+    def setIfAbsent(self, key: str, value: str, timeout_seconds: int | None = None) -> bool | None:  # noqa: N802
+        """ValueOperations.setIfAbsent: SET NX, null when the key was there already."""
+        reply = self._template.redisTemplate.set(key.encode(), value.encode(), nx=True, ex=timeout_seconds)
+        return True if reply else None
+
 
 class StringRedisTemplate:
     def __init__(self, client: redis.Redis) -> None:
