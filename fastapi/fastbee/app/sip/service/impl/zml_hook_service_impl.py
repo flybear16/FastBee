@@ -76,7 +76,7 @@ class ZmlHookServiceImpl:
             ret["code"] = 401
             ret["msg"] = "Unauthorized"
             return ret
-        log.debug("[ZLM HOOK] 播放鉴权通过, %s %s->%s->{}/{}", mediaServerId, id, schema, app, streamId)
+        log.debug("[ZLM HOOK] 播放鉴权通过, %s %s->%s->%s/%s", mediaServerId, id, schema, app, streamId)
         ret["code"] = 0
         ret["msg"] = "success"
         if sinfo.pushing:
@@ -108,7 +108,7 @@ class ZmlHookServiceImpl:
         ret = HashMap()
         sinfo = self.findRtpSession(json)
         if sinfo is not None:
-            log.warn("[ZLM HOOK] 推流鉴权, %s->%s->{}/{}", mediaServerId, schema, app, streamId)
+            log.warn("[ZLM HOOK] 推流鉴权, %s->%s->%s/%s", mediaServerId, schema, app, streamId)
             ret["code"] = 0
             ret["msg"] = "success"
             type_ = _type(sinfo)
@@ -139,7 +139,7 @@ class ZmlHookServiceImpl:
             sinfo.pushing = True
             self.videoSessionManager.put(sinfo, None)
         else:
-            log.warn("[ZLM HOOK] 推流鉴权失败, %s->%s->{}/{}", mediaServerId, schema, app, streamId)
+            log.warn("[ZLM HOOK] 推流鉴权失败, %s->%s->%s/%s", mediaServerId, schema, app, streamId)
             ret["code"] = 401
             ret["msg"] = "Unauthorized"
         return ret
@@ -149,7 +149,7 @@ class ZmlHookServiceImpl:
         schema = get_string(json, "schema")
         app = get_string(json, "app")
         streamId = get_string(json, "stream")
-        log.warn("[ZLM HOOK] 流无人观看, %s->%s->{}/{}", mediaServerId, schema, app, streamId)
+        log.warn("[ZLM HOOK] 流无人观看, %s->%s->%s/%s", mediaServerId, schema, app, streamId)
         ret = HashMap()
         sinfo = self.findRtpSession(json)
         if sinfo is not None:
@@ -166,7 +166,7 @@ class ZmlHookServiceImpl:
         schema = get_string(json, "schema")
         app = get_string(json, "app")
         streamId = get_string(json, "stream")
-        log.warn("[ZLM HOOK] 流未找到, %s %s->%s->{}/{}", mediaServerId, id, schema, app, streamId)
+        log.warn("[ZLM HOOK] 流未找到, %s %s->%s->%s/%s", mediaServerId, id, schema, app, streamId)
         ret = HashMap()
         ret["code"] = 0
         ret["msg"] = "success"
@@ -183,7 +183,7 @@ class ZmlHookServiceImpl:
         sinfo = self.findRtpSession(json)
         if sinfo is not None:
             if regist:
-                log.info("[ZLM HOOK] 流注册, %s->%s->{}/{}", mediaServerId, schema, app, streamId)
+                log.info("[ZLM HOOK] 流注册, %s->%s->%s/%s", mediaServerId, schema, app, streamId)
                 if schema == "rtsp" and _type(sinfo) == "play":
                     mediaInfo = self.mediaServerService.selectMediaServerByServerId(sinfo.mediaServerId)
                     if mediaInfo is not None:
@@ -203,7 +203,7 @@ class ZmlHookServiceImpl:
                         )
                 sinfo.pushing = True
             else:
-                log.info("[ZLM HOOK] 流注销, %s->%s->{}/{}", mediaServerId, schema, app, streamId)
+                log.info("[ZLM HOOK] 流注销, %s->%s->%s/%s", mediaServerId, schema, app, streamId)
                 if sinfo is not None:
                     if sinfo.pushing:
                         sinfo.pushing = False
@@ -236,11 +236,11 @@ class ZmlHookServiceImpl:
                 time = sinfo.onPlaytime - 1
                 sinfo.onPlaytime = time
                 log.info(
-                    "[ZLM HOOK] 播放器断开，流量统计事件, %s->%s->{}/{}", mediaServerId, schema, app, streamId
+                    "[ZLM HOOK] 播放器断开，流量统计事件, %s->%s->%s/%s", mediaServerId, schema, app, streamId
                 )
             else:
                 log.info(
-                    "[ZLM HOOK] 推流器断开，流量统计事件, %s->%s->{}/{}", mediaServerId, schema, app, streamId
+                    "[ZLM HOOK] 推流器断开，流量统计事件, %s->%s->%s/%s", mediaServerId, schema, app, streamId
                 )
                 sinfo.pushing = False
                 sinfo.player = 0

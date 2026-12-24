@@ -7,9 +7,11 @@
 # snapshots/seed.sql.gz before each layer, exactly as it does for the oracle, and flushes
 # that Redis index; nothing here touches the `fastbee` database or the Redis on port 6379.
 #
-# The oracle's JVM takes the default locale of this machine (zh_CN) for messages that are
-# not resolved from a request; LC_ALL makes the candidate take the same one.  The broker ports
-# are the oracle's too: no broker runs here, but an endpoint answers with the configured port.
+# The oracle's JVM takes the default locale of this machine (zh_CN) for the same reasons
+# LC_ALL names below.  The configured broker ports are the oracle's too, so that an endpoint
+# answers with the same port; the candidate's own broker and websocket listeners bind other
+# ports (FASTBEE_BROKER_LISTEN_PORT, FASTBEE_BROKER_WS_LISTEN_PORT, FASTBEE_SIP_LISTEN_PORT:
+# a configuration surface only the replica has, see docs/plan.md, the runtime phase).
 #
 # Usage: tools/candidate.sh start|stop|status|wait|restart
 #   wait  blocks until the log reports the server is up, or failed.
@@ -39,7 +41,11 @@ start() {
   mkdir -p "$RUN/candidate-upload"
   # the MQTT server password and the callback and webhook tokens, the same on the oracle
   set -a; . "$ROOT/tools/harness_tokens.env"; set +a
-  setsid nohup env LC_ALL=zh_CN.UTF-8 TZ=Asia/Shanghai uv run --project "$ROOT" fastbee-server \
+  setsid nohup env LC_ALL=zh_CN.UTF-8 TZ=Asia/Shanghai \
+    FASTBEE_BROKER_LISTEN_PORT=${FASTBEE_BROKER_LISTEN_PORT:-1886} \
+    FASTBEE_BROKER_WS_LISTEN_PORT=${FASTBEE_BROKER_WS_LISTEN_PORT:-8086} \
+    FASTBEE_SIP_LISTEN_PORT=${FASTBEE_SIP_LISTEN_PORT:-5062} \
+    uv run --project "$ROOT" fastbee-server \
     --server.port=$HTTP_PORT \
     --spring.datasource.dynamic.datasource.master.url="$URL" \
     --spring.datasource.dynamic.datasource.master.username=root \

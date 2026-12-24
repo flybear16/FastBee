@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
+from contextlib import asynccontextmanager
 from typing import Any
 
 import redis
@@ -67,6 +68,9 @@ def wire(settings: Settings | None = None) -> Application:
     container.register("org.springframework.data.redis.core.StringRedisTemplate", StringRedisTemplate(client))
     token = framework.wire(settings, cache)
     system.wire()
+    from fastbee.app.mqtt import wiring as mqtt_wiring
+
+    mqtt_wiring.wire()
     wire_quartz()
     signatures = _signatures()
     return Application(
@@ -163,10 +167,27 @@ class Dispatcher:
 def create_app(settings: Settings | None = None) -> FastAPI:
     """The application uvicorn runs: ``fastbee.app:app`` after ``wire`` has configured it."""
     application = wire(settings)
-    app = FastAPI(title="FastBee", docs_url="/docs", redoc_url="/redoc", openapi_url="/openapi.json")
+    app = FastAPI(
+        title="FastBee",
+        docs_url="/docs",
+        redoc_url="/redoc",
+        openapi_url="/openapi.json",
+        lifespan=_broker_lifespan,
+    )
     _register_inventory(app)
     app.add_middleware(Dispatcher, application=application)
     return app
+
+
+@asynccontextmanager
+async def _broker_lifespan(app: FastAPI):
+    """The embedded MQTT broker (MQTTBootStrap's two @Bean servers) starts and stops with the
+    application, on uvicorn's event loop."""
+    from fastbee.app.mqtt import wiring
+
+    await wiring.start_broker()
+    yield
+    await wiring.stop_broker()
 
 
 def _register_inventory(app: FastAPI) -> None:

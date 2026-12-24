@@ -10,11 +10,7 @@ The broker tokens are the test values of tools/harness_tokens.env, which both in
 the callback token in X-FastBee-Callback-Token reaches the device authentication code, the
 webhook token in X-FastBee-Webhook-Token the device status updates.
 
-Two things are muted for the runtime phase and printed as ``gap`` lines:
-
-  - ``GET /iot/mqtt/clients?serverCode=...`` lists the sessions of the embedded broker, and the
-    oracle's broker keeps its own client's session while the candidate's store is empty until
-    that broker is ported; the step asserts exactly that empty answer.
+One thing is muted for the runtime phase and printed as a ``gap`` line:
   - the seed schedules ``deviceJob.syncDeviceStatus`` every minute: a device the authentication
     added is online (3) and has no broker session, so the oracle sets it offline (4) at the next
     minute.  The candidate's triggers do not fire yet, so for those rows the oracle's 3 or 4
@@ -483,7 +479,9 @@ def run(side: Side, problems: list[str]) -> None:
     step("genSdk empty param", "GET", "/iot/tool/genSdk?deviceChip=")
     step("genSdk deviceChip=1", "GET", "/iot/tool/genSdk?deviceChip=1")
     step("clients no serverCode", "GET", "/iot/mqtt/clients")
-    step("clients with serverCode", "GET", "/iot/mqtt/clients?serverCode=MQTT&pageSize=5&pageNum=1", gap=True)
+    # isClient=1 hides the ids that start with server/web/phone/test: the oracle's own broker
+    # client among them, which the candidate has only once the platform client is ported (R2)
+    step("clients with serverCode", "GET", "/iot/mqtt/clients?serverCode=MQTT&pageSize=5&pageNum=1&isClient=1")
     step("clients isClient", "GET", "/iot/mqtt/clients?serverCode=MQTT&pageSize=5&pageNum=1&isClient=1")
     step("clients by clientId", "GET", "/iot/mqtt/clients?clientId=no-such&serverCode=MQTT")
     step("clientOut missing", "GET", "/iot/mqtt/client/out?clientId=no-such")

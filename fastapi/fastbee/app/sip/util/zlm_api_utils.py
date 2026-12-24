@@ -303,7 +303,7 @@ class ZlmApiUtils:
                 if get_integer(jsonObject, "code") == 0:
                     result = get_integer(jsonObject, "port")
                 else:
-                    log.error("创建RTP Server 失败 {}: ", get_string(jsonObject, "msg"))
+                    log.error("创建RTP Server 失败 %s: ", get_string(jsonObject, "msg"))
             else:
                 log.error("创建RTP Server 失败: 请检查ZLM服务")
         return result

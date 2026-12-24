@@ -310,7 +310,7 @@ class ExcelUtil:
             self.wb.write(out)
             response.getOutputStream().write(out.getvalue())
         except Exception as e:  # Java logs it and leaves the response as it is
-            log.error("导出Excel异常{}", e)
+            log.error("导出Excel异常%s", e)
 
     def exportExcelToFile(self):  # noqa: N802
         try:
@@ -321,7 +321,7 @@ class ExcelUtil:
             Path(self.getAbsoluteFile(filename)).write_bytes(out.getvalue())
             return AjaxResult.success(filename)
         except Exception as e:
-            log.error("导出Excel异常{}", e)
+            log.error("导出Excel异常%s", e)
             raise UtilException("导出Excel失败，请联系网站管理员！")
 
     def writeSheet(self) -> None:  # noqa: N802
@@ -456,7 +456,7 @@ class ExcelUtil:
                     self.setCellVo(value, attr, cell)
                 self.addStatisticsData(column, self._java_text(value), attr)
         except Exception as e:  # Java logs it and goes on with the next column
-            log.error("导出Excel失败{}", e)
+            log.error("导出Excel失败%s", e)
         return cell
 
     @staticmethod
@@ -578,7 +578,7 @@ class ExcelUtil:
         try:
             return self._import_sheet("", stream, titleNum)
         except Exception as e:  # Java logs it and answers the message
-            log.error("导入Excel异常{}", e)
+            log.error("导入Excel异常%s", e)
             raise UtilException(str(e) or None)
 
     def importExcelFrom(self, sheetName: str, stream, titleNum: int) -> list:  # noqa: N802
