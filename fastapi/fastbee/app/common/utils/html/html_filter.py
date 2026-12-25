@@ -170,9 +170,8 @@ class HTMLFilter:
                 "vAllowedEntities",
             )
             for key in required:
-                assert key in conf, (
-                    f"configuration requires {key}"
-                )  # a Java assert: off in the JVM by default
+                if key not in conf:
+                    raise KeyError(f"configuration requires {key}")
             self.vAllowed = conf["vAllowed"]
             self.vSelfClosingTags = conf["vSelfClosingTags"]
             self.vNeedClosingTags = conf["vNeedClosingTags"]

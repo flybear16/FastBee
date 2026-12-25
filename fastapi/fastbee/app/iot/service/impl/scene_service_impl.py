@@ -5,6 +5,7 @@ effect and comes with the runtime (P4); the scheduler's side of a timing trigger
 
 from __future__ import annotations
 
+import logging
 import threading
 
 from fastbee.app.common.utils import date_utils, security_utils, string_utils
@@ -15,6 +16,8 @@ from fastbee.app.iot.model.script_template import ScriptTemplate
 from fastbee.mybatis.tx import transactional
 from fastbee.web import container
 from fastbee.web.errors import NullPointerException
+
+log = logging.getLogger("fastbee")
 
 
 class _HutoolSnowflake:
@@ -156,7 +159,7 @@ class SceneServiceImpl:
             try:
                 self.jobService.changeStatus(device_job)
             except Exception:  # noqa: BLE001  e.printStackTrace()
-                pass
+                log.exception("changeStatus of the scene's job failed")
         update_scene = Scene()
         update_scene.sceneId = scene.sceneId
         update_scene.enable = enable
@@ -347,7 +350,7 @@ class SceneServiceImpl:
             device_job.deviceName = "场景联动定时触发"
             self.jobService.insertJob(device_job)
         except Exception:  # noqa: BLE001  e.printStackTrace()
-            pass
+            log.exception("insertJob of the scene's timer job failed")
 
     @staticmethod
     def _new_scene_script(scene: Scene | None):

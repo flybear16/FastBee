@@ -580,7 +580,8 @@ class _Reader:
         start = self.i
         self.ws()
         match = _IDENT.match(self.s, self.i + 1)
-        assert match is not None
+        if match is None:  # the dispatcher only routes here for '#' + identifier
+            raise RuntimeError("velocity parser: expected an identifier after '#'")
         self.i = match.end()
         out.append(Text(self.s[start : self.i]))
         return False
@@ -615,7 +616,8 @@ class _Reader:
         self.i += 1  # a lone backslash
         if s.startswith("#", self.i) and _IDENT.match(s, self.i + 1):
             match = _IDENT.match(s, self.i + 1)
-            assert match is not None
+            if match is None:  # guarded by the startswith("#") check above
+                raise RuntimeError("velocity parser: expected an identifier after '#'")
             out.append(Text(s[self.i : match.end()]))  # \#if is the text "#if"
             self.i = match.end()
             return False

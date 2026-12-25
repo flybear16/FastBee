@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import Any
 
 from fastbee.app.common.core.domain.common_result import CommonResult
-from fastbee.web.errors import ServiceException
+from fastbee.web.errors import JavaError, ServiceException
 
 SUCCESS_CODE = 0  # GlobalErrorCodeConstants.SUCCESS.getCode()
 
@@ -22,7 +22,8 @@ def success(data: Any = None) -> CommonResult:
 
 def error(code: int | None = None, msg: str | None = None) -> CommonResult:
     """CommonResult.error(Integer, String): Assert.isTrue(!isSuccess(code), "code 必须是错误的！")."""
-    assert code != SUCCESS_CODE, "code 必须是错误的！"
+    if code is None or code == SUCCESS_CODE:  # Assert.isTrue throws IllegalArgumentException
+        raise JavaError("code 必须是错误的！", "java.lang.IllegalArgumentException")
     result = CommonResult()
     result.code = code
     result.msg = msg

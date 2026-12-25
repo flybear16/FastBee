@@ -42,7 +42,8 @@ DB_TZ = dt.timezone(dt.timedelta(hours=8))
 # The application zone as JDK 8 keeps it (fastbee/web/tztable.py): its table row, and so its
 # history, from the local mean time of 1900 to the daylight saving of 1986-1991.
 APP_ZONE = zones.row_of("Asia/Shanghai")
-assert APP_ZONE is not None
+if APP_ZONE is None:
+    raise RuntimeError("the tz table has no row for Asia/Shanghai")
 APP_TZ = zones.Zone(APP_ZONE)  # the same zone for datetime.astimezone, now and fromtimestamp
 # GregorianCalendar reads and writes dates before 1582-10-15 in the Julian calendar
 CUTOVER_ORDINAL = dt.date(1582, 10, 15).toordinal()
