@@ -143,6 +143,11 @@ class Dispatcher:
             return await self.app(scope, receive, send)
         if scope["path"] in DOCS_PATHS:  # FastAPI's own OpenAPI page, below the Java contract
             return await self.app(scope, receive, send)
+        if scope["path"].startswith("/druid"):  # the stat-view-servlet's paths, outside Spring MVC as on Java
+            from fastbee.db import druid_console
+
+            if await druid_console.handle(scope, receive, send):
+                return
         body = b""
         while True:
             message = await receive()

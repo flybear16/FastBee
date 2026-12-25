@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any, NamedTuple
@@ -21,6 +22,8 @@ from typing import Any, NamedTuple
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import DBAPIError
+
+from fastbee.db.druid_console import STATS
 
 SETTINGS: dict[str, Any] = {
     "host": os.environ.get("FASTBEE_DB_HOST", "localhost"),
@@ -79,16 +82,20 @@ def engine() -> Engine:
             pool_pre_ping=True,
             pool_recycle=1800,
         )
+        STATS.attach_pool(_engine)
     return _engine
 
 
 def execute(sql: str, params: dict[str, Any] | None = None) -> Result:
     """Run one statement. On the transaction's connection when one is open, else
-    on its own pooled connection committed immediately."""
+    on its own pooled connection committed immediately. Every statement the wall
+    filter let through passes here, so this is where the console's SQL stats time it."""
     conn = getattr(_local, "conn", None)
     own = conn is None
     if own:
         conn = engine().connect()
+    STATS.record_passed()
+    started = time.perf_counter()
     try:
         result = conn.execute(text(sql), params or {})
         columns = _columns(result) if result.returns_rows else {}
@@ -97,9 +104,11 @@ def execute(sql: str, params: dict[str, Any] | None = None) -> Result:
         lastrowid = result.lastrowid if result.returns_rows is False else None
         if own:
             conn.commit()
+        STATS.record_sql(sql, (time.perf_counter() - started) * 1000, error=False)
         return Result(rows, rowcount, lastrowid, columns)
     except DBAPIError as error:  # SQLAlchemy wraps the driver's exception; it carries the SQLSTATE
         errno, _, sqlstate = error.orig.args[0], error.orig.args[1:], getattr(error.orig, "sqlstate", None)
+        STATS.record_sql(sql, (time.perf_counter() - started) * 1000, error=True)
         raise SqlError(int(errno), str(_[0]) if _ else "", sqlstate) from None
     finally:
         if own:

@@ -210,6 +210,9 @@ class BaseMapper:
         from fastbee.mybatis import sql_errors, wall
 
         violation = wall.violation(sql)
+        from fastbee.db import druid_console
+
+        druid_console.STATS.record_refusal(sql)
         message, code = wall.exception_message(violation, sql)
         cause = f"java.sql.SQLException: {message}"
         resource = self.namespace.replace(".", "/") + ".java (best guess)"

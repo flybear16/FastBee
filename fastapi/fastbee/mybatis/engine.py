@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 from fastbee.app import aliases
+from fastbee.db import druid_console
 from fastbee.db import engine as db
 from fastbee.mybatis import jdbc_types, loader, ognl, pagehelper, sql_errors, type_handlers, wall
 from fastbee.mybatis.loader import Node, Statement
@@ -524,6 +525,7 @@ def _guard(stmt: Statement, sql: str, *, reading: bool, statement_id: str | None
     before MySQL sees the ones it will not pass."""
     found = wall.violation(sql)
     if found is not None:
+        druid_console.STATS.record_refusal(sql)
         raise JavaError(
             *sql_errors.wall_violation(stmt, sql, found, reading=reading, statement_id=statement_id)
         ) from None
