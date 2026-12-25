@@ -1,0 +1,7 @@
+# 工具产物(video2code 验收截图/清单)
+.v2c/
+
+# 运行时数据(文件上传目录、日志、进程 pid)
+uploadPath/
+logs/
+*.pid
