@@ -44,6 +44,10 @@ start() {
   mkdir -p "$RUN/candidate-upload"
   # the MQTT server password and the callback and webhook tokens, the same on the oracle
   set -a; . "$ROOT/tools/harness_tokens.env"; set +a
+  # the SIP listener binds sip.ip, a LAN address that is not this machine's: with SIP enabled the
+  # replica binds 127.0.0.1 instead, the override the oracle script makes too
+  SIP_ARGS=(--sip.enabled="${CANDIDATE_SIP_ENABLED:-false}")
+  [ "${CANDIDATE_SIP_ENABLED:-false}" = "true" ] && SIP_ARGS+=(--sip.ip=127.0.0.1)
   setsid nohup env LC_ALL=zh_CN.UTF-8 TZ=Asia/Shanghai \
     FASTBEE_BROKER_LISTEN_PORT=${FASTBEE_BROKER_LISTEN_PORT:-1886} \
     FASTBEE_BROKER_WS_LISTEN_PORT=${FASTBEE_BROKER_WS_LISTEN_PORT:-8086} \
@@ -57,7 +61,7 @@ start() {
     --spring.redis.database=$REDIS_INDEX \
     --server.broker.port=1885 \
     --server.broker.websocket-port=8084 \
-    --sip.enabled="${CANDIDATE_SIP_ENABLED:-false}" \
+    "${SIP_ARGS[@]}" \
     --fastbee.profile="$RUN/candidate-upload" \
     >"$LOG" 2>&1 &
   echo $! >"$PIDFILE"

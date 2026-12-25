@@ -12,7 +12,7 @@ from fastbee.web.errors import NullPointerException
 from fastbee.web.jackson import HashMap
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.ZmlHookServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.ZmlHookServiceImpl")
 
 _STREAM_ID = re.compile("[a-zA-Z0-9_-]{1,256}")
 

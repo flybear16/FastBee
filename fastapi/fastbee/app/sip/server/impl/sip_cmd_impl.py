@@ -15,7 +15,7 @@ from fastbee.app.sip.util.sip_util import SipUtil
 from fastbee.web import container
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.SipCmdImpl")
+log = logging.getLogger("com.fastbee.sip.server.impl.SipCmdImpl")
 
 
 class SipCmdImpl:

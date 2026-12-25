@@ -17,6 +17,18 @@ def _merge(direct, code: int) -> int:
 
 
 class DeviceControl(SipMessage):
+    __xml__ = (
+        ("DeviceID", "deviceId", "str"),
+        ("SN", "sn", "str"),
+        ("PTZCmd", "ptzCmd", "str"),
+        ("RecordCmd", "recordCmd", "str"),
+        ("GuardCmd", "guardCmd", "str"),
+        ("AlarmCmd", "alarmCmd", "str"),
+        ("IFameCmd", "iFameCmd", "str"),
+        ("DragZoomIn", "dragZoomIn", "bean:DragZoom"),
+        ("DragZoomOut", "dragZoomOut", "bean:DragZoom"),
+    )
+
     def __init__(self) -> None:
         self.deviceId: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "DeviceID")
         self.sn: str | None = None  # noqa: N806
@@ -94,6 +106,15 @@ class DeviceControl(SipMessage):
 
 
 class DragZoom:
+    __xml__ = (
+        ("Length", "length", "int"),
+        ("Width", "width", "int"),
+        ("MidPointX", "midPointX", "int"),
+        ("MidPointY", "midPointY", "int"),
+        ("LengthX", "lengthX", "int"),
+        ("LengthY", "lengthY", "int"),
+    )
+
     # 播放窗口长度像素值
     def __init__(self) -> None:
         self.length: int = 0

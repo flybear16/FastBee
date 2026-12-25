@@ -8,7 +8,7 @@ from fastbee.app.sip.server.msg.device_control import DeviceControl
 from fastbee.web import container
 from fastbee.web.jackson import HashMap
 
-log = logging.getLogger("fastbee.PtzCmdServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.PtzCmdServiceImpl")
 
 
 class PtzCmdServiceImpl:

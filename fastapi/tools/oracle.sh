@@ -38,6 +38,10 @@ start() {
   mkdir -p "$RUN/oracle-upload"
   # the MQTT server password and the callback and webhook tokens, the same on the candidate
   set -a; . "$ROOT/tools/harness_tokens.env"; set +a
+  # the SIP listener binds sip.ip, a LAN address that is not this machine's: with SIP enabled the
+  # backend binds 127.0.0.1 instead (the candidate makes the same override, so their answers agree)
+  SIP_ARGS=(--sip.enabled="${ORACLE_SIP_ENABLED:-false}")
+  [ "${ORACLE_SIP_ENABLED:-false}" = "true" ] && SIP_ARGS+=(--sip.ip=127.0.0.1)
   # logback.xml logs to D:/logs, a relative directory on Linux: keep it out of the project root
   (cd "$RUN" && setsid nohup "$JAVA" -Duser.timezone=Asia/Shanghai -Xms512m -Xmx1024m -jar "$JAR" \
     --server.port=$HTTP_PORT \
@@ -48,7 +52,7 @@ start() {
     --spring.redis.database=0 \
     --server.broker.port=1885 \
     --server.broker.websocket-port=8084 \
-    --sip.enabled="${ORACLE_SIP_ENABLED:-false}" \
+    "${SIP_ARGS[@]}" \
     --fastbee.profile="$RUN/oracle-upload" \
     >"$LOG" 2>&1 & echo $! >"$PIDFILE")
   echo "oracle starting (pid $(pid)), log $LOG"

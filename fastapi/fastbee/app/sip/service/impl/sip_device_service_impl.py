@@ -12,7 +12,7 @@ from fastbee.web import container
 from fastbee.web.errors import JavaError
 from fastbee.web.text import java_parse_long, java_str
 
-log = logging.getLogger("fastbee.SipDeviceServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.SipDeviceServiceImpl")
 
 
 class SipDeviceServiceImpl:

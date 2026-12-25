@@ -8,7 +8,7 @@ from fastbee.app.common.core.redis.redis_key_builder import RedisKeyBuilder
 from fastbee.web import container
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.InviteServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.InviteServiceImpl")
 
 
 def _type_name(type) -> str:  # noqa: A002

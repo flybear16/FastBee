@@ -197,13 +197,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 async def _broker_lifespan(app: FastAPI):
     """The embedded MQTT broker (MQTTBootStrap's two @Bean servers) starts and stops with the
     application, on uvicorn's event loop; the gateway boot (StartBoot, the ApplicationRunner)
-    follows once the broker listens."""
+    follows once the broker listens.  SipLayer's two beans are singletons too: built here, the
+    UDP listening point opening with SIP enabled."""
     from fastbee.app.gateway.boot import wiring as gateway_boot
     from fastbee.app.mqtt import wiring
+    from fastbee.app.sip.server import sip_layer
 
     await wiring.start_broker()
+    sip_layer.createSipFactory()
+    sip_layer.udpSipServer()
+    await sip_layer.start_listener()  # SipLayer.startUdpListener: the UDP listening point
     await gateway_boot.start()
     yield
+    await sip_layer.stop_listener()
     await wiring.stop_broker()
 
 

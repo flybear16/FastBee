@@ -14,6 +14,23 @@ class StreamMode:
 
 
 class GB28181Device(SipMessage):
+    __xml__ = (
+        ("DeviceID", "id", "str"),
+        ("DeviceName", "name", "str"),
+        ("Manufacturer", "manufacturer", "str"),
+        ("Model", "model", "str"),
+        ("Firmware", "firmware", "str"),
+        ("transport", "transport", "str"),
+        ("streamMode", "streamMode", "raw"),
+        ("host", "host", "str"),
+        ("port", "port", "int"),
+        ("online", "online", "boolean"),
+        ("Channel", "channelNumber", "int"),
+        ("channelList", "channelList", "list:str"),
+        ("SN", "sn", "str"),
+        ("heartBeatInterval", "heartBeatInterval", "long"),
+    )
+
     def __init__(self) -> None:
         self.id: str | None = None  # @JsonProperty("DeviceID")
         self.name: str | None = None  # 设备名  # @JsonProperty("DeviceName")

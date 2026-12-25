@@ -7,6 +7,14 @@ from fastbee.web.text import java_str
 
 
 class ConfigDownload(SipMessage):
+    __xml__ = (
+        ("DeviceID", "deviceId", "str"),
+        ("SN", "sn", "str"),
+        ("ConfigType", "configType", "str"),
+        ("BasicParam", "basicParam", "bean:BasicParam"),
+        ("VideoParamOp", "videoParamOp", "bean:VideoParamOp"),
+    )
+
     def __init__(self) -> None:
         self.deviceId: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "DeviceID")
         self.sn: str | None = None  # noqa: N806
@@ -57,6 +65,16 @@ class ConfigType:
 
 
 class BasicParam:
+    __xml__ = (
+        ("Name", "name", "str"),
+        ("Expiration", "expiration", "str"),
+        ("HeartBeatInterval", "heartBeatInterval", "int"),
+        ("HeartBeatCount", "heartBeatCount", "int"),
+        ("PositionCapability", "positionCapability", "int"),
+        ("Longitude", "longitude", "float"),
+        ("Latitude", "latitude", "float"),
+    )
+
     def __init__(self) -> None:
         self.name: str | None = None  # @JacksonXmlProperty(localName = "Name")
         self.expiration: str | None = None  # @JacksonXmlProperty(localName = "Expiration")
@@ -80,6 +98,11 @@ class BasicParam:
 
 
 class VideoParamOp:
+    __xml__ = (
+        ("DownloadSpeed", "downloadSpeed", "str"),
+        ("Resolution", "resolution", "str"),
+    )
+
     def __init__(self) -> None:
         self.downloadSpeed: str | None = None  # @JacksonXmlProperty(localName = "DownloadSpeed")
         self.resolution: str | None = None  # @JacksonXmlProperty(localName = "Resolution")

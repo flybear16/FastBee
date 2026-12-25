@@ -13,7 +13,7 @@ from fastbee.fastjson import dumps as java_json_to_string
 from fastbee.web import container
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.VideoMqttService")
+log = logging.getLogger("com.fastbee.sip.service.impl.VideoMqttService")
 
 
 class VideoMqttService:
@@ -49,7 +49,13 @@ class VideoMqttService:
             iotdevice.firmwareVersion = Decimal("1.0")  # BigDecimal.valueOf(1.0)
             iotdevice.networkIp = device.ip  # noqa: N806
             self.deviceMapper.updateDevice(iotdevice)
-            deviceSummary = SipDeviceSummary(device)
+            deviceSummary = SipDeviceSummary()  # SipDeviceSummary(SipDevice)
+            deviceSummary.manufacturer = device.manufacturer
+            deviceSummary.firmware = device.firmware
+            deviceSummary.transport = device.transport
+            deviceSummary.streammode = device.streamMode
+            deviceSummary.port = device.port
+            deviceSummary.hostaddress = device.hostAddress
             iotdevice.summary = java_json_to_string(deviceSummary, class_names=False)
             productId = sipConfig.productId  # noqa: N806
             if productId is not None and productId != -1 and productId != 0:

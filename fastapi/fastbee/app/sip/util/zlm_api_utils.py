@@ -30,7 +30,7 @@ from fastbee.web.errors import NullPointerException
 from fastbee.web.jackson import HashMap
 from fastbee.web.text import java_parse_int, java_str
 
-log = logging.getLogger("fastbee.ZlmApiUtils")
+log = logging.getLogger("com.fastbee.sip.util.ZlmApiUtils")
 
 CONNECT_TIMEOUT = 5  # 秒, OkHttp connectTimeout(5, SECONDS)
 READ_TIMEOUT = 10  # 秒, OkHttp readTimeout(10, SECONDS)

@@ -9,7 +9,7 @@ from fastbee.fastjson import get_boolean, get_integer
 from fastbee.web import container
 from fastbee.web.errors import AccessDenied
 
-log = logging.getLogger("fastbee.PlayServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.PlayServiceImpl")
 
 STREAM_START_TIMEOUT = 15 * 1000  # TimeUnit.SECONDS.toMillis(15)
 

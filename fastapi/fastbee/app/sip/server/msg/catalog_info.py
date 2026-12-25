@@ -13,6 +13,13 @@ if TYPE_CHECKING:
 
 
 class CatalogInfo(SipMessage):
+    __xml__ = (
+        ("DeviceID", "deviceId", "str"),
+        ("SN", "sn", "str"),
+        ("SumNum", "_sumNum", "str"),
+        ("DeviceList", "channelList", "list:GB28181DeviceChannel"),
+    )
+
     def __init__(self) -> None:
         self.deviceId: str | None = None  # noqa: N806  # @JacksonXmlProperty(localName = "DeviceID")
         self.sn: str | None = None  # noqa: N806

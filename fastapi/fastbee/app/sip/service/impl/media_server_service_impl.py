@@ -20,7 +20,7 @@ from fastbee.web.errors import AccessDenied, JavaError, NullPointerException, Se
 from fastbee.web.i18n import message
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.MediaServerServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.MediaServerServiceImpl")
 
 
 class MediaServerServiceImpl:

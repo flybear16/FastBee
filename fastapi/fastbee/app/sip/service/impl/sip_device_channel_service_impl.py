@@ -15,7 +15,7 @@ from fastbee.app.sip.util.sip_util import BUSINESS_GROUP, VIRTUAL_ORGANIZATION
 from fastbee.web import container
 from fastbee.web.text import java_str
 
-log = logging.getLogger("fastbee.SipDeviceChannelServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.SipDeviceChannelServiceImpl")
 
 
 class SipDeviceChannelServiceImpl:

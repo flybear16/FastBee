@@ -12,7 +12,7 @@ from fastbee.app.sip.domain.sip_config import SipConfig
 from fastbee.web import container
 from fastbee.web.errors import NullPointerException
 
-log = logging.getLogger("fastbee.SipConfigServiceImpl")
+log = logging.getLogger("com.fastbee.sip.service.impl.SipConfigServiceImpl")
 
 REDIS = FastBeeConstant.REDIS
 

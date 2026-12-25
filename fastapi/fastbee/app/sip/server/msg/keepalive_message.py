@@ -6,6 +6,12 @@ from fastbee.app.sip.server.sip_message import SipMessage
 
 
 class KeepaliveMessage(SipMessage):
+    __xml__ = (
+        ("DeviceID", "deviceId", "str"),
+        ("Status", "status", "str"),
+        ("SN", "sn", "str"),
+    )
+
     def __init__(self) -> None:
         self.deviceId: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "DeviceID")
         self.status: str | None = None  # @JacksonXmlProperty(localName = "Status")
