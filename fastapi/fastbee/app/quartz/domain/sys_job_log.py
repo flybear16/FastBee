@@ -14,31 +14,31 @@ class SysJobLog(BaseEntity):
 
     __fields__ = (
         # ID
-        Field("jobLogId", "Long", None, "jobLogId"),
+        Field('jobLogId', 'Long', None, 'jobLogId'),
         # 任务名称
-        Field("jobName", "String", None, "jobName"),
+        Field('jobName', 'String', None, 'jobName'),
         # 任务组名
-        Field("jobGroup", "String", None, "jobGroup"),
+        Field('jobGroup', 'String', None, 'jobGroup'),
         # 调用目标字符串
-        Field("invokeTarget", "String", None, "invokeTarget"),
+        Field('invokeTarget', 'String', None, 'invokeTarget'),
         # 日志信息
-        Field("jobMessage", "String", None, "jobMessage"),
+        Field('jobMessage', 'String', None, 'jobMessage'),
         # 执行状态（0正常 1失败）
-        Field("status", "String", None, "status"),
+        Field('status', 'String', None, 'status'),
         # 异常信息
-        Field("exceptionInfo", "String", None, "exceptionInfo"),
+        Field('exceptionInfo', 'String', None, 'exceptionInfo'),
         # 开始时间
-        Field("startTime", "Date", None, "startTime"),
+        Field('startTime', 'Date', None, 'startTime'),
         # 停止时间
-        Field("stopTime", "Date", None, "stopTime"),
+        Field('stopTime', 'Date', None, 'stopTime'),
     )
 
     __excel__ = (
-        Excel(attribute="jobLogId", name="日志序号"),
-        Excel(attribute="jobName", name="任务名称"),
-        Excel(attribute="jobGroup", name="任务组名"),
-        Excel(attribute="invokeTarget", name="调用目标字符串"),
-        Excel(attribute="jobMessage", name="日志信息"),
-        Excel(attribute="status", name="执行状态", readConverterExp="0=正常,1=失败"),
-        Excel(attribute="exceptionInfo", name="异常信息"),
+        Excel(attribute='jobLogId', name='日志序号'),
+        Excel(attribute='jobName', name='任务名称'),
+        Excel(attribute='jobGroup', name='任务组名'),
+        Excel(attribute='invokeTarget', name='调用目标字符串'),
+        Excel(attribute='jobMessage', name='日志信息'),
+        Excel(attribute='status', name='执行状态', readConverterExp='0=正常,1=失败'),
+        Excel(attribute='exceptionInfo', name='异常信息'),
     )

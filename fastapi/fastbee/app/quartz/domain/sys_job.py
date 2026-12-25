@@ -12,63 +12,37 @@ from fastbee.web.jackson import Field
 
 class SysJob(BaseEntity):
     __java_name__ = "com.fastbee.quartz.domain.SysJob"
-    __constraints__ = (
-        (
-            "jobName",
-            (
-                ("NotBlank", {"message": "任务名称不能为空"}),
-                ("Size", {"message": "任务名称不能超过64个字符", "min": 0, "max": 64}),
-            ),
-        ),
-        (
-            "invokeTarget",
-            (
-                ("NotBlank", {"message": "调用目标字符串不能为空"}),
-                ("Size", {"message": "调用目标字符串长度不能超过500个字符", "min": 0, "max": 500}),
-            ),
-        ),
-        (
-            "cronExpression",
-            (
-                ("NotBlank", {"message": "Cron执行表达式不能为空"}),
-                ("Size", {"message": "Cron执行表达式不能超过255个字符", "min": 0, "max": 255}),
-            ),
-        ),
-    )
+    __constraints__ = (('jobName', (('NotBlank', {'message': '任务名称不能为空'}), ('Size', {'message': '任务名称不能超过64个字符', 'min': 0, 'max': 64}))), ('invokeTarget', (('NotBlank', {'message': '调用目标字符串不能为空'}), ('Size', {'message': '调用目标字符串长度不能超过500个字符', 'min': 0, 'max': 500}))), ('cronExpression', (('NotBlank', {'message': 'Cron执行表达式不能为空'}), ('Size', {'message': 'Cron执行表达式不能超过255个字符', 'min': 0, 'max': 255}))))
 
     __fields__ = (
         # 任务ID
-        Field("jobId", "Long", None, "jobId"),
+        Field('jobId', 'Long', None, 'jobId'),
         # 任务名称
-        Field("jobName", "String", None, "jobName"),
+        Field('jobName', 'String', None, 'jobName'),
         # 任务组名
-        Field("jobGroup", "String", None, "jobGroup"),
+        Field('jobGroup', 'String', None, 'jobGroup'),
         # 调用目标字符串
-        Field("invokeTarget", "String", None, "invokeTarget"),
+        Field('invokeTarget', 'String', None, 'invokeTarget'),
         # cron执行表达式
-        Field("cronExpression", "String", None, "cronExpression"),
+        Field('cronExpression', 'String', None, 'cronExpression'),
         # cron计划策略
-        Field("misfirePolicy", "String", "0", "misfirePolicy"),
+        Field('misfirePolicy', 'String', '0', 'misfirePolicy'),
         # 是否并发执行（0允许 1禁止）
-        Field("concurrent", "String", None, "concurrent"),
+        Field('concurrent', 'String', None, 'concurrent'),
         # 任务状态（0正常 1暂停）
-        Field("status", "String", None, "status"),
-        Field("nextValidTime", "Date", None, "nextValidTime", "yyyy-MM-dd HH:mm:ss", derived=True),
+        Field('status', 'String', None, 'status'),
+        Field('nextValidTime', 'Date', None, 'nextValidTime', 'yyyy-MM-dd HH:mm:ss', derived=True),
     )
 
     __excel__ = (
-        Excel(attribute="jobId", name="任务序号", cellType="NUMERIC"),
-        Excel(attribute="jobName", name="任务名称"),
-        Excel(attribute="jobGroup", name="任务组名"),
-        Excel(attribute="invokeTarget", name="调用目标字符串"),
-        Excel(attribute="cronExpression", name="执行表达式 "),
-        Excel(
-            attribute="misfirePolicy",
-            name="计划策略 ",
-            readConverterExp="0=默认,1=立即触发执行,2=触发一次执行,3=不触发立即执行",
-        ),
-        Excel(attribute="concurrent", name="并发执行", readConverterExp="0=允许,1=禁止"),
-        Excel(attribute="status", name="任务状态", readConverterExp="0=正常,1=暂停"),
+        Excel(attribute='jobId', name='任务序号', cellType='NUMERIC'),
+        Excel(attribute='jobName', name='任务名称'),
+        Excel(attribute='jobGroup', name='任务组名'),
+        Excel(attribute='invokeTarget', name='调用目标字符串'),
+        Excel(attribute='cronExpression', name='执行表达式 '),
+        Excel(attribute='misfirePolicy', name='计划策略 ', readConverterExp='0=默认,1=立即触发执行,2=触发一次执行,3=不触发立即执行'),
+        Excel(attribute='concurrent', name='并发执行', readConverterExp='0=允许,1=禁止'),
+        Excel(attribute='status', name='任务状态', readConverterExp='0=正常,1=暂停'),
     )
 
     # public Date getNextValidTime() { if (StringUtils.isNotEmpty(cronExpression)) { return CronUtils.getNextExecution(cronExpression); } return null; }

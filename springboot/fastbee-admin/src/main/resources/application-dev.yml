@@ -18,7 +18,7 @@ spring:
         master:
           type: com.alibaba.druid.pool.DruidDataSource
           driver-class-name: com.mysql.cj.jdbc.Driver
-          url: jdbc:mysql://localhost/fastbee?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+          url: jdbc:mysql://localhost:3308/fastbee?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
           username: root
           password: fastbee
           druid:
@@ -52,7 +52,7 @@ spring:
     host: localhost                         # 地址
     port: 6379                              # 端口，默认为6379
     database: 0                            # 数据库索引
-    password: fastbee                       # 密码
+    password:                               # 本地Redis未设密码，留空
     timeout: 10s                            # 连接超时时间
     lettuce:
       pool:
