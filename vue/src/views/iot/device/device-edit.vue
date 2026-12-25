@@ -325,7 +325,7 @@ import runningStatus from './running-status';
 import deviceTimer from './device-timer';
 import DeviceFunc from './device-functionlog';
 import vueQr from 'vue-qr';
-import { loadBMap } from '@/utils/map.js';
+import { L, createOsmMap, deviceMarkerIcon } from '@/utils/map.js';
 import { deviceSynchronization, getDevice, addDevice, updateDevice, generatorDeviceNum, getMqttConnect } from '@/api/iot/device';
 import { getSipconfig } from '@/api/iot/sipConfig';
 import { getDeviceRunningStatus } from '@/api/iot/device';
@@ -446,8 +446,6 @@ export default {
             // 地址
             baseUrl: process.env.VUE_APP_BASE_API,
             // 地图相关
-            map: null,
-            mk: null,
             latitude: '',
             longitude: '',
             // 表单校验
@@ -499,6 +497,11 @@ export default {
     destroyed() {
         // 取消订阅主题
         this.mqttUnSubscribe(this.form);
+        if (this.map) {
+            this.map.remove();
+            this.map = null;
+            this.mk = null;
+        }
     },
     methods: {
         /* 连接Mqtt消息服务器 */
@@ -843,9 +846,7 @@ export default {
         /**加载地图*/
         loadMap() {
             this.$nextTick(() => {
-                loadBMap().then(() => {
-                    this.getmap();
-                });
+                this.getmap();
             });
         },
         /** 返回按钮 */
@@ -1074,21 +1075,31 @@ export default {
         },
         // 地图定位
         getmap() {
-            this.map = new BMap.Map('map');
-            let point = null;
-            if (this.form.longitude != null && this.form.longitude != '' && this.form.latitude != null && this.form.latitude != '') {
-                point = new BMap.Point(this.form.longitude, this.form.latitude);
-            } else {
-                point = new BMap.Point(116.404, 39.915);
+            const el = document.getElementById('map');
+            if (!el) {
+                return;
             }
-            this.map.centerAndZoom(point, 19);
-            this.map.enableScrollWheelZoom(true); // 开启鼠标滚轮缩放
-            this.map.addControl(new BMap.NavigationControl());
-
-            // 标注设备位置
-            this.mk = new BMap.Marker(point);
-            this.map.addOverlay(this.mk);
-            this.map.panTo(point);
+            let point = [39.915, 116.404];
+            const lng = Number(this.form.longitude);
+            const lat = Number(this.form.latitude);
+            if (this.form.longitude != null && this.form.longitude !== '' && this.form.latitude != null && this.form.latitude !== '' && !isNaN(lng) && !isNaN(lat)) {
+                point = [lat, lng];
+            }
+            if (!this.map || this.map.getContainer() !== el) {
+                if (this.map) {
+                    this.map.remove();
+                }
+                this.map = createOsmMap(el, {
+                    center: point,
+                    zoom: 19,
+                    scrollWheelZoom: true,
+                });
+                this.mk = L.marker(point, { icon: deviceMarkerIcon('#409EFF', false) }).addTo(this.map);
+            } else {
+                this.map.setView(point, 19);
+                this.mk.setLatLng(point);
+                this.map.invalidateSize();
+            }
         },
         // 生成随机字母和数字
         generateNum() {

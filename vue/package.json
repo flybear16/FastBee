@@ -56,6 +56,7 @@
         "jshint": "^2.13.4",
         "jsonlint": "^1.6.3",
         "jszip": "^3.10.1",
+        "leaflet": "^1.9.4",
         "moment": "^2.29.4",
         "mqtt": "^4.3.3",
         "nprogress": "0.2.0",

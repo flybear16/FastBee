@@ -2,7 +2,13 @@
     <div class="dashboard-container">
         <el-row :gutter="20" class="main-row">
             <el-col :xs="24" :sm="24" :md="24" :lg="14" :xl="14">
-                <div ref="map" style="height: 650px; width: 100%"></div>
+                <div class="map-wrap">
+                    <div ref="map" class="device-map"></div>
+                    <div class="map-title">
+                        <div class="map-title-main">{{ $t('home.deviceDistribution') }}（{{ $t('home.onlineCount') }} {{ onlineCount }}）</div>
+                        <a href="https://iot.fastbee.cn" target="_blank">fastbee open source iot platform</a>
+                    </div>
+                </div>
             </el-col>
 
             <el-col :xs="24" :sm="24" :md="24" :lg="10" :xl="10">
@@ -239,7 +245,7 @@
 import { getDeviceStatistic } from '@/api/iot/device';
 import { listNotice, getNotice } from '@/api/system/notice';
 import CountTo from 'vue-count-to';
-import { loadBMap } from '@/utils/map.js';
+import { L, createOsmMap, deviceMarkerIcon } from '@/utils/map.js';
 import { getServer } from '@/api/monitor/server';
 import { listAllDeviceShort } from '@/api/iot/device';
 
@@ -268,7 +274,6 @@ export default {
             deviceCount: 0,
             // 版本号
             version: '3.8.0',
-            bMapChart: null,
             pieCpuChart: null,
             pieMemeryChart: null,
             pieDiskChart: null,
@@ -299,6 +304,11 @@ export default {
             tableData: [],
         };
     },
+    computed: {
+        onlineCount() {
+            return this.deviceList.filter((x) => x.status == 3).length;
+        },
+    },
     created() {
         this.init();
         this.getAllDevice();
@@ -312,6 +322,10 @@ export default {
     },
     beforeDestroy() {
         window.removeEventListener('resize', this.handleResize);
+        if (this.deviceMap) {
+            this.deviceMap.remove();
+            this.deviceMap = null;
+        }
     },
     methods: {
         init() {
@@ -366,18 +380,14 @@ export default {
         },
         /**加载地图*/
         loadMap() {
-            loadBMap().then(() => {
-                import('echarts/extension/bmap/bmap').then(() => {
-                    setTimeout(() => {
-                        this.getmap();
-                    }, 500);
-                });
+            this.$nextTick(() => {
+                this.getmap();
             });
         },
         handleResize() {
             // 在大小变化时重新渲染图表
-            if (this.bMapChart) {
-                this.bMapChart.resize();
+            if (this.deviceMap) {
+                this.deviceMap.invalidateSize();
             }
             if (this.pieCpuChart) {
                 this.pieCpuChart.resize();
@@ -441,274 +451,76 @@ export default {
 
         /** 地图 */
         getmap() {
-            this.bMapChart = this.$echarts.init(this.$refs.map);
-            var option;
-
-            // 单击事件
-            this.bMapChart.on('click', (params) => {
-                if (params.data.deviceId) {
+            if (this.deviceMap || !this.$refs.map) {
+                return;
+            }
+            this.deviceMap = createOsmMap(this.$refs.map, {
+                center: [35, 105],
+                zoom: 4,
+            });
+            const colors = { 1: '#E6A23C', 2: '#F56C6C', 3: '#67C23A', 4: '#909399' };
+            this.deviceList.forEach((device) => {
+                const lng = Number(device.longitude);
+                const lat = Number(device.latitude);
+                if (device.longitude == null || device.latitude == null || isNaN(lng) || isNaN(lat)) {
+                    return;
+                }
+                const marker = L.marker([lat, lng], {
+                    icon: deviceMarkerIcon(colors[device.status] || colors[4], device.status == 3),
+                });
+                marker.bindTooltip(this.deviceTooltip(device), {
+                    direction: 'top',
+                    offset: [0, -10],
+                    opacity: 1,
+                    className: 'device-tooltip',
+                });
+                marker.on('click', () => {
                     this.$router.push({
                         path: '/iot/device-edit',
                         query: {
                             t: Date.now(),
-                            deviceId: params.data.deviceId,
+                            deviceId: device.deviceId,
                         },
                     });
-                }
+                });
+                marker.addTo(this.deviceMap);
             });
-
-            // 格式化数据
-            let convertData = function (data, status) {
-                var res = [];
-                for (var i = 0; i < data.length; i++) {
-                    var geoCoord = [data[i].longitude, data[i].latitude];
-                    if (geoCoord && data[i].status == status) {
-                        res.push({
-                            name: data[i].deviceName,
-                            value: geoCoord,
-                            serialNumber: data[i].serialNumber,
-                            status: data[i].status,
-                            isShadow: data[i].isShadow,
-                            firmwareVersion: data[i].firmwareVersion,
-                            networkAddress: data[i].networkAddress,
-                            productName: data[i].productName,
-                            activeTime: data[i].activeTime == null ? '' : data[i].activeTime,
-                            deviceId: data[i].deviceId,
-                            serialNumber: data[i].serialNumber,
-                            locationWay: data[i].locationWay,
-                        });
-                    }
-                }
-                return res;
-            };
-            option = {
-                title: {
-                    text: this.$t('home.deviceDistribution') + '（' + this.$t('home.onlineCount') + ' ' + this.deviceList.filter((x) => x.status == 3).length + '）',
-                    subtext: 'fastbee open source iot platform',
-                    sublink: 'https://iot.fastbee.cn',
-                    target: '_blank',
-                    textStyle: {
-                        color: '#333',
-                        textBorderColor: '#fff',
-                        textBorderWidth: 10,
-                    },
-                    top: 10,
-                    left: 'center',
-                },
-                tooltip: {
-                    trigger: 'item',
-                    formatter: function (params) {
-                        var htmlStr = '<div style="padding:5px;line-height:28px;">';
-                        htmlStr += this.$t('home.deviceName') + ': <span style="color:#409EFF">' + params.data.name + '</span><br />';
-                        htmlStr += this.$t('home.deviceSerial') + ': ' + params.data.serialNumber + '<br />';
-                        htmlStr += this.$t('home.deviceStatus') + ': ';
-                        if (params.data.status == 1) {
-                            htmlStr += "<span style='color:#E6A23C'>" + this.$t('home.notActive') + '</span>' + '<br />';
-                        } else if (params.data.status == 2) {
-                            htmlStr += "<span style='color:#F56C6C'>" + this.$t('home.disabled') + '</span>' + '<br />';
-                        } else if (params.data.status == 3) {
-                            htmlStr += "<span style='color:#67C23A'>" + this.$t('home.online') + '</span>' + '<br />';
-                        } else if (params.data.status == 4) {
-                            htmlStr += "<span style='color:#909399'>" + this.$t('home.offline') + '</span>' + '<br />';
-                        }
-                        if (params.data.isShadow == 1) {
-                            htmlStr += this.$t('home.deviceShadow') + ': ' + "<span style='color:#67C23A'>" + this.$t('home.enabled') + '</span>' + '<br />';
-                        } else {
-                            htmlStr += this.$t('home.deviceShadow') + ': ' + "<span style='color:#909399'>" + this.$t('home.notEnabled') + '</span>' + '<br />';
-                        }
-                        htmlStr += this.$t('home.productName') + ': ' + params.data.productName + '<br />';
-                        htmlStr += this.$t('home.firmwareVersion') + ': Version ' + params.data.firmwareVersion + '<br />';
-                        htmlStr += this.$t('home.activeTime') + ': ' + params.data.activeTime + '<br />';
-                        htmlStr += this.$t('home.locationWay') + ': ';
-                        if (params.data.locationWay == 1) {
-                            htmlStr += this.$t('home.autoLocation') + '<br />';
-                        } else if (params.data.locationWay == 2) {
-                            htmlStr += this.$t('home.deviceLocation') + '<br />';
-                        } else if (params.data.locationWay == 3) {
-                            htmlStr += this.$t('home.customLocation') + '<br />';
-                        } else {
-                            htmlStr += this.$t('home.unknown') + '<br />';
-                        }
-                        htmlStr += this.$t('home.address') + ': ' + params.data.networkAddress + '<br />';
-                        htmlStr += '</div>';
-                        return htmlStr;
-                    }.bind(this),
-                },
-                bmap: {
-                    center: [133, 38],
-                    zoom: 5,
-                    roam: true,
-                    // mapStyle: {
-                    //   styleJson: [
-                    //     {
-                    //       featureType: 'water',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#a0cfff',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'land',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#fafafa', // #fffff8 淡黄色
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'railway',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'highway',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#fdfdfd',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'highway',
-                    //       elementType: 'labels',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'arterial',
-                    //       elementType: 'geometry',
-                    //       stylers: {
-                    //         color: '#fefefe',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'arterial',
-                    //       elementType: 'geometry.fill',
-                    //       stylers: {
-                    //         color: '#fefefe',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'poi',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'green',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'subway',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'manmade',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#d1d1d1',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'local',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#d1d1d1',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'arterial',
-                    //       elementType: 'labels',
-                    //       stylers: {
-                    //         visibility: 'off',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'boundary',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#999999',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'building',
-                    //       elementType: 'all',
-                    //       stylers: {
-                    //         color: '#d1d1d1',
-                    //       },
-                    //     },
-                    //     {
-                    //       featureType: 'label',
-                    //       elementType: 'labels.text.fill',
-                    //       stylers: {
-                    //         color: '#999999',
-                    //       },
-                    //     },
-                    //   ],
-                    // },
-                },
-                series: [
-                    {
-                        type: 'scatter',
-                        coordinateSystem: 'bmap',
-                        data: convertData(this.deviceList, 1),
-                        symbolSize: 15,
-                        itemStyle: {
-                            color: '#E6A23C',
-                        },
-                    },
-                    {
-                        type: 'scatter',
-                        coordinateSystem: 'bmap',
-                        data: convertData(this.deviceList, 2),
-                        symbolSize: 15,
-                        itemStyle: {
-                            color: '#F56C6C',
-                        },
-                    },
-                    {
-                        type: 'scatter',
-                        coordinateSystem: 'bmap',
-                        data: convertData(this.deviceList, 4),
-                        symbolSize: 15,
-                        itemStyle: {
-                            color: '#909399',
-                        },
-                    },
-                    {
-                        type: 'effectScatter',
-                        coordinateSystem: 'bmap',
-                        data: convertData(this.deviceList, 3),
-                        symbolSize: 15,
-                        showEffectOn: 'render',
-                        rippleEffect: {
-                            brushType: 'stroke',
-                            scale: 5,
-                        },
-                        label: {
-                            formatter: '{b}',
-                            position: 'right',
-                            show: false,
-                        },
-                        itemStyle: {
-                            color: '#67C23A',
-                            shadowBlur: 100,
-                            shadowColor: '#333',
-                        },
-                        zlevel: 1,
-                    },
-                ],
-            };
-
-            option && this.bMapChart.setOption(option);
+        },
+        deviceTooltip(device) {
+            var htmlStr = '<div style="padding:5px;line-height:28px;">';
+            htmlStr += this.$t('home.deviceName') + ': <span style="color:#409EFF">' + device.deviceName + '</span><br />';
+            htmlStr += this.$t('home.deviceSerial') + ': ' + device.serialNumber + '<br />';
+            htmlStr += this.$t('home.deviceStatus') + ': ';
+            if (device.status == 1) {
+                htmlStr += "<span style='color:#E6A23C'>" + this.$t('home.notActive') + '</span>' + '<br />';
+            } else if (device.status == 2) {
+                htmlStr += "<span style='color:#F56C6C'>" + this.$t('home.disabled') + '</span>' + '<br />';
+            } else if (device.status == 3) {
+                htmlStr += "<span style='color:#67C23A'>" + this.$t('home.online') + '</span>' + '<br />';
+            } else if (device.status == 4) {
+                htmlStr += "<span style='color:#909399'>" + this.$t('home.offline') + '</span>' + '<br />';
+            }
+            if (device.isShadow == 1) {
+                htmlStr += this.$t('home.deviceShadow') + ': ' + "<span style='color:#67C23A'>" + this.$t('home.enabled') + '</span>' + '<br />';
+            } else {
+                htmlStr += this.$t('home.deviceShadow') + ': ' + "<span style='color:#909399'>" + this.$t('home.notEnabled') + '</span>' + '<br />';
+            }
+            htmlStr += this.$t('home.productName') + ': ' + device.productName + '<br />';
+            htmlStr += this.$t('home.firmwareVersion') + ': Version ' + device.firmwareVersion + '<br />';
+            htmlStr += this.$t('home.activeTime') + ': ' + (device.activeTime == null ? '' : device.activeTime) + '<br />';
+            htmlStr += this.$t('home.locationWay') + ': ';
+            if (device.locationWay == 1) {
+                htmlStr += this.$t('home.autoLocation') + '<br />';
+            } else if (device.locationWay == 2) {
+                htmlStr += this.$t('home.deviceLocation') + '<br />';
+            } else if (device.locationWay == 3) {
+                htmlStr += this.$t('home.customLocation') + '<br />';
+            } else {
+                htmlStr += this.$t('home.unknown') + '<br />';
+            }
+            htmlStr += this.$t('home.address') + ': ' + device.networkAddress + '<br />';
+            htmlStr += '</div>';
+            return htmlStr;
         },
 
         drawPieCpu() {
@@ -869,6 +681,43 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.map-wrap {
+    position: relative;
+    height: 650px;
+    width: 100%;
+
+    .device-map {
+        height: 100%;
+        width: 100%;
+    }
+
+    .map-title {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 500;
+        text-align: center;
+        pointer-events: none;
+
+        .map-title-main {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            text-shadow: 0 0 8px #fff, 0 0 8px #fff, 0 0 8px #fff;
+        }
+
+        a {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #666;
+            text-shadow: 0 0 6px #fff, 0 0 6px #fff;
+            pointer-events: auto;
+        }
+    }
+}
+
 .dashboard-container {
     padding: 20px;
     background-color: #f5f7fa;

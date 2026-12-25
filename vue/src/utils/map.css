@@ -1,0 +1,54 @@
+.device-marker-icon {
+    background: transparent;
+    border: none;
+}
+
+.device-marker {
+    position: relative;
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+}
+
+.device-marker--online::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    bottom: -2px;
+    left: -2px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    animation: device-marker-pulse 1.8s ease-out infinite;
+}
+
+@keyframes device-marker-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+.device-tooltip {
+    max-width: 360px;
+    padding: 8px 10px;
+}
+
+.device-tooltip-dark {
+    background: rgba(58, 73, 116, 0.9);
+    border-color: rgba(65, 235, 246, 0.5);
+}
+
+.device-tooltip-dark.leaflet-tooltip-top:before {
+    border-top-color: rgba(58, 73, 116, 0.9);
+}
