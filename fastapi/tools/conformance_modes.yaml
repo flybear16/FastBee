@@ -5,6 +5,8 @@
 #          properties by the identity hash codes of the parameter types, which differ from one
 #          JVM run to the next.
 # skip   not compared.
+# append as exact, but numbered rows past the last recorded one are accepted: a table both
+#        schedulers append to while the request is made.
 
 # JVM and machine runtime numbers; a Python process cannot report a JVM's CPU and memory.
 GET /monitor/server: runtime
@@ -17,12 +19,12 @@ GET /monitor/operlog/list: shape
 # invocation log the shadow branch writes.
 POST /iot/runtime/service/invoke: shape
 
-# broker  as shape, and only the database rows are compared — not the Redis keys.  For the two
-#        paths whose Redis state waits for unit R3 of the runtime: the immediate run of a device
-#        job publishes its actions only once the scheduler fires, and a service invocation's
-#        publish caches the device's product in device:msg:{sn} inside the rule script pass
-#        (the baseline's counters of that case are older than the broker's own statistics too).
-PUT /iot/job/run: broker
+# broker  as shape, and only the database rows are compared — not the Redis keys.  For a path
+#        whose Redis state the request leaves to another thread of the Java backend: a service
+#        invocation's publish caches the device's product in device:msg:{sn} inside the rule
+#        script pass (unit R3b of the runtime; the baseline's counters of that case are older than
+#        the broker's own statistics too).  The immediate run of a device job fires on the
+#        scheduler's thread as well, but within the harness's settle delay, so it is compared exactly.
 POST /iot/runtime/service/invoke: broker
 
 # dict_sort carries ties the ORDER BY does not break: which tied row answers first is the query
@@ -30,9 +32,11 @@ POST /iot/runtime/service/invoke: broker
 GET /system/dict/data/list: multiset
 GET /system/dict/data/type/{dictType}: multiset
 
-# The job log rows come from Quartz actually firing the seed jobs (P4): the oracle's scheduler
-# writes one every minute, the candidate's does not fire yet, so the row count drifts.
+# Both schedulers write a job log row for every firing of the seed jobs, a minute apart since each
+# backend's own start, so the row count at read time depends on when each was restarted.
 GET /monitor/jobLog/list: shape
+# The job log export prints every row, a firing between the restore and the request included.
+POST /monitor/jobLog/export: append
 
 # The table times are information_schema's own CREATE_TIME/UPDATE_TIME of the database each run
 # restored, which the Java backend reads through a metadata cache filled at its first use while

@@ -87,14 +87,21 @@ def wire(settings: Settings | None = None) -> Application:
 
 def wire_quartz() -> None:
     """The Quartz scheduler bean, over the in-memory store, and what the job service does when it
-    is constructed (@PostConstruct): the scheduler filled from the job rows."""
+    is constructed (@PostConstruct): the scheduler filled from the job rows; the auto-configuration
+    starts it after the context refresh."""
+    from fastbee.app.aliases import resolve
     from fastbee.quartz import Scheduler
 
-    container.register("org.quartz.Scheduler", Scheduler())
+    def job_factory(job_class: str):
+        return resolve(job_class)()
+
+    scheduler = Scheduler(job_factory=job_factory)
+    container.register("org.quartz.Scheduler", scheduler)
     container.register(
         "com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator", DefaultIdentifierGenerator()
     )
     container.bean("com.fastbee.data.service.IDeviceJobService").init()
+    scheduler.start()
 
 
 def _signatures() -> dict[str, str]:

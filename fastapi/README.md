@@ -19,9 +19,10 @@
 
 HTTP 层之外，Java 后端还内嵌了一个 MQTT broker、一个连到它的客户端、定时任务的执行和 SIP 信令。移植计划把它们排在接口之后，分四个单元：
 
-- **内嵌 MQTT broker（已完成）**：`fastbee/app/mqtt/` 是 `fastbee-server` 的 mqtt-broker、base-server 和 boot-strap 逐行移植，随应用启动，监听 `server.broker.port`（TCP）和 `server.broker.websocket-port`（WebSocket 的 `/mqtt`）。netty 的 MQTT 3.1.1 编解码在 `fastbee/app/mqtt/codec/`（`tests/test_mqtt_codec.py`）。连接认证分服务端、Web 端、设备端三类，设备端走 `ToolService.clientAuth`；订阅与发布按 Java 的 ACL；设备连接和主动断开会改状态、写在线列表和设备日志。Java 的缺陷照搬：连接异常断开时没有任何处理（设备直到对账任务才改成离线）、遗嘱消息存了不发、QoS 2 不去重。`tools/broker_journey.py` 用一个独立的 MQTT 客户端分别连两边的 broker 逐步比对。
+- **内嵌 MQTT broker（已完成）**：`fastbee/app/mqtt/` 是 `fastbee-server` 的 mqtt-broker、base-server 和 boot-strap 逐行移植，随应用启动，监听 `server.broker.port`（TCP）和 `server.broker.websocket-port`（WebSocket 的 `/mqtt`）。netty 的 MQTT 3.1.1 编解码在 `fastbee/app/mqtt/codec/`（`tests/test_mqtt_codec.py`）。连接认证分服务端、Web 端、设备端三类，设备端走 `ToolService.clientAuth`；订阅与发布按 Java 的 ACL；设备连接和主动断开会改状态、写在线列表和设备日志。Java 的缺陷照搬：连接异常断开时没有任何处理（会话一直留在表里，设备也一直是“在线”，直到它重连、被踢出或实例重启——每分钟的状态对账任务以会话表为准，所以不会把它改成离线）、遗嘱消息存了不发、QoS 2 不去重。`tools/broker_journey.py` 用一个独立的 MQTT 客户端分别连两边的 broker 逐步比对。
 - **平台端自己的客户端、下发与上行处理（已完成）**：`fastbee/app/mqttclient/` 是 `fastbee-mqtt-client` 的逐行移植，用 paho-mqtt 真实地经 TCP 回连自己的 broker（clientId `server-<毫秒>`），所以会话表里同样有一条平台自己的会话，`/iot/mqtt/clients` 不带过滤的列表与 Java 一致。平台发布（`MqttMessagePublishImpl`）把状态、设备信息、对时、属性和功能下发到 `/{productId}/{sn}/...`；设备上报经 `DeviceReportMessageServiceImpl` 和 `DataHandlerImpl` 处理：属性值写进 Redis 的物模型值缓存（`TSLV:{productId}_{编号}`），按物模型配置写设备日志和功能日志，并经 `/ws/service` 推给前台。Java 的半成品照搬：内嵌模式只落库 `property/post`，事件、设备信息、对时、应答这几类上报只转发给订阅者。规则脚本（`RuleProcess`）留给下一个单元，接缝原样放行主题和载荷。
-- 定时任务触发与 Python 脚本、SIP 信令还没有做，目前是只记日志或只调度不触发的接缝，接口的回答不受影响：Quartz 只在内存里登记任务，不会到点执行；SIP 发送（`fastbee/app/sip/server/transport.py`）只记日志。因此“立即执行一次任务”在复刻版上不会像 Java 那样下发任务里的动作。
+- **定时任务真实触发（已完成）**：`fastbee/quartz.py` 里的调度器现在会到点执行。一个调度线程等到下一个触发时刻，把每次触发交给 10 个工作线程之一（Quartz 的默认配置：内存存储、10 个线程、错过 60 秒以上算误触发）；系统任务按白名单调用目标方法，设备任务把动作（属性、功能）经平台客户端下发；每次执行写一行 `sys_job_log`。种子里每分钟的 `syncDeviceStatus` 和每两分钟的 `updateSipDeviceOnlineStatus` 也照 Java 执行：前者以 broker 的会话表为准纠正设备状态并下发状态，后者把超时没上线监控设备置为离线。`tools/job_journey.py` 在两个刚重启的实例上验证这些（种子任务的日志行、新建的 5 秒任务、暂停、恢复、立即执行、设备收到的下发报文、状态对账）。
+- Python 规则脚本（代替 Java 的 LiteFlow + Groovy）和 SIP 信令还没有做，目前是只记日志或原样放行的接缝，接口的回答不受影响：上报和下发经过 `RuleProcess` 的那一遍脚本现在原样放行；SIP 发送（`fastbee/app/sip/server/transport.py`）只记日志。
 
 对照实例和复刻版不能监听同一个端口，所以 `tools/candidate.sh` 用环境变量 `FASTBEE_BROKER_LISTEN_PORT`（1886）和 `FASTBEE_BROKER_WS_LISTEN_PORT`（8086）改写复刻版的监听端口；配置值不变，接口里回答的仍是配置值。
 

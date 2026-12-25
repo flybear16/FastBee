@@ -954,22 +954,38 @@ def kind(value) -> str:
     return "dict"
 
 
+def _rows_appended(extra: list, base: dict) -> bool:
+    """The extra keys are rows appended after the recorded ones: all numbered, every one past the
+    last recorded number (a scheduler's firing between the restore and the request writes rows)."""
+    if not extra or not all(str(key).isdigit() for key in extra):
+        return False
+    last = max((int(key) for key in base if str(key).isdigit()), default=None)
+    return last is not None and all(int(key) > last for key in extra)
+
+
 def first_diff(
-    base, cand, path: str = "$", shape_only: bool = False, unordered: bool = False, drawn: bool = False
+    base,
+    cand,
+    path: str = "$",
+    shape_only: bool = False,
+    unordered: bool = False,
+    drawn: bool = False,
+    appended: bool = False,
 ) -> str | None:
     """First difference, including key order.  In shape mode values are ignored; unordered drops
-    the key order too; with ``drawn``, a data value of the generated-number shape is a draw."""
+    the key order too; with ``drawn``, a data value of the generated-number shape is a draw; with
+    ``appended``, numbered rows past the last recorded one are accepted and the rest compared."""
     if kind(base) != kind(cand):
         return f"{path}: {kind(base)} vs {kind(cand)}"
     if isinstance(base, dict):
         missing = [k for k in base if k not in cand]
         extra = [k for k in cand if k not in base]
-        if missing or extra:
+        if missing or (extra and not (appended and _rows_appended(extra, base))):
             return f"{path}: keys differ ({f'missing {missing}' if missing else f'extra {extra}'}): {list(base)} vs {list(cand)}"
-        if not unordered and list(base) != list(cand):
+        if not unordered and list(base) != [k for k in cand if k in base]:
             return f"{path}: keys differ (order): {list(base)} vs {list(cand)}"
         for key in base:
-            diff = first_diff(base[key], cand[key], f"{path}.{key}", shape_only, unordered, drawn)
+            diff = first_diff(base[key], cand[key], f"{path}.{key}", shape_only, unordered, drawn, appended)
             if diff:
                 return diff
         return None
@@ -977,7 +993,7 @@ def first_diff(
         if not shape_only and len(base) != len(cand):
             return f"{path}: length {len(base)} vs {len(cand)}"
         if base and cand:
-            return first_diff(base[0], cand[0], f"{path}[0]", shape_only)
+            return first_diff(base[0], cand[0], f"{path}[0]", shape_only, unordered, drawn, appended)
         return None
     if shape_only:
         return None
@@ -1122,7 +1138,7 @@ def cmd_compare(args) -> int:
             diff = f"HTTP {base['status']} vs {cand['status']}"
         elif base.get("sheet") is not None or cand.get("sheet") is not None:  # an Excel export
             diff = first_diff(
-                scrub(base.get("sheet"), anchor), scrub(cand.get("sheet"))
+                scrub(base.get("sheet"), anchor), scrub(cand.get("sheet")), appended=mode == "append"
             )  # a cell may hold a clock value
             if diff:
                 diff = f"xlsx{diff}"
@@ -1149,6 +1165,7 @@ def cmd_compare(args) -> int:
                 shape_only=mode in ("shape", "runtime", "broker"),
                 unordered=mode == "runtime",
                 drawn=key.startswith("GET /iot/device/generator "),  # it draws its answer
+                appended=mode == "append",
             )
         diff = diff or header_diff(base["headers"], cand["headers"], anchor)
         if mode == "broker":  # the broker's own keys come with the runtime (P4)

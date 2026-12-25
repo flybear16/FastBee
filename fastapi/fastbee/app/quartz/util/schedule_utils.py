@@ -94,4 +94,10 @@ class ScheduleUtils:
 
 
 def _quartz_job_class(sys_job: SysJob) -> str:
-    return "QuartzJobExecution" if sys_job.concurrent == "0" else "QuartzDisallowConcurrentExecution"
+    """getQuartzJobClass: the job class the identity is built with — the class name, as JobBuilder
+    stores it, so the firing resolves the class of this module."""
+    return (
+        "com.fastbee.quartz.util.QuartzJobExecution"
+        if sys_job.concurrent == "0"
+        else "com.fastbee.quartz.util.QuartzDisallowConcurrentExecution"
+    )

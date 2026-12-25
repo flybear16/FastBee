@@ -65,3 +65,32 @@ def test_hashes_and_upload_names_made_by_the_run_become_placeholders():
     old = "/profile/avatar/2020/01/01/a_20200101120000A001.png"
     assert conformance.normalize(old, AT) == "/profile/avatar/2020/<month>/<day>/a_20200101120000A001.png"
     assert conformance.normalize(text) == f"/profile/avatar/2024/<month>/<day>/a_{moment}A017.png <bcrypt>"
+
+
+def test_rows_a_scheduler_appended_are_accepted_only_in_append_mode():
+    # the job log export: both schedulers write a row at every firing, a request that crosses a
+    # minute boundary carries rows the recording did not have — past the last recorded one only
+    recorded = {"sheets": [{"name": "Sheet1", "rows": {"1": {"cells": {"1": "a"}}, "2": {"cells": {"1": "b"}}}}]}
+    fired = {
+        "sheets": [
+            {
+                "name": "Sheet1",
+                "rows": {
+                    "1": {"cells": {"1": "a"}},
+                    "2": {"cells": {"1": "b"}},
+                    "3": {"cells": {"1": "c"}},
+                    "4": {"cells": {"1": "d"}},
+                },
+            }
+        ]
+    }
+    assert conformance.first_diff(recorded, fired) is not None
+    assert conformance.first_diff(recorded, fired, appended=True) is None
+    changed = {"sheets": [{"name": "Sheet1", "rows": {"1": {"cells": {"1": "a"}}, "2": {"cells": {"1": "x"}}, "3": {}}}]}
+    assert conformance.first_diff(recorded, changed, appended=True) is not None  # a recorded row differs
+    missing = {"sheets": [{"name": "Sheet1", "rows": {"1": {"cells": {"1": "a"}}, "3": {"cells": {"1": "c"}}}}]}
+    assert conformance.first_diff(recorded, missing, appended=True) is not None  # a recorded row is gone
+    first = {"sheets": [{"name": "Sheet1", "rows": {"0": {"cells": {"1": "-"}}, "1": {"cells": {"1": "a"}}, "2": {"cells": {"1": "b"}}}}]}
+    assert conformance.first_diff(recorded, first, appended=True) is not None  # not past the last one
+    named = {"sheets": [{"name": "Sheet1", "rows": {"1": {"cells": {"1": "a"}}, "2": {"cells": {"1": "b"}}, "x": {}}}]}
+    assert conformance.first_diff(recorded, named, appended=True) is not None  # not a numbered row

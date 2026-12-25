@@ -89,5 +89,10 @@ class ScheduleUtils:
 
 
 def _quartz_job_class(device_job: DeviceJob) -> str:
-    """得到quartz任务类"""
-    return "QuartzJobExecution" if device_job.concurrent == "0" else "QuartzDisallowConcurrentExecution"
+    """得到quartz任务类: the job class the identity is built with — the class name, as JobBuilder
+    stores it, so the firing resolves the class of this module."""
+    return (
+        "com.fastbee.data.quartz.QuartzJobExecution"
+        if device_job.concurrent == "0"
+        else "com.fastbee.data.quartz.QuartzDisallowConcurrentExecution"
+    )

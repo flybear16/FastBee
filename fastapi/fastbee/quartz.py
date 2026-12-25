@@ -12,6 +12,8 @@ from __future__ import annotations
 import calendar
 import datetime as dt
 import itertools
+import logging
+import queue
 import re
 import threading
 from typing import Any
@@ -31,6 +33,8 @@ MONTHS = {
 }
 DAYS = {"SUN": 1, "MON": 2, "TUE": 3, "WED": 4, "THU": 5, "FRI": 6, "SAT": 7}
 _L_OPTION = re.compile(r"^L-[0-9]*[W]?")
+
+log = logging.getLogger("fastbee.quartz")
 
 
 class ParseException(JavaError):
@@ -987,10 +991,12 @@ class CronTrigger:
         self.cron_expression = cron_expression
         self.misfire_instruction = misfire_instruction
         self.job_data_map: dict[str, Any] = {}
-        from fastbee.web.jackson import APP_TZ
-
-        self.start_time = dt.datetime.now(APP_TZ).replace(microsecond=0)
+        self.start_time = clock().replace(microsecond=0)
         self.next_fire_time: dt.datetime | None = None
+        self.previous_fire_time: dt.datetime | None = None
+        # scheduler.triggerJob's one-shot trigger: Java builds a SimpleTrigger with repeatCount 0,
+        # which fires once and never again; this flag marks the stored CronTrigger the same way
+        self.one_shot = False
 
     def validate(self) -> None:  # noqa: N802
         for missing, message in (
@@ -1044,17 +1050,227 @@ class TriggerBuilder:
         return trigger
 
 
+def _default_clock() -> dt.datetime:
+    """new Date(): the wall clock, in the application zone."""
+    from fastbee.web.jackson import APP_TZ
+
+    return dt.datetime.now(APP_TZ)
+
+
+# the one clock the runtime reads, as Java reads the system clock; the tests put their own in
+_clock = _default_clock
+
+
+def clock() -> dt.datetime:
+    """new Date(): the moment now."""
+    return _clock()
+
+
+def set_clock(now) -> None:
+    """The tests' injected clock: every fire-time decision reads it."""
+    global _clock
+    _clock = now
+
+
+def reset_clock() -> None:
+    global _clock
+    _clock = _default_clock
+
+
+class JobExecutionContext:
+    """org.quartz.JobExecutionContext as the job classes read it: the merged job data map (the
+    trigger's map laid over the job's) and the fire time."""
+
+    def __init__(
+        self,
+        job_detail: JobDetail | None,
+        merged_job_data_map: dict[str, Any],
+        fire_time: dt.datetime | None = None,
+    ):
+        self.job_detail = job_detail
+        self.merged_job_data_map = merged_job_data_map
+        self.fire_time = fire_time
+
+    def getMergedJobDataMap(self) -> dict[str, Any]:  # noqa: N802
+        return self.merged_job_data_map
+
+    def getFireTime(self) -> dt.datetime | None:  # noqa: N802
+        return self.fire_time
+
+
 class Scheduler:
     """org.quartz.Scheduler over the in-memory job store (RAMJobStore), as the job services use
-    it: the jobs and triggers it holds and the refusals it makes.  A trigger's firing, which runs
-    the job, is the runtime part and does not happen here yet."""
+    it, with the runtime the auto-configuration adds: a scheduler thread (QuartzSchedulerThread)
+    sleeps until the next fire time, advances the trigger in the store (CronTriggerImpl.triggered)
+    and hands the firing to a worker thread (SimpleThreadPool, ten of them); a fire time missed by
+    more than the misfire threshold (60 s) is corrected per the trigger's misfire instruction
+    (RAMJobStore.applyMisfire → CronTriggerImpl.updateAfterMisfire); a job whose class carries
+    @DisallowConcurrentExecution is not fired again while an execution of it still runs."""
 
-    def __init__(self) -> None:
+    MISFIRE_THRESHOLD = dt.timedelta(seconds=60)  # org.quartz.jobStore.misfireThreshold, the default
+    IDLE_WAIT = dt.timedelta(seconds=30)  # org.quartz.scheduler.idleWaitTime
+    THREADS = 10  # SimpleThreadPool's default thread count
+    TICK = 0.2  # under an injected clock: the wait between re-reads of it, so the tests' clock is followed at once
+
+    def __init__(self, clock=None, job_factory=None, threads: int = THREADS):
         self._lock = threading.RLock()
         self.jobs: dict[JobKey, JobDetail] = {}
         self.triggers: dict[TriggerKey, CronTrigger] = {}
         self.triggers_of_job: dict[JobKey, list[CronTrigger]] = {}
         self.paused: set[TriggerKey] = set()
+        self._clock = clock if clock is not None else globals()["clock"]
+        self._job_factory = job_factory
+        self._threads = threads
+        self._executing: set[JobKey] = set()  # the job a firing runs on, for the blocked check
+        self._work: queue.Queue = queue.Queue()
+        self._wake = threading.Event()  # signalSchedulingChangeIfNeeded, to the scheduler thread
+        self._stopped = False
+        self._thread: threading.Thread | None = None
+
+    # ------------------------------------------------------------------ the runtime
+
+    def start(self) -> None:
+        """The auto-configured scheduler starts once, after the beans (the job rows) are in."""
+        with self._lock:
+            if self._thread is not None:
+                return
+            self._stopped = False
+            self._thread = threading.Thread(target=self._run, name="quartz-scheduler", daemon=True)
+            self._thread.start()
+            for index in range(self._threads):
+                threading.Thread(
+                    target=self._work_loop, name=f"quartz-worker-{index + 1}", daemon=True
+                ).start()
+
+    def stop(self) -> None:
+        """The scheduler thread ends; running firings finish on their own threads."""
+        with self._lock:
+            self._stopped = True
+        self._wake.set()
+
+    def _signal(self) -> None:
+        """signalSchedulingChangeIfNeeded: a change to the store wakes the sleeping scheduler thread."""
+        self._wake.set()
+
+    def _run(self) -> None:
+        """QuartzSchedulerThread: acquire the triggers due now, advance each one in the store, then
+        run its job on a worker."""
+        while not self._stopped:
+            now = self._clock()
+            due: list[CronTrigger] = []
+            with self._lock:
+                for trigger in list(self.triggers.values()):
+                    if trigger.next_fire_time is None or trigger.key in self.paused:
+                        continue
+                    if trigger.job_key in self._executing and self._disallow_concurrent(trigger.job_key):
+                        continue  # the job is blocked while an execution of it is still running
+                    if trigger.next_fire_time < now - self.MISFIRE_THRESHOLD:
+                        self._apply_misfire(trigger, now)
+                    if trigger.next_fire_time is not None and trigger.next_fire_time <= now:
+                        due.append(trigger)
+                due.sort(key=lambda trigger: trigger.next_fire_time)
+            fires: list[tuple] = []
+            for trigger in due:
+                fire_time = trigger.next_fire_time
+                self._triggered(trigger)
+                self._executing.add(trigger.job_key)
+                job_detail = self.jobs.get(trigger.job_key)
+                merged = dict(job_detail.job_data_map) if job_detail is not None else {}
+                merged.update(trigger.job_data_map)
+                fires.append((trigger.job_key, job_detail, merged, fire_time))
+            for job_key, job_detail, merged, fire_time in fires:
+                self._work.put((job_key, job_detail, merged, fire_time))
+            self._sleep(now)
+
+    def _sleep(self, now: dt.datetime) -> None:
+        """Until the earliest fire time, or the idle wait when nothing is scheduled; a store change
+        wakes the thread sooner."""
+        with self._lock:
+            times = [trigger.next_fire_time for trigger in self.triggers.values() if trigger.next_fire_time]
+        if times:
+            limit = max((min(times) - now).total_seconds(), 0.05)
+            limit = min(limit, self.IDLE_WAIT.total_seconds())
+        else:
+            limit = self.IDLE_WAIT.total_seconds()
+        if globals()["_clock"] is not _default_clock:
+            limit = min(limit, self.TICK)  # an injected clock moves on its own: follow it at once
+        self._wake.wait(limit)
+        self._wake.clear()
+
+    def _triggered(self, trigger: CronTrigger) -> None:
+        """CronTriggerImpl.triggered: the previous fire time becomes the one that fired and the next
+        one is searched from it.  The one-shot trigger of triggerJob has no more fires, and a store
+        trigger with no next fire time is dropped."""
+        if trigger.one_shot:
+            trigger.next_fire_time = None
+            self._drop_trigger(trigger)
+            return
+        trigger.previous_fire_time = trigger.next_fire_time
+        trigger.next_fire_time = trigger.cron_expression.get_time_after(trigger.next_fire_time)
+
+    def _drop_trigger(self, trigger: CronTrigger) -> None:
+        self.triggers.pop(trigger.key, None)
+        self.paused.discard(trigger.key)
+        remaining = [kept for kept in self.triggers_of_job.get(trigger.job_key, []) if kept.key != trigger.key]
+        if remaining:
+            self.triggers_of_job[trigger.job_key] = remaining
+        else:
+            self.triggers_of_job.pop(trigger.job_key, None)
+
+    def _apply_misfire(self, trigger: CronTrigger, now: dt.datetime) -> None:
+        """applyMisfire → CronTriggerImpl.updateAfterMisfire: ignore-misfires keeps the stale fire
+        time, so every missed slot fires in turn; do-nothing skips to the next scheduled one; the
+        smart policy (0) resolves to fire-once-now (1), the default CronTrigger instruction."""
+        if trigger.misfire_instruction == -1:  # MISFIRE_INSTRUCTION_IGNORE_MISFIRES
+            return
+        if trigger.misfire_instruction in (0, 1):  # smart → MISFIRE_INSTRUCTION_FIRE_ONCE_NOW
+            trigger.next_fire_time = now
+        elif trigger.misfire_instruction == 2:  # MISFIRE_INSTRUCTION_DO_NOTHING
+            trigger.next_fire_time = trigger.cron_expression.get_time_after(now)
+            if trigger.next_fire_time is None:  # the schedule ran out: no more fires
+                self._drop_trigger(trigger)
+
+    def _disallow_concurrent(self, job_key: JobKey) -> bool:
+        """@DisallowConcurrentExecution on the job class: the class name is the annotation carrier
+        here, as the two job classes carry it in their names."""
+        job = self.jobs.get(job_key)
+        return (
+            job is not None
+            and job.job_class is not None
+            and job.job_class.endswith("QuartzDisallowConcurrentExecution")
+        )
+
+    def _work_loop(self) -> None:
+        """A SimpleThreadPool worker: one firing at a time, on this thread — the services and the
+        database engine are thread-bound."""
+        while not self._stopped:
+            try:
+                job_key, job_detail, merged, fire_time = self._work.get(timeout=0.5)
+            except queue.Empty:
+                continue
+            try:
+                self._execute(job_detail, merged, fire_time)
+            except Exception:  # noqa: BLE001 -- the thread must survive the job
+                log.exception("the job %s could not be executed", job_key)
+            finally:
+                with self._lock:
+                    self._executing.discard(job_key)
+
+    def _execute(self, job_detail: JobDetail | None, merged: dict[str, Any], fire_time) -> None:
+        """The job instance SpringBeanJobFactory builds, run as Job.execute runs it."""
+        if job_detail is None or job_detail.job_class is None:
+            return
+        instance = self._new_job(job_detail.job_class)
+        instance.execute(JobExecutionContext(job_detail, merged, fire_time))
+
+    def _new_job(self, job_class: str) -> Any:
+        if self._job_factory is not None:
+            return self._job_factory(job_class)
+        from fastbee.app.aliases import resolve
+
+        return resolve(job_class)()
+
+    # ------------------------------------------------------------------ the store
 
     def clear(self) -> None:
         with self._lock:
@@ -1062,6 +1278,8 @@ class Scheduler:
             self.triggers.clear()
             self.triggers_of_job.clear()
             self.paused.clear()
+            self._executing.clear()
+        self._signal()
 
     def checkExists(self, job_key: JobKey) -> bool:  # noqa: N802
         with self._lock:
@@ -1075,7 +1293,9 @@ class Scheduler:
                 self.paused.discard(trigger.key)
                 found = True
             self.triggers_of_job.pop(job_key, None)
-            return (self.jobs.pop(job_key, None) is not None) | found
+            deleted = (self.jobs.pop(job_key, None) is not None) | found
+        self._signal()
+        return deleted
 
     def scheduleJob(self, job_detail: JobDetail, trigger: CronTrigger) -> dt.datetime | None:  # noqa: N802
         with self._lock:
@@ -1101,10 +1321,12 @@ class Scheduler:
                 )
             self._store_job(job_detail, False)
             self._store_trigger(trigger, False)
-            return first_fire_time
+        self._signal()
+        return first_fire_time
 
     def triggerJob(self, job_key: JobKey, data: dict | None = None) -> None:  # noqa: N802
-        """A one-shot trigger for the job, stored at once: the store refuses it when the job is not there."""
+        """A one-shot trigger for the job (QuartzScheduler builds a SimpleTrigger that repeats zero
+        times), stored at once: the store refuses it when the job is not there."""
         with self._lock:
             trigger = CronTrigger(
                 TriggerKey(f"MT_{next(TriggerBuilder._names)}", "DEFAULT"),
@@ -1112,19 +1334,24 @@ class Scheduler:
                 CronExpression("* * * * * ?"),
                 0,
             )
+            trigger.one_shot = True
             if data is not None:
                 trigger.job_data_map = dict(data)
+            trigger.computeFirstFireTime()  # RAMJobStore.storeTrigger computes a null next fire time
             self._store_trigger(trigger, False)
+        self._signal()
 
     def pauseJob(self, job_key: JobKey) -> None:  # noqa: N802
         with self._lock:
             for trigger in self.triggers_of_job.get(job_key, []):
                 self.paused.add(trigger.key)
+        self._signal()
 
     def resumeJob(self, job_key: JobKey) -> None:  # noqa: N802
         with self._lock:
             for trigger in self.triggers_of_job.get(job_key, []):
                 self.paused.discard(trigger.key)
+        self._signal()
 
     def _store_job(self, job: JobDetail, replace_existing: bool) -> None:
         if job.key in self.jobs and not replace_existing:

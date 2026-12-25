@@ -38,6 +38,29 @@ class Invocation:
 
 class JobInvokeUtil:
     @staticmethod
+    def invokeMethod(sysJob) -> None:  # noqa: N802
+        """The target run, as the job classes call it: parsed, validated, and the method invoked on
+        the bean the target names.  A method or type the bean lacks is an error of the invocation,
+        as NoSuchMethodException is."""
+        invocation = JobInvokeUtil._parseInvocation(sysJob.invokeTarget)
+        class_name = JobInvokeUtil._validateInvocation(invocation)
+        bean_name = "ryTask" if class_name == RY_TASK_CLASS else "deviceJob"
+        bean = JobInvokeUtil._spring_bean(bean_name)
+        if class_name != bean.__java_name__:
+            raise ServiceException("任务Bean类型与允许的任务类不匹配")
+        method = getattr(bean, invocation.method)
+        method(*JobInvokeUtil.getMethodParamsValue(invocation.arguments))
+
+    @staticmethod
+    def _spring_bean(beanName: str):  # noqa: N802
+        """SpringUtils.getBean(name): the component the name is registered under."""
+        from fastbee.web import container
+
+        if beanName == "ryTask":
+            return container.bean(RY_TASK_CLASS)
+        return container.bean(DEVICE_JOB_CLASS)
+
+    @staticmethod
     def validateInvokeTarget(invokeTarget: str | None) -> None:  # noqa: N802
         JobInvokeUtil._validateInvocation(JobInvokeUtil._parseInvocation(invokeTarget))
 

@@ -12,7 +12,7 @@ from typing import Any
 
 from fastbee.app.common.mybatis.enums.data_base_type import DataBaseType
 from fastbee.settings import settings
-from fastbee.web.errors import NullPointerException, ServiceException
+from fastbee.web.errors import JavaError, NullPointerException, ServiceException
 from fastbee.web.jackson import java_hash_order
 
 DEFAULT_DATASOURCE_NAME = "master"
@@ -66,6 +66,26 @@ def isDm(dataName: str = DEFAULT_DATASOURCE_NAME) -> bool:  # noqa: N802
 def getDataSourceNameList() -> list[str]:  # noqa: N802
     """The names of the loaded datasources, in the order a Java HashMap of them iterates."""
     return java_hash_order(list(_datasources()))
+
+
+def checkTime(timeout: int | None) -> str:  # noqa: N802
+    """The condition the SIP expiry job splices into selectOfflineSipDevice: whether a device's
+    last_connect_time is more than timeout seconds ago, in the dialect of the master datasource.
+    A null or zero timeout is an invalid condition that selects nothing."""
+    if timeout is None or timeout == 0:
+        # 无效条件，确保查询不会返回结果
+        return ""
+    if isPostgerSql():
+        return "CURRENT_TIMESTAMP > last_connect_time + interval '1 seconds' * " + str(timeout)
+    if isSqlServer():
+        return "CURRENT_TIMESTAMP > DATEADD(SECOND, " + str(timeout) + " last_connect_time)"
+    if isOracle():
+        return "CURRENT_TIMESTAMP > last_connect_time + (" + str(timeout) + " / 86400)"
+    if isDm():
+        return "CURRENT_TIMESTAMP > DATEADD(SECOND, " + str(timeout) + ", last_connect_time)"
+    if isMySql():
+        return "CURRENT_TIMESTAMP > DATE_ADD(last_connect_time, INTERVAL " + str(timeout) + " SECOND)"
+    raise JavaError("Unsupported database type", "java.lang.UnsupportedOperationException")
 
 
 def requireReachable(dataName: str | None) -> str:
