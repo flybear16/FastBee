@@ -227,7 +227,7 @@ class SysUserServiceImpl:
                 failureNum += 1
                 msg = f"<br/>{failureNum}、账号 {java_str(user.userName)} 导入失败："
                 failureMsg.append(msg + java_str(_java_message(e)))
-                log.error(msg, e)
+                log.error(msg, exc_info=e)  # log.error(msg, e): the message, then the exception
         if failureNum > 0:
             raise ServiceException(
                 "很抱歉，导入失败！共 "

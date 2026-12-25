@@ -1,7 +1,7 @@
 """com.fastbee.iot.service.impl.ScriptServiceImpl (springboot/fastbee-service/fastbee-iot-service/src/main/java/com/fastbee/iot/service/impl/ScriptServiceImpl.java):
-规则引擎脚本: CRUD with the security checks, the script log tail, and the LiteFlow registration
-left to the runtime (P4).  A compile stands in for Groovy's own: the portable checks run, every
-other source counts as compiled (the JVM sidecar decision is still open)."""
+规则引擎脚本: CRUD with the security checks and the script log tail.  validate, insert and
+update compile the text with the compiler the runtime executes with (Python, by the owner's
+decision); a script that does not compile is refused with the compiler's message."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from pathlib import Path
 from fastbee.app.common.utils import date_utils, security_utils, string_utils
 from fastbee.app.iot.domain.script import Script
 from fastbee.app.iot.ruleEngine.security.script_security_validator import ScriptSecurityValidator
-from fastbee.app.iot.ruleEngine.security.secure_groovy_script_executor import compile_source
 from fastbee.app.iot.util.snowflake_id_worker import SnowflakeIdWorker
+from fastbee.app.ruleEngine.security.business_script_interceptor import compile_source
 from fastbee.mybatis.tx import transactional
 from fastbee.web import container
 from fastbee.web.errors import ServiceException
@@ -29,9 +29,12 @@ _SCRIPT_TYPES = {
 class ScriptServiceImpl:
     def __init__(self) -> None:
         self.ruleScriptMapper = container.bean("com.fastbee.iot.mapper.ScriptMapper")
-        self.flowExecutor = None  # LiteFlow's executor: the registration comes with the runtime
         self.scriptSecurityValidator = ScriptSecurityValidator()
         self.snowflake = SnowflakeIdWorker(1)  # IdUtil.createSnowflake(1, 1)
+
+    @property
+    def flowExecutor(self):  # noqa: N802  # @Resource FlowExecutor, resolved on first use: the executor builds this service
+        return container.bean("com.yomahub.liteflow.core.FlowExecutor")
 
     def selectRuleScriptById(self, scriptId: str | None) -> Script | None:  # noqa: N802
         return self.ruleScriptMapper.selectRuleScriptById(scriptId)
@@ -72,14 +75,16 @@ class ScriptServiceImpl:
         self._assertScriptSafe(ruleScript)
         if ruleScript.enable is None:
             ruleScript.enable = 1
-        compile_source(ruleScript.scriptData)
+        compiled = compile_source(ruleScript.scriptData)
         ruleScript.scriptId = "D" + str(self.snowflake.nextId())
         sys_user = security_utils.getLoginUser().user
         ruleScript.userId = sys_user.userId
         ruleScript.userName = sys_user.userName
         ruleScript.createTime = date_utils.getNowDate()
         rows = self.ruleScriptMapper.insertRuleScript(ruleScript)
-        return rows  # the LiteFlow node registration comes with the runtime (P4)
+        if rows == 1:
+            self._publishAfterCommit(ruleScript, compiled)
+        return rows
 
     @transactional
     def updateRuleScript(self, ruleScript: Script) -> int:  # noqa: N802
@@ -103,13 +108,25 @@ class ScriptServiceImpl:
             ruleScript.scriptName = existing.scriptName
         ruleScript.scriptData = replace_allow_package(ruleScript.scriptData)
         self._assertScriptSafe(ruleScript)
-        compile_source(ruleScript.scriptData)
+        compiled = compile_source(ruleScript.scriptData)
         ruleScript.scriptId = existing.scriptId
         ruleScript.userId = None
         ruleScript.userName = None
         ruleScript.updateTime = date_utils.getNowDate()
         result = self.ruleScriptMapper.updateRuleScript(ruleScript)
-        return result  # publishAfterCommit registers the node: the runtime (P4)
+        if result == 1:
+            self._publishAfterCommit(ruleScript, compiled)
+        return result
+
+    def _publishAfterCommit(self, ruleScript: Script, compiled) -> None:  # noqa: N803
+        """publishAfterCommit, once the row is written: an enabled script is installed in the
+        script executor (LiteFlow's node and its compiled class), a disabled one unloaded.  The
+        rule path reads the row fresh besides, so the registry is the SPI's shape only."""
+        executor = container.bean("com.fastbee.ruleEngine.security.SecureGroovyScriptExecutor").init()
+        if ruleScript.enable != 1:
+            executor.unLoad(ruleScript.scriptId)
+            return
+        executor.install(ruleScript.scriptId, (ruleScript.scriptData, compiled))
 
     @transactional
     def deleteRuleScriptByIds(self, ids: list) -> int:  # noqa: N802
@@ -119,7 +136,11 @@ class ScriptServiceImpl:
             if script is None or (not user.admin and user.userId != script.userId):
                 raise ServiceException("无权删除该规则脚本")
         result = self.ruleScriptMapper.deleteRuleScriptByIds(ids)
-        return result  # the executor's unLoad comes with the runtime (P4)
+        if result > 0:
+            executor = container.bean("com.fastbee.ruleEngine.security.SecureGroovyScriptExecutor").init()
+            for id in ids:
+                executor.unLoad(id)  # afterCommit: the chain can no longer resolve the node
+        return result
 
     @transactional
     def deleteRuleScriptById(self, id: str) -> int:  # noqa: N802

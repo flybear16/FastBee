@@ -31,6 +31,7 @@ from starlette.formparsers import MultiPartParser
 from uvicorn.protocols.http.h11_impl import H11Protocol as _H11
 from uvicorn.protocols.http.httptools_impl import HttpToolsProtocol as _HttpTools
 
+from fastbee import logback
 from fastbee.app.common.config.ruo_yi_config import RuoYiConfig
 from fastbee.app.common.core.redis.redis_cache import RedisCache
 from fastbee.app.common.core.redis.string_redis_template import StringRedisTemplate
@@ -68,6 +69,9 @@ def wire(settings: Settings | None = None) -> Application:
     container.register("org.springframework.data.redis.core.StringRedisTemplate", StringRedisTemplate(client))
     token = framework.wire(settings, cache)
     system.wire()
+    from fastbee.app.ruleEngine import wiring as rule_engine_wiring
+
+    rule_engine_wiring.wire()
     from fastbee.app.mqtt import wiring as mqtt_wiring
 
     mqtt_wiring.wire()
@@ -267,6 +271,7 @@ class H11Protocol(_TomcatPage, _H11):
 
 def main(argv: list[str] | None = None) -> int:
     config = Settings(load(list(sys.argv[1:] if argv is None else argv)))
+    logback.configure(config)  # logback.xml: the console and the files under log.path
     uvicorn.run(
         "fastbee.server:create_app",
         host=str(config.get("server.address") or "0.0.0.0"),

@@ -1,8 +1,8 @@
 """com.fastbee.mqtt.handler.MqttPublish (springboot/fastbee-server/mqtt-broker/src/main/java/com/fastbee/mqtt/handler/MqttPublish.java):
 客户端消息推送处理类 — the ACL, the retained store, the acks, the fan-out, the receive counters,
-and the uplink: sendToMQ hands the report to the device report service (the parse and the data
-handler of the runtime port), sendTestToMQ queues the simulate message; only the rule script
-inside is still the seam, of unit R3."""
+and the uplink: the rule scripts run first (RuleProcess, the Python engine of the LiteFlow +
+Groovy pair), then sendToMQ hands the report to the device report service (the parse and the data
+handler of the runtime port), sendTestToMQ queues the simulate message."""
 
 from __future__ import annotations
 
@@ -34,11 +34,7 @@ class MqttPublish(MqttHandler):
         self.topicsUtils = container.bean("com.fastbee.common.utils.gateway.mq.TopicsUtils")
         self.redisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
         self.deviceReportMessageService = container.bean("com.fastbee.mq.service.IDeviceReportMessageService")  # noqa: N815
-        try:
-            self.ruleProcess = container.bean("com.fastbee.iot.ruleEngine.RuleProcess")  # noqa: N815
-        except KeyError:
-            # RuleProcess is the script engine of unit R3: the seam answers null until then
-            self.ruleProcess = None
+        self.ruleProcess = container.bean("com.fastbee.iot.ruleEngine.RuleProcess")  # noqa: N815
         self.mqttAccessControl = container.bean("com.fastbee.mqtt.acl.MqttAccessControl")  # noqa: N815
 
     def handler(self, ctx, message) -> None:  # noqa: N802, A002
@@ -105,14 +101,13 @@ class MqttPublish(MqttHandler):
         else:
             # /*设备上报数据*/
             reportBo.reportType = 1
-        # 规则引擎脚本处理,完成后返回结果 — the script engine (LiteFlow + Groovy in Java) is
-        # unit R3: the seam answers nothing and the topic and payload stand.
-        context = _process_rule_script(self.ruleProcess, reportBo.serialNumber, 1, topicName, _to_string(source))
+        # 规则引擎脚本处理,完成后返回结果
+        context = self.ruleProcess.processRuleScript(reportBo.serialNumber, 1, topicName, _to_string(source))
         from fastbee.app.common.utils.string_utils import isNotEmpty
 
-        if context is not None and isNotEmpty(context.get("payload")) and isNotEmpty(context.get("topic")):
-            reportBo.topicName = context.get("topic")
-            reportBo.data = context.get("payload").encode("utf-8")
+        if context is not None and isNotEmpty(context.getPayload()) and isNotEmpty(context.getTopic()):
+            reportBo.topicName = context.getTopic()
+            reportBo.data = context.getPayload().encode("utf-8")
         if "property" in reportBo.topicName:
             self.deviceReportMessageService.parseReportMsg(reportBo)
 
@@ -196,12 +191,3 @@ def _hex_dump(buf) -> str:
 def _to_string(source: bytes) -> str:
     """new String(source): the platform default charset over the bytes."""
     return source.decode("utf-8", "replace")
-
-
-def _process_rule_script(ruleProcess, serialNumber: str, event: int, topicName: str, payload: str):
-    """ruleProcess.processRuleScript(sn, event, topic, payload): the rule scripts run on the
-    LiteFlow port of unit R3; the seam answers null, so the topic and payload stand."""
-    if ruleProcess is None:
-        log.debug("ruleProcess seam (R3): script pass skipped, sn=%s", serialNumber)
-        return None
-    return ruleProcess.processRuleScript(serialNumber, event, topicName, payload)

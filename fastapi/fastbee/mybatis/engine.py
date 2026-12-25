@@ -890,7 +890,9 @@ def _parse_interface(namespace: str) -> dict[str, str]:
             if not tokens:
                 continue
             return_type = tokens[-1]
-            if return_type.startswith(("List<", "java.util.List<")):
+            # MyBatis answers a T[] return from selectList and converts the rows (MapperMethod
+            # .executeForMany), so an array is the list kind too: selectRuleScriptIdArray is one
+            if return_type.startswith(("List<", "java.util.List<")) or return_type.endswith("[]"):
                 kinds[name] = "list"
             elif return_type in ("void", "Void"):
                 kinds[name] = "none"

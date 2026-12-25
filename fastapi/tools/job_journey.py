@@ -170,13 +170,21 @@ def joined_issues(oracle: list, candidate: list, seconds: int, at_least: int, la
 
 
 def restart_instances() -> None:
-    """Both instances fresh: the schedulers forget the jobs an earlier run created (they live in
-    memory) and the brokers forget its sessions.  The oracle's start runs as its own process."""
+    """Both instances fresh on the seed's rows: the schedulers forget the jobs an earlier run
+    created (they live in memory) and the brokers forget its sessions.  The databases are restored
+    before the start — a scheduler reads sys_job once, at start, so a job an earlier run paused or
+    deleted would otherwise stay that way while the restored row says otherwise; the Redis indexes
+    are flushed after it, so nothing the start wrote is left to compare.  The oracle's start runs
+    as its own process."""
     import subprocess
 
     tools = Path(__file__).resolve().parent
-    print("restarting the oracle ...")
+    print("stopping both instances ...")
     subprocess.run(["bash", str(tools / "oracle.sh"), "stop"], check=True, capture_output=True)
+    subprocess.run(["bash", str(tools / "candidate.sh"), "stop"], check=True, capture_output=True)
+    for _base, redis_index, database, _broker, _ws in SIDES.values():
+        harness.reset_state(database, redis_index, harness.HARNESS_REDIS[1])
+    print("restarting the oracle ...")
     start = subprocess.Popen(
         ["bash", str(tools / "oracle.sh"), "start"],
         stdout=subprocess.DEVNULL,
@@ -188,6 +196,8 @@ def restart_instances() -> None:
     print("restarting the candidate ...")
     subprocess.run(["bash", str(tools / "candidate.sh"), "restart"], check=True, capture_output=True)
     subprocess.run(["bash", str(tools / "candidate.sh"), "wait"], check=True)
+    for _base, redis_index, _database, _broker, _ws in SIDES.values():
+        harness.harness_redis(redis_index, harness.HARNESS_REDIS[1]).flushdb()
 
 
 def wait_for(predicate, timeout: float, what: str) -> bool:
@@ -493,9 +503,10 @@ def main() -> int:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     if not args.no_restart:
-        restart_instances()
-    for _base, redis_index, database, _broker, _ws in SIDES.values():
-        harness.reset_state(database, redis_index, harness.HARNESS_REDIS[1])
+        restart_instances()  # the seed is restored under the stopped instances
+    else:
+        for _base, redis_index, database, _broker, _ws in SIDES.values():
+            harness.reset_state(database, redis_index, harness.HARNESS_REDIS[1])
 
     sides = {
         name: Side(name, base, redis_index, database, broker, ws)

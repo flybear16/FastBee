@@ -1187,7 +1187,7 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:58.726594+08:00",
+  "at": "2026-12-25T15:24:27.169154+08:00",
   "db": [
    "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',3,'com.fastbee.data.controller.ScriptController.remove()','DELETE',1,'admin','研发部门','/iot/script/1','127.0.0.1','内网IP','[\\\"1\\\"]',NULL,1,'无权删除该规则脚本','<ts>','<n>')"
   ],
@@ -1210,7 +1210,7 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:48:08.219225+08:00",
+  "at": "2026-12-25T15:24:35.848108+08:00",
   "db": [
    "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',3,'com.fastbee.data.controller.ScriptController.remove()','DELETE',1,'admin','研发部门','/iot/script/D1,D2','127.0.0.1','内网IP','[\\\"D1\\\",\\\"D2\\\"]',NULL,1,'无权删除该规则脚本','<ts>','<n>')"
   ],
@@ -1233,7 +1233,7 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:48:05.067108+08:00",
+  "at": "2026-12-25T15:24:32.938754+08:00",
   "db": [
    "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',3,'com.fastbee.data.controller.ScriptController.remove()','DELETE',1,'admin','研发部门','/iot/script/D999','127.0.0.1','内网IP','[\\\"D999\\\"]',NULL,1,'无权删除该规则脚本','<ts>','<n>')"
   ],
@@ -1256,7 +1256,7 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:48:01.957466+08:00",
+  "at": "2026-12-25T15:24:30.067193+08:00",
   "db": [
    "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',3,'com.fastbee.data.controller.ScriptController.remove()','DELETE',1,'admin','研发部门','/iot/script/%7BscriptIds%7D','127.0.0.1','内网IP','[\\\"{scriptIds}\\\"]',NULL,1,'无权删除该规则脚本','<ts>','<n>')"
   ],
@@ -68464,7 +68464,7 @@
  "POST /iot/runtime/service/invoke [default]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68478,14 +68478,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:21.039380+08:00",
+  "at": "2026-12-25T15:08:06.180469+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [missing-identifier]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68495,11 +68495,11 @@
    "content-type": "application/json;charset=UTF-8"
   },
   "json": {
-   "msg": "922945723593400320",
+   "msg": "924317703764713472",
    "code": 200
   },
   "text": null,
-  "at": "2026-12-21T20:16:48.026626+08:00",
+  "at": "2026-12-25T15:08:33.607322+08:00",
   "db": [],
   "redis": [
    "+ TSL:55: {color=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"红色\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"绿色\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"蓝色\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"黄色\\\",\\\"value\\\":\\\"3\\\"}]},\\\"id\\\":\\\"color\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"状态灯色\\\",\\\"order\\\":0,\\\"regId\\\":\\\"color\\\",\\\"type\\\":2}\", device=\"{\\\"datatype\\\":{\\\"type\\\":\\\"array\\\",\\\"params\\\":[{\\\"id\\\":\\\"device_co2\\\",\\\"name\\\":\\\"二氧化碳\\\",\\\"order\\\":0,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":6000,\\\"min\\\":100,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"ppm\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"device_temperature\\\",\\\"name\\\":\\\"空气温度-只读\\\",\\\"order\\\":4,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"device_gear\\\",\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":6,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"device_switch\\\",\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":5,\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"trueText\\\":\\\"打开\\\",\\\"arrayType\\\":\\\"int\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"device_report_monitor\\\",\\\"name\\\":\\\"上报监测数据\\\",\\\"order\\\":9,\\\"datatype\\\":{\\\"max\\\":10,\\\"min\\\":1,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"次数\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0}],\\\"arrayType\\\":\\\"object\\\",\\\"arrayCount\\\":5},\\\"id\\\":\\\"device\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"子设备\\\",\\\"order\\\":0,\\\"regId\\\":\\\"device\\\",\\\"type\\\":2}\", exception=\"{\\\"datatype\\\":{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":1024},\\\"id\\\":\\\"exception\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"设备发生异常\\\",\\\"order\\\":0,\\\"regId\\\":\\\"exception\\\",\\\"type\\\":3}\", gear=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"id\\\":\\\"gear\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":0,\\\"regId\\\":\\\"gear\\\",\\\"type\\\":2}\", group=\"{\\\"datatype\\\":{\\\"type\\\":\\\"object\\\",\\\"params\\\":[{\\\"id\\\":\\\"group_light\\\",\\\"name\\\":\\\"光照\\\",\\\"order\\\":1,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"mm\\\"},\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_humidity\\\",\\\"name\\\":\\\"空气湿度\\\",\\\"order\\\":2,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"%\\\"},\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_temperature\\\",\\\"name\\\":\\\"空气温度-只读\\\",\\\"order\\\":3,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_report_monitor\\\",\\\"name\\\":\\\"上报监测数据\\\",\\\"order\\\":7,\\\"datatype\\\":{\\\"max\\\":10,\\\"min\\\":1,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"次数\\\"},\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_gear\\\",\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":5,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_switch\\\",\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":4,\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"trueText\\\":\\\"打开\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_irc\\\",\\\"name\\\":\\\"红外遥控\\\",\\\"order\\\":6,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"遥控学习\\\",\\\"value\\\":\\\"FFXX01\\\"},{\\\"text\\\":\\\"遥控清码\\\",\\\"value\\\":\\\"FFXX02\\\"},{\\\"text\\\":\\\"打开开关\\\",\\\"value\\\":\\\"FFXX03\\\"},{\\\"text\\\":\\\"关闭开关\\\",\\\"value\\\":\\\"FFXX04\\\"},{\\\"text\\\":\\\"暂停\\\",\\\"value\\\":\\\"FFXX05\\\"},{\\\"text\\\":\\\"锁定\\\",\\\"value\\\":\\\"FFXX06\\\"}]},\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0}]},\\\"id\\\":\\\"group\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"功能分组\\\",\\\"order\\\":0,\\\"regId\\\":\\\"group\\\",\\\"type\\\":2}\", height_temperature=\"{\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"id\\\":\\\"height_temperature\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"环境温度过高\\\",\\\"order\\\":0,\\\"regId\\\":\\\"height_temperature\\\",\\\"type\\\":3}\", humidity=\"{\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"%\\\"},\\\"id\\\":\\\"humidity\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"空气湿度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"humidity\\\",\\\"type\\\":1}\", irc=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"遥控学习\\\",\\\"value\\\":\\\"FFXX01\\\"},{\\\"text\\\":\\\"遥控清码\\\",\\\"value\\\":\\\"FFXX02\\\"},{\\\"text\\\":\\\"打开开关\\\",\\\"value\\\":\\\"FFXX03\\\"},{\\\"text\\\":\\\"关闭开关\\\",\\\"value\\\":\\\"FFXX04\\\"},{\\\"text\\\":\\\"暂停\\\",\\\"value\\\":\\\"FFXX05\\\"},{\\\"text\\\":\\\"锁定\\\",\\\"value\\\":\\\"FFXX06\\\"}]},\\\"id\\\":\\\"irc\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"射频遥控\\\",\\\"order\\\":0,\\\"regId\\\":\\\"irc\\\",\\\"type\\\":2}\", light_color=\"{\\\"datatype\\\":{\\\"type\\\":\\\"array\\\",\\\"arrayType\\\":\\\"integer\\\",\\\"arrayCount\\\":\\\"3\\\"},\\\"id\\\":\\\"light_color\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"灯光色值\\\",\\\"order\\\":0,\\\"regId\\\":\\\"light_color\\\",\\\"type\\\":2}\", light_level=\"{\\\"datatype\\\":{\\\"max\\\":89.2,\\\"min\\\":2.5,\\\"step\\\":0.1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"L/g\\\"},\\\"id\\\":\\\"light_level\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"光照强度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"light_level\\\",\\\"type\\\":1}\", message=\"{\\\"datatype\\\":{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":1024},\\\"id\\\":\\\"message\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"屏显消息\\\",\\\"order\\\":0,\\\"regId\\\":\\\"message\\\",\\\"type\\\":2}\", status=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"更新状态\\\",\\\"value\\\":\\\"update_status\\\"}]},\\\"id\\\":\\\"status\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"上报状态\\\",\\\"order\\\":0,\\\"regId\\\":\\\"status\\\",\\\"type\\\":2}\", switch=\"{\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"trueText\\\":\\\"打开\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"id\\\":\\\"switch\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":0,\\\"regId\\\":\\\"switch\\\",\\\"type\\\":2}\", temperature=\"{\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"id\\\":\\\"temperature\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"空气温度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"temperature\\\",\\\"type\\\":1}\"} x1",
@@ -68509,7 +68509,7 @@
  "POST /iot/runtime/service/invoke [mqtt-shadow-false]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68519,30 +68519,27 @@
    "content-type": "application/json;charset=UTF-8"
   },
   "json": {
-   "msg": "922945635366215680",
+   "msg": "924317615273287680",
    "code": 200
   },
   "text": null,
-  "at": "2026-12-21T20:16:27.008525+08:00",
+  "at": "2026-12-25T15:08:12.521242+08:00",
   "db": [
-   "+INSERT INTO `iot_function_log` VALUES (1,'gear',1,'1','922945635366215680',NULL,'D1PGLPG58KZ2',NULL,NULL,'指令下发成功',203,NULL,'<ts>',NULL,NULL,NULL,NULL);"
+   "+INSERT INTO `iot_function_log` VALUES (1,'gear',1,'1','<snowflake>',NULL,'D1PGLPG58KZ2',NULL,NULL,'指令下发成功',203,NULL,'<ts>',NULL,NULL,NULL,NULL);"
   ],
   "redis": [
    "+ device:msg:D1PGLPG58KZ2: \"{\\\"productId\\\":55,\\\"protocolCode\\\":\\\"JSON\\\",\\\"tenantId\\\":1,\\\"userId\\\":1}\" x1",
-   "+ login_tokens: <session> x1",
-   "+ login_userId:1: {\"@type\":\"com.fastbee.common.core.domain.model.LoginUser\",\"browser\":\"Unknown\",\"deptId\":103L,\"expireTime\":<epoch-ms>,\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"loginTime\":<epoch-ms>,\"needChangePwd\":false,\"neverExpire\":false,\"os\":\"Unknown\",\"permissions\":Set[\"*:*:*\"],\"token\":\"<token>\",\"user\":{\"admin\":true,\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"delFlag\":\"0\",\"dept\":{\"ancestors\":\"0,100,101\",\"children\":[],\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"delFlag\":\"0\",\"deptId\":103L,\"deptName\":\"研发部门\",\"email\":\"164770707@qq.com\",\"leader\":\"物美\",\"orderNum\":1,\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"parentId\":101L,\"remark\":\"管理员\",\"status\":\"1\"},\"deptId\":103L,\"email\":\"164770707@qq.com\",\"language\":\"zh-CN\",\"loginDate\":\"<ts>\",\"loginIp\":\"127.0.0.1\",\"nickName\":\"蜂信管理员\",\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"password\":\"<bcrypt>\",\"phonenumber\":\"15888888888\",\"remark\":\"管理员\",\"roleId\":1L,\"roles\":[{\"admin\":true,\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":false,\"flag\":false,\"menuCheckStrictly\":false,\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"remark\":\"管理员\",\"roleId\":1L,\"roleKey\":\"admin\",\"roleName\":\"超级管理员\",\"roleSort\":1,\"status\":\"0\"}],\"sex\":\"0\",\"status\":\"0\",\"userId\":1L,\"userName\":\"admin\"},\"userId\":1L,\"username\":\"admin\"} x1",
    "+ message:receive:today: 1 x1",
    "+ message:receive:total: 1 x1",
    "+ message:retain:total: 1 x1",
    "+ message:send:today: 1 x1",
-   "+ message:send:total: 1 x1",
-   "- login_userId:1: {\"@type\":\"com.fastbee.common.core.domain.model.LoginUser\",\"browser\":\"Unknown\",\"deptId\":103L,\"expireTime\":<epoch-ms>,\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"loginTime\":<epoch-ms>,\"needChangePwd\":false,\"neverExpire\":false,\"os\":\"Unknown\",\"permissions\":Set[\"*:*:*\"],\"token\":\"<token>\",\"user\":{\"admin\":true,\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"delFlag\":\"0\",\"dept\":{\"ancestors\":\"0,100,101\",\"children\":[],\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"delFlag\":\"0\",\"deptId\":103L,\"deptName\":\"研发部门\",\"email\":\"164770707@qq.com\",\"leader\":\"物美\",\"orderNum\":1,\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"parentId\":101L,\"remark\":\"管理员\",\"status\":\"1\"},\"deptId\":103L,\"email\":\"164770707@qq.com\",\"language\":\"zh-CN\",\"loginDate\":\"2026-12-20 03:23:26\",\"loginIp\":\"127.0.0.1\",\"nickName\":\"蜂信管理员\",\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"password\":\"<bcrypt>\",\"phonenumber\":\"15888888888\",\"remark\":\"管理员\",\"roleId\":1L,\"roles\":[{\"admin\":true,\"createBy\":\"admin\",\"createTime\":\"2021-12-15 21:36:18\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":false,\"flag\":false,\"menuCheckStrictly\":false,\"pageNum\":1,\"pageSize\":2147483647,\"params\":{\"@type\":\"java.util.HashMap\"},\"remark\":\"管理员\",\"roleId\":1L,\"roleKey\":\"admin\",\"roleName\":\"超级管理员\",\"roleSort\":1,\"status\":\"0\"}],\"sex\":\"0\",\"status\":\"0\",\"userId\":1L,\"userName\":\"admin\"},\"userId\":1L,\"username\":\"admin\"} x1"
+   "+ message:send:total: 1 x1"
   ]
  },
  "POST /iot/runtime/service/invoke [no-command]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68556,14 +68553,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:44.991784+08:00",
+  "at": "2026-12-25T15:08:30.549425+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [no-identifier]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68577,14 +68574,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:32.828184+08:00",
+  "at": "2026-12-25T15:08:18.654373+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [no-product]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68598,14 +68595,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:41.923331+08:00",
+  "at": "2026-12-25T15:08:27.526859+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [no-serial]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68619,14 +68616,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:29.961176+08:00",
+  "at": "2026-12-25T15:08:15.517752+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [no-shadow]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68640,14 +68637,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:38.778825+08:00",
+  "at": "2026-12-25T15:08:24.515388+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [no-type]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68661,14 +68658,14 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-21T20:16:35.841716+08:00",
+  "at": "2026-12-25T15:08:21.620914+08:00",
   "db": [],
   "redis": []
  },
  "POST /iot/runtime/service/invoke [valid]": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.runtime.DeviceRuntimeController#invoke",
-  "stub": true,
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -68678,11 +68675,11 @@
    "content-type": "application/json;charset=UTF-8"
   },
   "json": {
-   "msg": "922945623156596736",
+   "msg": "924317602191253504",
    "code": 200
   },
   "text": null,
-  "at": "2026-12-21T20:16:24.123748+08:00",
+  "at": "2026-12-25T15:08:09.497292+08:00",
   "db": [],
   "redis": [
    "+ TSL:55: {color=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"红色\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"绿色\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"蓝色\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"黄色\\\",\\\"value\\\":\\\"3\\\"}]},\\\"id\\\":\\\"color\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"状态灯色\\\",\\\"order\\\":0,\\\"regId\\\":\\\"color\\\",\\\"type\\\":2}\", device=\"{\\\"datatype\\\":{\\\"type\\\":\\\"array\\\",\\\"params\\\":[{\\\"id\\\":\\\"device_co2\\\",\\\"name\\\":\\\"二氧化碳\\\",\\\"order\\\":0,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":6000,\\\"min\\\":100,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"ppm\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"device_temperature\\\",\\\"name\\\":\\\"空气温度-只读\\\",\\\"order\\\":4,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"device_gear\\\",\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":6,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"device_switch\\\",\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":5,\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"trueText\\\":\\\"打开\\\",\\\"arrayType\\\":\\\"int\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"device_report_monitor\\\",\\\"name\\\":\\\"上报监测数据\\\",\\\"order\\\":9,\\\"datatype\\\":{\\\"max\\\":10,\\\"min\\\":1,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"次数\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"\\\",\\\"value\\\":\\\"\\\"}],\\\"arrayType\\\":\\\"int\\\"},\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0}],\\\"arrayType\\\":\\\"object\\\",\\\"arrayCount\\\":5},\\\"id\\\":\\\"device\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"子设备\\\",\\\"order\\\":0,\\\"regId\\\":\\\"device\\\",\\\"type\\\":2}\", exception=\"{\\\"datatype\\\":{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":1024},\\\"id\\\":\\\"exception\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"设备发生异常\\\",\\\"order\\\":0,\\\"regId\\\":\\\"exception\\\",\\\"type\\\":3}\", gear=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"id\\\":\\\"gear\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":0,\\\"regId\\\":\\\"gear\\\",\\\"type\\\":2}\", group=\"{\\\"datatype\\\":{\\\"type\\\":\\\"object\\\",\\\"params\\\":[{\\\"id\\\":\\\"group_light\\\",\\\"name\\\":\\\"光照\\\",\\\"order\\\":1,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"mm\\\"},\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_humidity\\\",\\\"name\\\":\\\"空气湿度\\\",\\\"order\\\":2,\\\"isChart\\\":1,\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"%\\\"},\\\"isMonitor\\\":1,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_temperature\\\",\\\"name\\\":\\\"空气温度-只读\\\",\\\"order\\\":3,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":1},{\\\"id\\\":\\\"group_report_monitor\\\",\\\"name\\\":\\\"上报监测数据\\\",\\\"order\\\":7,\\\"datatype\\\":{\\\"max\\\":10,\\\"min\\\":1,\\\"step\\\":1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"次数\\\"},\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_gear\\\",\\\"name\\\":\\\"运行档位\\\",\\\"order\\\":5,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"select\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"低速档位\\\",\\\"value\\\":\\\"0\\\"},{\\\"text\\\":\\\"中速档位\\\",\\\"value\\\":\\\"1\\\"},{\\\"text\\\":\\\"中高速档位\\\",\\\"value\\\":\\\"2\\\"},{\\\"text\\\":\\\"高速档位\\\",\\\"value\\\":\\\"3\\\"}]},\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_switch\\\",\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":4,\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"trueText\\\":\\\"打开\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"isMonitor\\\":0,\\\"isReadonly\\\":0},{\\\"id\\\":\\\"group_irc\\\",\\\"name\\\":\\\"红外遥控\\\",\\\"order\\\":6,\\\"isChart\\\":0,\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"遥控学习\\\",\\\"value\\\":\\\"FFXX01\\\"},{\\\"text\\\":\\\"遥控清码\\\",\\\"value\\\":\\\"FFXX02\\\"},{\\\"text\\\":\\\"打开开关\\\",\\\"value\\\":\\\"FFXX03\\\"},{\\\"text\\\":\\\"关闭开关\\\",\\\"value\\\":\\\"FFXX04\\\"},{\\\"text\\\":\\\"暂停\\\",\\\"value\\\":\\\"FFXX05\\\"},{\\\"text\\\":\\\"锁定\\\",\\\"value\\\":\\\"FFXX06\\\"}]},\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0}]},\\\"id\\\":\\\"group\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"功能分组\\\",\\\"order\\\":0,\\\"regId\\\":\\\"group\\\",\\\"type\\\":2}\", height_temperature=\"{\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"id\\\":\\\"height_temperature\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"环境温度过高\\\",\\\"order\\\":0,\\\"regId\\\":\\\"height_temperature\\\",\\\"type\\\":3}\", humidity=\"{\\\"datatype\\\":{\\\"max\\\":100,\\\"min\\\":0,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"%\\\"},\\\"id\\\":\\\"humidity\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"空气湿度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"humidity\\\",\\\"type\\\":1}\", irc=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"遥控学习\\\",\\\"value\\\":\\\"FFXX01\\\"},{\\\"text\\\":\\\"遥控清码\\\",\\\"value\\\":\\\"FFXX02\\\"},{\\\"text\\\":\\\"打开开关\\\",\\\"value\\\":\\\"FFXX03\\\"},{\\\"text\\\":\\\"关闭开关\\\",\\\"value\\\":\\\"FFXX04\\\"},{\\\"text\\\":\\\"暂停\\\",\\\"value\\\":\\\"FFXX05\\\"},{\\\"text\\\":\\\"锁定\\\",\\\"value\\\":\\\"FFXX06\\\"}]},\\\"id\\\":\\\"irc\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"射频遥控\\\",\\\"order\\\":0,\\\"regId\\\":\\\"irc\\\",\\\"type\\\":2}\", light_color=\"{\\\"datatype\\\":{\\\"type\\\":\\\"array\\\",\\\"arrayType\\\":\\\"integer\\\",\\\"arrayCount\\\":\\\"3\\\"},\\\"id\\\":\\\"light_color\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"灯光色值\\\",\\\"order\\\":0,\\\"regId\\\":\\\"light_color\\\",\\\"type\\\":2}\", light_level=\"{\\\"datatype\\\":{\\\"max\\\":89.2,\\\"min\\\":2.5,\\\"step\\\":0.1,\\\"type\\\":\\\"integer\\\",\\\"unit\\\":\\\"L/g\\\"},\\\"id\\\":\\\"light_level\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"光照强度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"light_level\\\",\\\"type\\\":1}\", message=\"{\\\"datatype\\\":{\\\"type\\\":\\\"string\\\",\\\"maxLength\\\":1024},\\\"id\\\":\\\"message\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"屏显消息\\\",\\\"order\\\":0,\\\"regId\\\":\\\"message\\\",\\\"type\\\":2}\", status=\"{\\\"datatype\\\":{\\\"type\\\":\\\"enum\\\",\\\"showWay\\\":\\\"button\\\",\\\"enumList\\\":[{\\\"text\\\":\\\"更新状态\\\",\\\"value\\\":\\\"update_status\\\"}]},\\\"id\\\":\\\"status\\\",\\\"isChart\\\":0,\\\"isHistory\\\":0,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"上报状态\\\",\\\"order\\\":0,\\\"regId\\\":\\\"status\\\",\\\"type\\\":2}\", switch=\"{\\\"datatype\\\":{\\\"type\\\":\\\"bool\\\",\\\"trueText\\\":\\\"打开\\\",\\\"falseText\\\":\\\"关闭\\\"},\\\"id\\\":\\\"switch\\\",\\\"isChart\\\":0,\\\"isHistory\\\":1,\\\"isMonitor\\\":0,\\\"isReadonly\\\":0,\\\"name\\\":\\\"设备开关\\\",\\\"order\\\":0,\\\"regId\\\":\\\"switch\\\",\\\"type\\\":2}\", temperature=\"{\\\"datatype\\\":{\\\"max\\\":120,\\\"min\\\":-20,\\\"step\\\":0.1,\\\"type\\\":\\\"decimal\\\",\\\"unit\\\":\\\"℃\\\"},\\\"id\\\":\\\"temperature\\\",\\\"isChart\\\":1,\\\"isHistory\\\":1,\\\"isMonitor\\\":1,\\\"isReadonly\\\":1,\\\"name\\\":\\\"空气温度\\\",\\\"order\\\":0,\\\"regId\\\":\\\"temperature\\\",\\\"type\\\":1}\"} x1",
@@ -70331,9 +70328,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:08.648389+08:00",
+  "at": "2026-12-25T15:23:39.775159+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptLanguage\\\":\\\"js\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\"}',NULL,1,'当前仅支持 groovy 脚本','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptLanguage\\\":\\\"js\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\"}',NULL,1,'当前仅支持 groovy 脚本','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70354,9 +70351,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:14.857208+08:00",
+  "at": "2026-12-25T15:23:45.867618+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"quantum\\\"}',NULL,1,'不支持的规则脚本类型：quantum','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"quantum\\\"}',NULL,1,'不支持的规则脚本类型：quantum','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70377,7 +70374,7 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:02.281499+08:00",
+  "at": "2026-12-25T15:23:33.604325+08:00",
   "db": [
    "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\"}',NULL,1,'脚本校验失败: 脚本内容不能为空','<ts>','<n>')"
   ],
@@ -70400,9 +70397,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:21.091112+08:00",
+  "at": "2026-12-25T15:23:51.710911+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptId\\\":\\\"D2135673605424549888\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptId\\\":\\\"<snowflake>\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70423,9 +70420,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:05.454644+08:00",
+  "at": "2026-12-25T15:23:36.798378+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return 1\\\",\\\"scriptName\\\":\\\"x\\\"}',NULL,1,'当前仅支持 groovy 脚本','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"1\\\",\\\"scriptName\\\":\\\"x\\\"}',NULL,1,'当前仅支持 groovy 脚本','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70446,9 +70443,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:17.992246+08:00",
+  "at": "2026-12-25T15:23:48.779241+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptId\\\":\\\"D2135673592418013184\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                                                           script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                                                           ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptId\\\":\\\"<snowflake>\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                                                           script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                                                           ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70469,9 +70466,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:11.773981+08:00",
+  "at": "2026-12-25T15:23:42.889013+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return 1\\\",\\\"scriptId\\\":\\\"D2135673566333636608\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"x\\\",\\\"scriptPurpose\\\":1,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"1\\\",\\\"scriptId\\\":\\\"<snowflake>\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"x\\\",\\\"scriptPurpose\\\":1,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70492,9 +70489,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:46:58.884450+08:00",
+  "at": "2026-12-25T15:23:30.558075+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptId\\\":\\\"D2135673512189366272\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',1,'com.fastbee.data.controller.ScriptController.add()','POST',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"createTime\\\":\\\"<ts>\\\",\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptId\\\":\\\"<snowflake>\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"加法脚本\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"userId\\\":1,\\\"userName\\\":\\\"admin\\\"}',NULL,1,'\\n### Error updating database.  Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n### The error may exist in URL [jar:file:<jar>!/BOOT-INF/lib/fastbee-iot-service-2.1.0.jar!/mapper/iot/ScriptMapper.xml]\\n### The error may involve com.fastbee.iot.mapper.ScriptMapper.insertRuleScript-Inline\\n### The error occurred while setting parameters\\n### SQL: insert into iot_script          ( user_id,             user_name,                                                    script_purpose,                                       script_id,             script_name,             script_data,             script_type,             script_language,             enable,                                       create_time )           values ( ?,             ?,                                                    ?,                                       ?,             ?,             ?,             ?,             ?,             ?,                                       ? )\\n### Cause: java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value\\n; Field \\'script_event\\' doesn\\'t have a default value; nested exception is java.sql.SQLException: Field \\'script_event\\' doesn\\'t have a default value','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -70511,8 +70508,8 @@
    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
   },
   "json": null,
-  "text": "PK\u0003\u0004\u0014\u0000\b\b\b\u0000���]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml�S�n�0\u0010����*6�PU\u0015�C\u001f�\u0016��\u0003\\{�X�%����]\u00078�R�\nq�cfgfW�d�q�ZCB\u0013|��|�*�*h㻆},^�{Va�^K\u001b<4�\u00076�N\u0016�\bXQ�ǆ�9�\u0007!P��$�\u0010�\u0013҆�d�c�D�j);\u0010��ѝP�g��E�M'O�ʕ����H7L�h���R���G��^�'�\u0003\u0007{\u0013�\b�zސʮ\u001bB��3\u001c�\u000b˙��h.�h�W�жF�\u000ej娄CQՠ똈���}ιL�U:\u0012\u0014D�\u0013����%އ����,�B���[�\t��\u001e ;˱�\t�{N��~��X�p�\u001cykOL�\u0004\u0018�kN�V��ܿBZ~����q\u0018��\u000f �a\u0019\u001fr��{O�\u0001PK\u0007\bz��q;\u0001\u0000\u0000\u001c\u0004\u0000\u0000PK\u0003\u0004\u0014\u0000\b\b\b\u0000���]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0000\u0000\u0000_rels/.rels���j�",
-  "at": "2026-12-23T17:47:33.190525+08:00",
+  "text": "PK\u0003\u0004\u0014\u0000\b\b\b\u0000\u0001{�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml�S�n�0\u0010����*6�PU\u0015�C\u001f�\u0016��\u0003\\{�X�%����]\u00078�R�\nq�cfgfW�d�q�ZCB\u0013|��|�*�*h㻆},^�{Va�^K\u001b<4�\u00076�N\u0016�\bXQ�ǆ�9�\u0007!P��$�\u0010�\u0013҆�d�c�D�j);\u0010��ѝP�g��E�M'O�ʕ����H7L�h���R���G��^�'�\u0003\u0007{\u0013�\b�zސʮ\u001bB��3\u001c�\u000b˙��h.�h�W�жF�\u000ej娄CQՠ똈���}ιL�U:\u0012\u0014D�\u0013����%އ����,�B���[�\t��\u001e ;˱�\t�{N��~��X�p�\u001cykOL�\u0004\u0018�kN�V��ܿBZ~����q\u0018��\u000f �a\u0019\u001fr��{O�\u0001PK\u0007\bz��q;\u0001\u0000\u0000\u001c\u0004\u0000\u0000PK\u0003\u0004\u0014\u0000\b\b\b\u0000\u0001{�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0000\u0000\u0000_rels/.rels���j�",
+  "at": "2026-12-25T15:24:03.873551+08:00",
   "sheet": {
    "sheets": [
     {
@@ -71281,8 +71278,8 @@
    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
   },
   "json": null,
-  "text": "PK\u0003\u0004\u0014\u0000\b\b\b\u0000�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml�S�n�0\u0010����*6�PU\u0015�C\u001f�\u0016��\u0003\\{�X�%����]\u00078�R�\nq�cfgfW�d�q�ZCB\u0013|��|�*�*h㻆},^�{Va�^K\u001b<4�\u00076�N\u0016�\bXQ�ǆ�9�\u0007!P��$�\u0010�\u0013҆�d�c�D�j);\u0010��ѝP�g��E�M'O�ʕ����H7L�h���R���G��^�'�\u0003\u0007{\u0013�\b�zސʮ\u001bB��3\u001c�\u000b˙��h.�h�W�жF�\u000ej娄CQՠ똈���}ιL�U:\u0012\u0014D�\u0013����%އ����,�B���[�\t��\u001e ;˱�\t�{N��~��X�p�\u001cykOL�\u0004\u0018�kN�V��ܿBZ~����q\u0018��\u000f �a\u0019\u001fr��{O�\u0001PK\u0007\bz��q;\u0001\u0000\u0000\u001c\u0004\u0000\u0000PK\u0003\u0004\u0014\u0000\b\b\b\u0000�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0000\u0000\u0000_rels/.rels���j�0\f�_",
-  "at": "2026-12-23T17:47:36.151149+08:00",
+  "text": "PK\u0003\u0004\u0014\u0000\b\b\b\u0000\u0003{�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml�S�n�0\u0010����*6�PU\u0015�C\u001f�\u0016��\u0003\\{�X�%����]\u00078�R�\nq�cfgfW�d�q�ZCB\u0013|��|�*�*h㻆},^�{Va�^K\u001b<4�\u00076�N\u0016�\bXQ�ǆ�9�\u0007!P��$�\u0010�\u0013҆�d�c�D�j);\u0010��ѝP�g��E�M'O�ʕ����H7L�h���R���G��^�'�\u0003\u0007{\u0013�\b�zސʮ\u001bB��3\u001c�\u000b˙��h.�h�W�жF�\u000ej娄CQՠ똈���}ιL�U:\u0012\u0014D�\u0013����%އ����,�B���[�\t��\u001e ;˱�\t�{N��~��X�p�\u001cykOL�\u0004\u0018�kN�V��ܿBZ~����q\u0018��\u000f �a\u0019\u001fr��{O�\u0001PK\u0007\bz��q;\u0001\u0000\u0000\u001c\u0004\u0000\u0000PK\u0003\u0004\u0014\u0000\b\b\b\u0000\u0003{�]\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000b\u0000\u0000\u0000_rels/.rels���j�",
+  "at": "2026-12-25T15:24:06.825017+08:00",
   "sheet": {
    "sheets": [
     {
@@ -72056,7 +72053,7 @@
    "data": false
   },
   "text": null,
-  "at": "2026-12-23T17:47:55.886350+08:00",
+  "at": "2026-12-25T15:24:24.317027+08:00",
   "db": [],
   "redis": []
  },
@@ -72078,7 +72075,7 @@
    "data": true
   },
   "text": null,
-  "at": "2026-12-23T17:47:52.849772+08:00",
+  "at": "2026-12-25T15:24:21.373891+08:00",
   "db": [],
   "redis": []
  },
@@ -72100,7 +72097,7 @@
    "data": false
   },
   "text": null,
-  "at": "2026-12-23T17:47:42.560269+08:00",
+  "at": "2026-12-25T15:24:12.559464+08:00",
   "db": [],
   "redis": []
  },
@@ -72122,7 +72119,7 @@
    "data": true
   },
   "text": null,
-  "at": "2026-12-23T17:47:49.756583+08:00",
+  "at": "2026-12-25T15:24:18.417321+08:00",
   "db": [],
   "redis": []
  },
@@ -72144,7 +72141,7 @@
    "data": true
   },
   "text": null,
-  "at": "2026-12-23T17:47:39.181371+08:00",
+  "at": "2026-12-25T15:24:09.731984+08:00",
   "db": [],
   "redis": []
  },
@@ -72166,7 +72163,7 @@
    "data": false
   },
   "text": null,
-  "at": "2026-12-23T17:47:46.245177+08:00",
+  "at": "2026-12-25T15:24:15.459419+08:00",
   "db": [],
   "redis": []
  },
@@ -360893,9 +360890,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:27.137475+08:00",
+  "at": "2026-12-25T15:23:57.459089+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return 1\\\",\\\"scriptId\\\":\\\"D999\\\",\\\"scriptLanguage\\\":\\\"groovy\\\"}',NULL,1,'规则脚本不存在：D999','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"1\\\",\\\"scriptId\\\":\\\"D999\\\",\\\"scriptLanguage\\\":\\\"groovy\\\"}',NULL,1,'规则脚本不存在：D999','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -360916,9 +360913,9 @@
    "code": 500
   },
   "text": null,
-  "at": "2026-12-23T17:47:30.142532+08:00",
+  "at": "2026-12-25T15:24:00.433080+08:00",
   "db": [
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return 1\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"x\\\"}',NULL,1,'规则脚本不存在：null','<ts>','<n>')"
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"1\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"x\\\"}',NULL,1,'规则脚本不存在：null','<ts>','<n>')"
   ],
   "redis": []
  },
@@ -360939,11 +360936,11 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-23T17:47:24.109347+08:00",
+  "at": "2026-12-25T15:23:54.591269+08:00",
   "db": [
    "-INSERT INTO `iot_script` VALUES ('D1782337038486474752',1,'admin',0,41,'★智能开关产品',1,1,1,1,'fastbee','消息转发规则','import cn.hutool.json.JSONArray;\\nimport cn.hutool.json.JSONObject;\\nimport cn.hutool.json.JSONUtil;\\nimport cn.hutool.core.util.NumberUtil;\\n\\n\\n\\n\\n\\n//系统主题\\nString sysTopic = \\'\\';\\n//系统数据格式\\nString sysPayload = \\'\\';\\n\\n// 1. 获取主题和内容\\nString name = msgContext.getTopic();\\nLong productId = msgContext.getProductId();\\nString serialNumber = msgContext.getSerialNumber();\\nString protocolCode = msgContext.getProtocolCode();\\nString payload = msgContext.getPayload();\\nSystem.out.println(\\\"产品id/协议编号：\\\" + productId + \\\" / \\\" + protocolCode);\\n\\n// 2. 转换为系统主题 /96/D1ELV3A5TOJS/property/post\\nsysTopic = \\\"/\\\" + productId + \\\"/\\\" + serialNumber + \\\"/property/post\\\" \\n\\nif(\\\"JSON\\\".equals(protocolCode)){   \\n    // 3. 内容格式转换\\n    JSONArray newArray = new JSONArray();\\n    JSONObject jsonObject = JSONUtil.parseObj(payload);\\n    jsonObject.keySet().forEach(key -> {\\n        JSONObject newObject =new JSONObject();\\n        newObject.put(\\\"id\\\" , key);\\n        newObject.put(\\\"value\\\" , jsonObject.getStr(key));\\n        newArray.add(newObject);\\n    });\\n    sysPayload = newArray.toString();\\n}else{\\n    //其他协议处理\\n}\\n\\n// 4.打印\\nSystem.out.println(\\\"新主题：\\\" + sysTopic);\\nSystem.out.println(\\\"新内容：\\\" + sysPayload);\\n\\n// 5. 返回新的数据（必要）\\nmsgContext.setTopic(sysTopic);\\nmsgContext.setPayload(sysPayload);\\n','script','groovy',1,'0','','<ts>','','<ts>',NULL);",
-   "+INSERT INTO `iot_script` VALUES ('D1782337038486474752',1,'admin',0,41,'★智能开关产品',1,1,3,1,'fastbee','消息转发规则','return payload.size()','script','groovy',1,'0','','<ts>','','<ts>',NULL);",
-   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"return payload.size()\\\",\\\"scriptId\\\":\\\"D1782337038486474752\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"消息转发规则\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"updateTime\\\":\\\"<ts>\\\"}','{\\\"msg\\\":\\\"操作成功\\\",\\\"code\\\":200}',0,NULL,'<ts>','<n>')"
+   "+INSERT INTO `iot_script` VALUES ('D1782337038486474752',1,'admin',0,41,'★智能开关产品',1,1,3,1,'fastbee','消息转发规则','payload.size()','script','groovy',1,'0','','<ts>','','<ts>',NULL);",
+   "+INSERT INTO `sys_oper_log` VALUES (2,'规则引擎脚本',2,'com.fastbee.data.controller.ScriptController.edit()','PUT',1,'admin','研发部门','/iot/script','127.0.0.1','内网IP','{\\\"enable\\\":1,\\\"pageNum\\\":1,\\\"pageSize\\\":2147483647,\\\"params\\\":{},\\\"scriptData\\\":\\\"payload.size()\\\",\\\"scriptId\\\":\\\"<snowflake>\\\",\\\"scriptLanguage\\\":\\\"groovy\\\",\\\"scriptName\\\":\\\"消息转发规则\\\",\\\"scriptPurpose\\\":3,\\\"scriptType\\\":\\\"script\\\",\\\"updateTime\\\":\\\"<ts>\\\"}','{\\\"msg\\\":\\\"操作成功\\\",\\\"code\\\":200}',0,NULL,'<ts>','<n>')"
   ],
   "redis": []
  },

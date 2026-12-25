@@ -295,11 +295,29 @@ def logical(name: str) -> str:
     return re.sub(r"\.(java|py|xml)$", "", name).lower().replace("_", "")
 
 
+# The getter-only properties of a generator column (GenTableColumn).  Jackson orders a bean's
+# getter-only properties by the identity hash codes of their return types, which differ from one
+# JVM run to the next (tools/conformance_modes.yaml, mode ``runtime``): pk and required trade
+# places between runs of the same jar (seen on 2026-12-25).  A column's key order is therefore
+# compared for its other keys only; the key set and every value still are.
+COLUMN_DERIVED_KEYS = frozenset(
+    ("list", "pk", "insert", "edit", "usableColumn", "superColumn", "required", "increment", "query", "capJavaField")
+)
+
+
+def _is_column(value: dict) -> bool:
+    return "capJavaField" in value and "columnId" in value
+
+
 def diff_json(left, right, path="") -> list[str]:
     out = []
     if isinstance(left, dict) and isinstance(right, dict):
-        if list(left) != list(right):
-            out.append(f"{path}: key order {list(left)} != {list(right)}")
+        left_order, right_order = list(left), list(right)
+        if _is_column(left) and _is_column(right):
+            left_order = [key for key in left_order if key not in COLUMN_DERIVED_KEYS]
+            right_order = [key for key in right_order if key not in COLUMN_DERIVED_KEYS]
+        if left_order != right_order:
+            out.append(f"{path}: key order {left_order} != {right_order}")
         for key in left.keys() | right.keys():
             if key not in left or key not in right:
                 out.append(f"{path}.{key}: only in {'the oracle' if key in left else 'the candidate'}")

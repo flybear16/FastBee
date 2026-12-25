@@ -5184,7 +5184,7 @@
    "name": "valid",
    "body": {
     "scriptName": "加法脚本",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy",
     "scriptType": "script",
     "scriptPurpose": 3,
@@ -5206,14 +5206,14 @@
    "name": "no-language",
    "body": {
     "scriptName": "x",
-    "scriptData": "return 1"
+    "scriptData": "1"
    }
   },
   {
    "name": "bad-language",
    "body": {
     "scriptName": "加法脚本",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "js",
     "scriptType": "script",
     "scriptPurpose": 3,
@@ -5224,7 +5224,7 @@
    "name": "no-type",
    "body": {
     "scriptName": "x",
-    "scriptData": "return 1",
+    "scriptData": "1",
     "scriptLanguage": "groovy",
     "scriptPurpose": 1
    }
@@ -5233,7 +5233,7 @@
    "name": "bad-type",
    "body": {
     "scriptName": "加法脚本",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy",
     "scriptType": "quantum",
     "scriptPurpose": 3,
@@ -5244,7 +5244,7 @@
    "name": "no-purpose",
    "body": {
     "scriptName": "加法脚本",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy",
     "scriptType": "script",
     "enable": 1
@@ -5254,7 +5254,7 @@
    "name": "enable-null",
    "body": {
     "scriptName": "加法脚本",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy",
     "scriptType": "script",
     "scriptPurpose": 3
@@ -5267,7 +5267,7 @@
    "body": {
     "scriptId": "D1782337038486474752",
     "scriptName": "消息转发规则",
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy",
     "scriptPurpose": 3
    }
@@ -5276,7 +5276,7 @@
    "name": "missing",
    "body": {
     "scriptId": "D999",
-    "scriptData": "return 1",
+    "scriptData": "1",
     "scriptLanguage": "groovy"
    }
   },
@@ -5284,7 +5284,7 @@
    "name": "no-id",
    "body": {
     "scriptName": "x",
-    "scriptData": "return 1",
+    "scriptData": "1",
     "scriptLanguage": "groovy"
    }
   }
@@ -5300,7 +5300,7 @@
   {
    "name": "valid",
    "body": {
-    "scriptData": "return payload.size()",
+    "scriptData": "payload.size()",
     "scriptLanguage": "groovy"
    }
   },
@@ -5314,14 +5314,14 @@
   {
    "name": "wrong-language",
    "body": {
-    "scriptData": "return 1",
+    "scriptData": "1",
     "scriptLanguage": "js"
    }
   },
   {
    "name": "no-language",
    "body": {
-    "scriptData": "return 1"
+    "scriptData": "1"
    }
   },
   {

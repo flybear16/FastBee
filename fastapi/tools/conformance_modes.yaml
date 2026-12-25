@@ -19,14 +19,6 @@ GET /monitor/operlog/list: shape
 # invocation log the shadow branch writes.
 POST /iot/runtime/service/invoke: shape
 
-# broker  as shape, and only the database rows are compared — not the Redis keys.  For a path
-#        whose Redis state the request leaves to another thread of the Java backend: a service
-#        invocation's publish caches the device's product in device:msg:{sn} inside the rule
-#        script pass (unit R3b of the runtime; the baseline's counters of that case are older than
-#        the broker's own statistics too).  The immediate run of a device job fires on the
-#        scheduler's thread as well, but within the harness's settle delay, so it is compared exactly.
-POST /iot/runtime/service/invoke: broker
-
 # dict_sort carries ties the ORDER BY does not break: which tied row answers first is the query
 # plan's choice, and the plan differs between two restored databases.  The rows themselves agree.
 GET /system/dict/data/list: multiset

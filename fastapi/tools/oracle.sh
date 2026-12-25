@@ -8,6 +8,9 @@
 #
 # Usage: tools/oracle.sh start|stop|status|wait
 #   wait  blocks until the log reports the application started, or failed.
+#   ORACLE_SIP_ENABLED=true tools/oracle.sh start   the SIP signaling server too (UDP 5061),
+#                                                     for the SIP journey only: the baselines
+#                                                     were recorded with it disabled
 set -euo pipefail
 
 JAVA=${JAVA_HOME8:-/home/east/jdks/jdk8u504-b01}/bin/java
@@ -45,6 +48,7 @@ start() {
     --spring.redis.database=0 \
     --server.broker.port=1885 \
     --server.broker.websocket-port=8084 \
+    --sip.enabled="${ORACLE_SIP_ENABLED:-false}" \
     --fastbee.profile="$RUN/oracle-upload" \
     >"$LOG" 2>&1 & echo $! >"$PIDFILE")
   echo "oracle starting (pid $(pid)), log $LOG"

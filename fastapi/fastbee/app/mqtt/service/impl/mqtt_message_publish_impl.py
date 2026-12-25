@@ -37,11 +37,7 @@ class MqttMessagePublishImpl:
         self.thingsModelService = container.bean("com.fastbee.iot.service.IThingsModelService")  # noqa: N815
         self.jsonProtocolService = container.bean("com.fastbee.json.JsonProtocolService")  # noqa: N815
         self.snowflakeIdWorker = SnowflakeIdWorker(3)  # noqa: N815
-        try:
-            self.ruleProcess = container.bean("com.fastbee.iot.ruleEngine.RuleProcess")  # noqa: N815
-        except KeyError:
-            # the script engine is unit R3: the seam answers null and the topic and payload stand
-            self.ruleProcess = None
+        self.ruleProcess = container.bean("com.fastbee.iot.ruleEngine.RuleProcess")  # noqa: N815
 
     # /** 下发数据编码 */
     def buildMessage(self, downMessage: DeviceDownMessage, type) -> InstructionsMessage:  # noqa: N802, A002
@@ -132,15 +128,15 @@ class MqttMessagePublishImpl:
             # 组建下发服务指令
             instruction = self.buildMessage(down_message, _topic_type("FUNCTION_GET"))
 
-            #  规则引擎脚本处理,完成后返回结果 — the seam of unit R3: null answers, topic and
-            # payload stand; the new String(bytes) on a null encode is the NPE Java raises
+            #  规则引擎脚本处理,完成后返回结果; the new String(bytes) on a null encode is the
+            # NPE Java raises
             _not_null(instruction.message)
             context = _process_rule_script(
                 self.ruleProcess, bo.serialNumber, 2, instruction.topicName, instruction.message.decode("utf-8")
             )
-            if context is not None and isNotEmpty(context.get("payload")) and isNotEmpty(context.get("topic")):
-                instruction.topicName = context.get("topic")
-                instruction.message = context.get("payload").encode("utf-8")
+            if context is not None and isNotEmpty(context.getPayload()) and isNotEmpty(context.getTopic()):
+                instruction.topicName = context.getTopic()
+                instruction.message = context.getPayload().encode("utf-8")
 
             self.publish(instruction.topicName, instruction.message, func_log)
             log.debug(
@@ -361,11 +357,8 @@ def _modbus_code_instance(text: str):
 
 
 def _process_rule_script(ruleProcess, serialNumber: str, event: int, topicName: str, payload: str):  # noqa: N802, A002
-    """ruleProcess.processRuleScript(sn, event, topic, payload), the seam of unit R3: until the
-    script engine is ported it answers null, so the topic and payload stand."""
-    from fastbee.app.mqtt.handler.mqtt_publish import _process_rule_script as seam
-
-    return seam(ruleProcess, serialNumber, event, topicName, payload)
+    """ruleProcess.processRuleScript(sn, event, topic, payload)."""
+    return ruleProcess.processRuleScript(serialNumber, event, topicName, payload)
 
 
 def _topic_type(name: str):

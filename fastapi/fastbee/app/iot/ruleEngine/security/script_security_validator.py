@@ -1,9 +1,11 @@
 """com.fastbee.iot.ruleEngine.security.ScriptSecurityValidator (springboot/fastbee-service/fastbee-iot-service/src/main/java/com/fastbee/iot/ruleEngine/security/ScriptSecurityValidator.java):
-the script text reduced to an error word, or None where it compiles."""
+the script text reduced to an error word, or None where it compiles.  The compiler is the one
+the runtime executes with (SecureGroovyScriptExecutor of the ruleEngine plug): the owner's
+decision makes a script Python, so the text is compiled as Python."""
 
 from __future__ import annotations
 
-from fastbee.app.iot.ruleEngine.security.secure_groovy_script_executor import compile_source
+from fastbee.app.ruleEngine.security.business_script_interceptor import compile_source
 from fastbee.web.errors import JavaError
 
 
@@ -16,11 +18,12 @@ class ScriptSecurityValidator:
         )
 
     def validateScriptData(self, source: str | None) -> str | None:  # noqa: N802
-        """validateScriptData: the compile failure's message, newlines turned to spaces, cut at
-        300 characters.  The compile itself is the stand-in in secure_groovy_script_executor."""
+        """validateScriptData: String.valueOf(e.getMessage()) with the newlines turned to
+        spaces, cut at 300 characters, behind 脚本校验失败: ; a RuntimeException the compiler
+        raises is caught, a message that is null reads ``null``."""
         try:
             compile_source(source)
         except JavaError as error:
-            message = str(error.message).replace(chr(10), " ")
+            message = ("null" if error.message is None else str(error.message)).replace(chr(10), " ")
             return "脚本校验失败: " + message[: min(300, len(message))]
         return None

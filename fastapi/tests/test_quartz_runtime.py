@@ -101,17 +101,70 @@ def recording() -> _Recording:
     return _Recording()
 
 
+class _ScriptStub:
+    """IScriptService: no scripts, so a rule pass is a pass-through (unit R3b's RuleProcess)."""
+
+    def selectRuleScriptIdArray(self, condition):
+        return []
+
+    def selectRuleScriptById(self, scriptId):
+        return None
+
+
+class _ProductStub:
+    def getProtocolBySerialNumber(self, serialNumber):
+        return None
+
+
+class _CacheStub:
+    def containsKey(self, key):
+        return False
+
+    def getCacheObject(self, key):
+        return None
+
+    def setCacheObject(self, key, value, timeout=None, timeUnit=None):
+        pass
+
+
 class _Beans:
     """The container bean lookup of the test: the names the test registered, and an error naming
-    the bean anything else asks for."""
+    the bean anything else asks for.  The rule-script chain (unit R3b) builds itself over stubs,
+    since the platform publish beans now hold a RuleProcess."""
 
     def __init__(self, **beans) -> None:
         self.beans = beans
 
     def __call__(self, name: str):
         if name not in self.beans:
+            self._rule_chain(name)
+        if name not in self.beans:
             raise KeyError(f"the test did not register a stand-in for {name}")
         return self.beans[name]
+
+    def _rule_chain(self, name: str) -> None:
+        from fastbee.app.ruleEngine.core.flow_executor import FlowExecutor
+        from fastbee.app.ruleEngine.core.flow_log_executor import FlowLogExecutor
+        from fastbee.app.ruleEngine.security.script_sandbox import ScriptSandbox
+        from fastbee.app.ruleEngine.security.secure_groovy_script_executor import (
+            SecureGroovyScriptExecutor,
+        )
+
+        chain = {
+            "com.fastbee.iot.service.IScriptService": _ScriptStub(),
+            "com.fastbee.iot.service.IProductService": _ProductStub(),
+            "com.fastbee.common.core.redis.RedisCache": _CacheStub(),
+            "com.fastbee.ruleEngine.security.ScriptSandbox": ScriptSandbox(),
+            "com.fastbee.ruleEngine.security.SecureGroovyScriptExecutor": SecureGroovyScriptExecutor(),
+        }
+        if name in chain or name == "com.fastbee.iot.ruleEngine.RuleProcess":
+            self.beans.update(chain)
+            self.beans.setdefault("com.yomahub.liteflow.core.FlowExecutor", FlowExecutor())
+            self.beans.setdefault("com.fastbee.ruleEngine.core.FlowLogExecutor", FlowLogExecutor())
+            if name == "com.fastbee.iot.ruleEngine.RuleProcess":
+                from fastbee.app.iot.ruleEngine.rule_process import RuleProcess
+
+                self.beans.setdefault(name, RuleProcess())
 
 
 class _Echo:

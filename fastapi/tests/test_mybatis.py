@@ -315,6 +315,14 @@ def test_mapper_methods_with_param_annotations_bind_by_name() -> None:
     assert list(rendered.values) == ["en-US", "en-US", 1]
 
 
+def test_an_array_return_is_the_list_kind() -> None:
+    """A Java ``String[]`` return is answered by selectList and converted (MapperMethod
+    .executeForMany): every id of the script chain must arrive, not the first one alone."""
+    kinds = engine._parse_interface("com.fastbee.iot.mapper.ScriptMapper")
+    assert kinds["selectRuleScriptIdArray"] == "list"
+    assert engine._parse_interface("com.fastbee.iot.mapper.DeviceMapper")["getDeviceNumsByProductId"] == "list"
+
+
 def test_render_every_statement_with_an_empty_parameter_object(capsys) -> None:
     rendered, needs_property = 0, 0
     for stmt in loader.all_statements():

@@ -16,8 +16,9 @@
 | 4 | 204 个写接口的响应一致，调用后的数据库逐行一致 | 同上，`--layer write` |
 | 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（接入、订阅、发布、下发报文、属性上报落库，69 步已一致） |
 | 6 | 种子里的定时任务按计划触发，`sys_job_log` 两边一致 | `uv run python tools/job_journey.py`（已建成：17 步一致） |
-| 7 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
-| 8 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
+| 7 | 设备上报和下发经过规则脚本后的主题、载荷、物模型值和设备日志两边一致 | `uv run python tools/script_journey.py`（已建成：18 步一致） |
+| 8 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
+| 9 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
 
 清单里有 427 个接口，其中 30 个属于 `fastbee-plugs/fastbee-http`。运行包的 `BOOT-INF/lib` 里没有这个模块的 jar，对照实例上这些路由不存在。它们保留在清单里，不计入上面的数字。
 
@@ -101,8 +102,8 @@ Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run
 - 内嵌 MQTT broker（`fastbee-server` 的 boot-strap、iot-server-core、base-server、mqtt-broker，约 5100 行）：TCP 监听 `server.broker.port`（1884），WebSocket 监听 `server.broker.websocket-port`（8083）的 `/mqtt`；MQTT 3.1.1 编解码；空闲 70 秒断开；连接、订阅、发布、QoS 应答、保留消息、ACL；会话表以设备编号为键。非 MQTT 的 TCP/UDP 服务没有启动。
 - 服务端自己的客户端（`fastbee-mqtt-client`，Paho）：clientId 是 `server-<毫秒时间戳>`，连 `tcp://127.0.0.1:<端口>`。内嵌模式下行的处理由 broker 自己做（`MqttPublish.sendToMQ`），只把 `property/post` 落库。
 - 平台发布（`MqttMessagePublishImpl`）：状态、属性与功能、NTP、设备信息，主题 `/{productId}/{sn}/...`。
-- 定时：Quartz 用内存存储，启动时清空后装载 `iot_device_job` 和 `sys_job`；可调用的目标只有白名单里的 5 个；每次执行写一行 `sys_job_log`。`deviceJob.syncDeviceStatus` 是设备异常掉线后唯一把它改成离线的机制。
-- 脚本：`RuleProcess.processRuleScript`（LiteFlow 加 Groovy）。按已拍板的决定用 Python 执行。
+- 定时：Quartz 用内存存储，启动时清空后装载 `iot_device_job` 和 `sys_job`；可调用的目标只有白名单里的 5 个；每次执行写一行 `sys_job_log`。`deviceJob.syncDeviceStatus` 以 broker 的会话表为准纠正设备状态：它会把“库里离线、会话还在”的设备改回在线，但连接异常断开的会话一直留在表里（Java 没有 channelInactive），所以设备异常掉线后没有任何机制把它改成离线。
+- 脚本：`RuleProcess.processRuleScript`（LiteFlow 加 Groovy）。按已拍板的决定用 Python 执行：`fastbee/app/ruleEngine/` 移植 `FlowExecutor`、`FlowLogExecutor`、`MsgContext`、`SecureGroovyScriptExecutor` 和 `BusinessScriptInterceptor` 的那一片，LiteFlow 的链只有 `THEN(脚本id)` 一种形状，脚本每次执行时读数据库里的当前行（Java 在事务提交后登记编译结果，效果相同）。沙箱照 Java 的意图默认拒绝：编译期拒绝 `import`、类声明、装饰器、`__` 开头的名字和 `open`、`exec`、`eval`、`getattr` 这类名字，运行时的全局名字只有 `msgContext`、`print`、`json` 和一组数据处理的内建函数。验证、新增、修改脚本的接口用同一个编译器（`ScriptSecurityValidator`）。日志照 `logback.xml` 落盘（`fastbee/logback.py`），`GET /iot/script/log/{id}` 因此能读到脚本执行的记录。
 - SIP 信令（`sip-server`，约 9100 行）：`sip.enabled` 默认关闭；UDP 5061；REGISTER 的摘要认证、心跳、目录查询、INVITE 与 BYE。
 
 **决定**
@@ -121,7 +122,7 @@ Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run
 | R1（已完成） | 内嵌 broker：监听、编解码、连接与认证、订阅、发布、QoS 应答、保留消息、ACL、会话与路由表、空闲断开 | `tools/broker_journey.py`：一个独立的 MQTT 客户端分别连两边的 broker，按服务端、Web 端、设备端（简单认证、加密认证、授权码、自动添加设备）连接，订阅、发布、断开；比较应答码、收到的报文、`iot_device` 与 `iot_device_log` 的行、Redis 键（在线列表、失败计数、消息计数）和 `/iot/mqtt/clients` 的回答。两个实例要先重启：异常断开的连接会一直留在会话表里，脚本查到上一轮的会话就拒绝运行 |
 | R2（已完成） | 服务端自己的客户端、平台发布、上行处理（属性落库、物模型值缓存、影子） | 同一条旅程的后半部分（69 步）：一个观察者订阅下发和上报的主题，比较服务调用、数据同步和 Webhook 触发的平台下发报文（主题、载荷、QoS、retain），属性上报后的物模型值缓存、设备日志与功能日志、消息计数；`/iot/mqtt/clients` 不带 `isClient` 的列表两边一致，比对台对这两个接口改为严格比对 |
 | R3a（已完成） | 定时任务真实触发：调度器到点执行、系统任务与设备任务的执行、每次写 `sys_job_log`；两个设备任务 `syncDeviceStatus` 与 `updateSipDeviceOnlineStatus` | `tools/job_journey.py`：两个刚重启的实例上，种子任务按分钟触发后的日志行；新建每 5 秒触发一次的系统任务和设备任务，比较日志行、设备收到的下发报文、暂停与恢复、立即执行；设备状态对账把被 Webhook 置为离线但会话还在的设备改回在线 |
-| R3b | 规则脚本：`RuleProcess` 与 Python 脚本引擎（代替 LiteFlow 与 Groovy），`device:msg:{sn}` 产品缓存 | broker 旅程加上对象载荷的上报：候选上放与种子 Groovy 脚本等价的 Python 规则，比较改写后的主题、载荷和落库的行；脚本出错时原样放行。做完后 `POST /iot/runtime/service/invoke` 的比对改回连 Redis 一起比，并重录基线 |
+| R3b（已完成） | 规则脚本：`RuleProcess` 与 Python 脚本引擎（代替 LiteFlow 与 Groovy），`device:msg:{sn}` 产品缓存，验证/新增/修改脚本按 Python 编译，日志照 logback.xml 落盘 | `tools/script_journey.py`：两个刚重启的实例上，对象载荷的上报经规则改写后的报文、物模型值缓存、设备日志与消息计数；不合法的载荷脚本出错后原样放行（两边的日志里都有出错记录）；半途出错的脚本改写了主题、跳过了后续解析；多个脚本按顺序追加；停用的脚本不执行；下发事件（事件 2）的脚本改写服务调用的载荷；`device:msg:{sn}` 两边一致。`POST /iot/runtime/service/invoke` 的比对连 Redis 一起比，基线从刚重启的 oracle 重录 |
 | R4 | SIP 信令：UDP 监听与发送、REGISTER、心跳、目录、INVITE 与 BYE | `tools/sip_signal_journey.py`：一个脚本扮演设备，向两边的 SIP 端口发请求，比较应答和 `sip_device`、`sip_device_channel` 的行。对照实例要临时开启 `sip.enabled` |
 
 ## 扇出
@@ -141,6 +142,8 @@ Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run
 ## 待定决策
 
 已拍板（2026-12-23）：代码生成的模板允许换成 Python 风格，渲染内容不必逐字节一致；规则/场景脚本直接用 Python，P4 按 Python 执行、validate 按 Python 语法校验，不做 Groovy 旁路。种子里的脚本行按"数据库不动"保留原样。
+
+R3b 落地（2026-12-25）：验证、新增、修改脚本都按 Python 编译，拒绝的文本沿用 Java 的前缀和格式。两边的结论只对“只在一种语言里合法”的文本不同（例如顶层的 `return` 在 Groovy 里合法、在 Python 里是语法错误），记为已知偏差；比对台里脚本的用例文本改成两种语言里都合法的写法，这样共用的行为（校验顺序、类型错误、SQL 错误）仍逐字节比对。
 
 已拍板（2026-12-23）：
 

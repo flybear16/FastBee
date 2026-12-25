@@ -15,6 +15,9 @@
 #
 # Usage: tools/candidate.sh start|stop|status|wait|restart
 #   wait  blocks until the log reports the server is up, or failed.
+#   CANDIDATE_SIP_ENABLED=true bash tools/candidate.sh restart   the SIP signaling server too
+#                                                                 (UDP FASTBEE_SIP_LISTEN_PORT), for
+#                                                                 the SIP journey only
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -54,6 +57,7 @@ start() {
     --spring.redis.database=$REDIS_INDEX \
     --server.broker.port=1885 \
     --server.broker.websocket-port=8084 \
+    --sip.enabled="${CANDIDATE_SIP_ENABLED:-false}" \
     --fastbee.profile="$RUN/candidate-upload" \
     >"$LOG" 2>&1 &
   echo $! >"$PIDFILE"
