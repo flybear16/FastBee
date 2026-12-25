@@ -20,7 +20,8 @@
 HTTP 层之外，Java 后端还内嵌了一个 MQTT broker、一个连到它的客户端、定时任务的执行和 SIP 信令。移植计划把它们排在接口之后，分四个单元：
 
 - **内嵌 MQTT broker（已完成）**：`fastbee/app/mqtt/` 是 `fastbee-server` 的 mqtt-broker、base-server 和 boot-strap 逐行移植，随应用启动，监听 `server.broker.port`（TCP）和 `server.broker.websocket-port`（WebSocket 的 `/mqtt`）。netty 的 MQTT 3.1.1 编解码在 `fastbee/app/mqtt/codec/`（`tests/test_mqtt_codec.py`）。连接认证分服务端、Web 端、设备端三类，设备端走 `ToolService.clientAuth`；订阅与发布按 Java 的 ACL；设备连接和主动断开会改状态、写在线列表和设备日志。Java 的缺陷照搬：连接异常断开时没有任何处理（设备直到对账任务才改成离线）、遗嘱消息存了不发、QoS 2 不去重。`tools/broker_journey.py` 用一个独立的 MQTT 客户端分别连两边的 broker 逐步比对。
-- 平台端自己的客户端与上行处理、定时任务触发与 Python 脚本、SIP 信令还没有做，目前是只记日志的接缝，接口的回答不受影响：MQTT 发布（`fastbee/app/mqttclient/pub_mqtt_client.py`）和 SIP 发送（`fastbee/app/sip/server/transport.py`）只记日志；`/iot/mqtt/clients` 的列表里因此还没有 Java 那条服务端自己的会话。
+- **平台端自己的客户端、下发与上行处理（已完成）**：`fastbee/app/mqttclient/` 是 `fastbee-mqtt-client` 的逐行移植，用 paho-mqtt 真实地经 TCP 回连自己的 broker（clientId `server-<毫秒>`），所以会话表里同样有一条平台自己的会话，`/iot/mqtt/clients` 不带过滤的列表与 Java 一致。平台发布（`MqttMessagePublishImpl`）把状态、设备信息、对时、属性和功能下发到 `/{productId}/{sn}/...`；设备上报经 `DeviceReportMessageServiceImpl` 和 `DataHandlerImpl` 处理：属性值写进 Redis 的物模型值缓存（`TSLV:{productId}_{编号}`），按物模型配置写设备日志和功能日志，并经 `/ws/service` 推给前台。Java 的半成品照搬：内嵌模式只落库 `property/post`，事件、设备信息、对时、应答这几类上报只转发给订阅者。规则脚本（`RuleProcess`）留给下一个单元，接缝原样放行主题和载荷。
+- 定时任务触发与 Python 脚本、SIP 信令还没有做，目前是只记日志或只调度不触发的接缝，接口的回答不受影响：Quartz 只在内存里登记任务，不会到点执行；SIP 发送（`fastbee/app/sip/server/transport.py`）只记日志。因此“立即执行一次任务”在复刻版上不会像 Java 那样下发任务里的动作。
 
 对照实例和复刻版不能监听同一个端口，所以 `tools/candidate.sh` 用环境变量 `FASTBEE_BROKER_LISTEN_PORT`（1886）和 `FASTBEE_BROKER_WS_LISTEN_PORT`（8086）改写复刻版的监听端口；配置值不变，接口里回答的仍是配置值。
 
@@ -78,7 +79,7 @@ uv run python tools/conformance.py compare --layer authed --target http://localh
 
 首行给出结论，例如 `MATCH=33, STUB=157`。桩接口上的差异计为 `STUB`，它是还没移植的接口，不是回归；`DIFF` 只统计已移植接口上的差异。
 
-四层走不到的路径另有旅程：`uv run python tools/gen_journey.py` 在两边各把代码生成从头走一遍（导入、编辑、同步、预览、下载、生成到路径、删除），比较每一步的响应、zip 里的文件和 `gen_table` 的行；`uv run python tools/sip_journey.py` 对视频模块做同样的事（真实设备与通道的列表、通道树、播放、云台、带令牌与不带令牌的回调、导出）；`tools/app_journey.py` 走应用端的三方平台、三方登录、微信和语言偏好；`tools/tool_journey.py` 带上 broker 令牌走注册、用户列表、设备认证、事件回调、上传下载和 SDK 生成；`tools/broker_journey.py` 用独立的 MQTT 客户端连接两边的 broker。写层的默认用例不带 query，读层只请求 id 为 1 的记录，所以“导入→预览”这类链路只有旅程能验。旅程都会恢复两个数据库，不要和比对同时跑。broker 旅程还有两个前提：两个实例要刚重启过（异常断开的连接按 Java 的行为不会被清理，会一直留在会话表里，脚本会先检查并拒绝运行）；脚本会先把两边种子里每分钟触发一次的设备状态同步任务暂停（它的触发属于下一个单元），否则 oracle 的计数和状态会在跑到一半时变。
+四层走不到的路径另有旅程：`uv run python tools/gen_journey.py` 在两边各把代码生成从头走一遍（导入、编辑、同步、预览、下载、生成到路径、删除），比较每一步的响应、zip 里的文件和 `gen_table` 的行；`uv run python tools/sip_journey.py` 对视频模块做同样的事（真实设备与通道的列表、通道树、播放、云台、带令牌与不带令牌的回调、导出）；`tools/app_journey.py` 走应用端的三方平台、三方登录、微信和语言偏好；`tools/tool_journey.py` 带上 broker 令牌走注册、用户列表、设备认证、事件回调、上传下载和 SDK 生成；`tools/broker_journey.py` 用独立的 MQTT 客户端连接两边的 broker（接入、订阅、发布、断开、踢出；平台下发时订阅端收到的报文；属性上报后缓存与日志的行）。写层的默认用例不带 query，读层只请求 id 为 1 的记录，所以“导入→预览”这类链路只有旅程能验。旅程都会恢复两个数据库，不要和比对同时跑。broker 旅程还有两个前提：两个实例要刚重启过（异常断开的连接按 Java 的行为不会被清理，会一直留在会话表里，脚本会先检查并拒绝运行）；脚本会先把两边种子里每分钟触发一次的设备状态同步任务暂停（它的触发属于下一个单元），否则 oracle 的计数和状态会在跑到一半时变。
 
 加 `--verbose` 列出比对通过的请求，加 `--filter` 只比对键里含有该子串的请求。Java 代码有改动时，先在对照实例上重新录制基线：
 

@@ -8,9 +8,17 @@ and SUBACK codes, the messages a subscriber receives (topic, payload, QoS, retai
 order), the rows of iot_device and the online/offline logs (iot_event_log, the table the
 platform's saveDeviceLog routes those log types to, plus iot_device_log which stays empty on
 both sides), the Redis keys (device:online:list with its members, the message:* counters,
-mqtt:auth:fail:*), and GET /iot/mqtt/clients (the isClient=1 list strictly; the unfiltered one
-is only noted, because the oracle's own server-<millis> client sits in its session map until
-the platform client is ported).
+mqtt:auth:fail:*), and GET /iot/mqtt/clients (the isClient=1 list strictly, and from R2 the unfiltered list too:
+both brokers hold the platform's own server-<millis> client once the runtime is ported).
+
+The R2 section runs the platform's publishes and the uplink: the service invocation and its
+shadow branch, the device data synchronization, the webhooks' status and shadow publishes —
+each compared by the frames the observer device receives (topic, payload bytes, QoS, retain)
+with the message:* counters, the iot_function_log row and the TSLV value cache — then the
+property posts (values, unknown model id, an unparseable payload), and the event/info/ntp
+posts the embedded broker only routes.  Uplink steps send array or non-object payloads: the
+seed's Groovy script throws on those, so the message reaches the parse unchanged on both
+sides (the script itself is unit R3).
 
 Masked: the times, the ids the two runs draw (the auto-added device's name number, the
 server-<millis> client id of the oracle's own client), and the ports; the ip addresses only
@@ -78,6 +86,15 @@ SQL = {
     "device_logs": (
         "SELECT log_id, device_id, serial_number, log_value, remark, identify, log_type, mode, "
         "create_time, tenant_id FROM iot_device_log ORDER BY log_id"
+    ),
+    "uplink_logs": (
+        "SELECT log_id, device_id, device_name, serial_number, log_value, remark, identify, log_type, "
+        "mode, is_monitor, model_name, user_id, user_name, tenant_id, tenant_name, create_by, create_time "
+        "FROM iot_device_log ORDER BY log_id"
+    ),
+    "function_logs": (
+        "SELECT id, fun_type, fun_value, identify, serial_number, show_value, result_msg, result_code, "
+        "message_id, model_name, create_time, mode, user_id FROM iot_function_log ORDER BY id"
     ),
     "products": (
         "SELECT product_id, mqtt_account, mqtt_password, mqtt_secret, vertificate_method, "
@@ -177,6 +194,56 @@ def counters(index: int) -> dict:
         raw = client.get(key)
         out[key] = raw.decode() if isinstance(raw, bytes) else raw
     return out
+
+
+def settled_counters(index: int, quiet: float = 0.4, limit: float = 6.0) -> dict:
+    """counters() once the broker has applied what is in flight: the same reading twice, quiet
+    apart.  The broker counts a publish in two steps (receive:total, then receive:today), and a
+    platform publish reaches its counters on the broker's thread after the HTTP answer — a
+    reading taken in between shows one side a count behind."""
+    deadline = time.monotonic() + limit
+    last = counters(index)
+    while time.monotonic() < deadline:
+        time.sleep(quiet)
+        now = counters(index)
+        if now == last:
+            return now
+        last = now
+    return last
+
+
+def tslv(index: int, product_id: int, sn: str) -> dict:
+    """The device's cached model values, TSLV:{productId}_{SN-UPPER}: field -> the ValueItem
+    JSON (the masked times inside are norm's work)."""
+    client = harness.harness_redis(index)
+    raw = client.hgetall(f"TSLV:{product_id}_{sn.upper()}")
+    out = {}
+    for field, value in raw.items():
+        name = field.decode() if isinstance(field, bytes) else field
+        text = value.decode() if isinstance(value, bytes) else value
+        out[name] = text
+    return out
+
+
+def client_rows(side: Side) -> list:
+    """GET /iot/mqtt/clients without isClient: every session of the broker's map, the platform's
+    own server-<millis> among them.  Java paginates an unordered ConcurrentHashMap, so the rows
+    are sorted by clientId and a session's topics (another map's values, the subscription set)
+    by name before the strict comparison; the web principal's sessionId is the login session
+    uuid each side drew."""
+    listed = side.client.get(
+        "/iot/mqtt/clients", params={"serverCode": "MQTT", "pageSize": 100, "pageNum": 1},
+        headers=side.headers(),
+    ).json()
+    rows = listed.get("data") or []
+    for row in rows:
+        principal = row.get("principal")
+        if isinstance(principal, dict) and principal.get("sessionId"):
+            principal["sessionId"] = "<jwt-session>"
+        topics = row.get("topics") or []
+        topics.sort(key=lambda topic: str(topic.get("topicName")))
+    rows.sort(key=lambda row: str(row.get("clientId")))
+    return {"total": listed.get("total"), "rows": rows}
 
 
 def fail_keys(index: int) -> dict:
@@ -454,7 +521,7 @@ def snapshot(side: Side, seed_ids: set | None = None) -> dict:
         # the two sides run one after the other, so a clock value is read relative to the side's
         # own start, and a counter's remaining life only as "still inside its window"
         "online": {name: round(score - side.t0) for name, score in online_list(side.redis_index).items()},
-        "counters": counters(side.redis_index),
+        "counters": settled_counters(side.redis_index),
         "fail_keys": {
             name: [value, "<ttl>" if isinstance(ttl, int) and 0 < ttl <= 60 else ttl]
             for name, (value, ttl) in fail_keys(side.redis_index).items()
@@ -649,6 +716,192 @@ def run(side: Side, seed_ids: set) -> None:
         "/iot/mqtt/clients", params={"serverCode": "MQTT", "pageSize": 20, "pageNum": 1}, headers=side.headers()
     ).json()
     side.note({"unfiltered client list": norm(jsonable(unfiltered))})
+
+    # ------------------------------------------------- R2: the platform's own client, its
+    # publishes and the uplink.  The run's device is the observer: it subscribes the topics the
+    # platform publishes and the uplink topics, and the HTTP endpoints make the platform's
+    # client put the frames on the broker.
+    step("platform client session listed", client_rows(side))
+
+    # the authentication limiter of the section above blocked the device for its 60 s window:
+    # the observer waits for the fail keys to expire, or its CONNACK would be the refusal (the
+    # keys are mqtt:auth:fail:{{peer}/{productId}}}}:device:{{sha256}} and ...:product; Redis
+    # answers TTL 0 through the last half second of a key, so 0 still counts as present)
+    limiter = harness.harness_redis(side.redis_index)
+
+    def limited(key) -> bool:
+        ttl = limiter.ttl(key)
+        return ttl is not None and ttl != -2  # -2: the key is gone
+
+    deadline = time.monotonic() + 75
+    while time.monotonic() < deadline:
+        left = [
+            key
+            for key in limiter.scan_iter(match="mqtt:auth:fail:*")
+            if f"/{product_id}}}" in (key.decode() if isinstance(key, bytes) else str(key)) and limited(key)
+        ]
+        if not left:
+            break
+        time.sleep(1.0)
+    time.sleep(1.0)  # past the expiry Java reads the counters at
+
+    observer = side.mqtt(f"S&{sn}&{product_id}&1")
+    connack = observer.connect(account, mqtt_password)
+    if connack != 0:
+        # a refused observer subscribes to nothing and publishes nothing: every step below would
+        # compare an empty answer with an empty answer
+        raise SystemExit(f"{side.name}: the observer was refused, CONNACK {connack}")
+    step("observer connect", {"connack": connack, "session_present": observer.session_present})
+    seen = 0
+
+    def received(count: int, wait: float = 6.0) -> list:
+        nonlocal seen
+        got = observer.wait_messages(seen + count, wait=wait)
+        taken = got[seen:]
+        seen += len(taken)
+        return taken
+
+    subscriptions = {}
+    for suffix in (
+        "/function/get", "/status/post", "/info/get", "/ntp/get", "/ws/service",
+        "/event/post", "/info/post", "/ntp/post", "/property/get/simulate",
+    ):
+        # not the property posts themselves: a subscriber receives its own publish back (the
+        # fanout runs before the uplink), and the value path is watched on /ws/service
+        subscriptions[suffix] = observer.subscribe(device_topic + suffix, 1)
+    step("observer subscribes", subscriptions)
+
+    # the service invocation: funcSend builds the down message and publishes the encoded array
+    # on /function/get at qos0, then stores the invocation log with what the broker answered
+    invoke = lambda shadow, value: side.client.post(  # noqa: E731
+        "/iot/runtime/service/invoke",
+        json={
+            "serialNumber": sn, "productId": product_id, "identifier": "switch",
+            "remoteCommand": {"switch": value}, "type": 2, "isShadow": shadow,
+        },
+        headers=side.headers(),
+    ).json()
+    step("service invoke publishes function/get", {
+        "response": invoke(False, True),
+        "received": received(1),
+        "counters": settled_counters(side.redis_index),
+        "function_logs": norm(side.sql("function_logs")),
+    })
+    # the shadow branch: no frames, the shadow value into the cache and the front-end bridge
+    step("service invoke shadow writes", {
+        "response": invoke(True, False),
+        "received": received(1),
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "function_logs": norm(side.sql("function_logs")),
+    })
+    # the device data synchronization: the online device goes offline and the platform
+    # publishes the empty info request
+    step("synchronization publishes info", {
+        "response": side.client.get(
+            f"/iot/device/synchronization/{sn}", headers=side.headers()
+        ).json(),
+        "received": received(1),
+        "counters": settled_counters(side.redis_index),
+    })
+    # the webhooks of an external broker run the same platform publishes here; the endpoints
+    # answer ResponseEntity(None, OK) — an empty 200 body, so no .json() on them
+    webhook = {"X-FastBee-Webhook-Token": TOKENS["FASTBEE_MQTT_WEBHOOK_TOKEN"]}
+
+    def posted(path: str, body: dict) -> dict:
+        response = side.client.post(path, json=body, headers=side.headers() | webhook)
+        return {"status": response.status_code, "body": response.text or None}
+
+    step("webhook connected publishes status and shadow", {
+        "response": posted("/iot/tool/mqtt/webhook", {
+            "action": "client_connected", "clientid": f"S&{sn}&{product_id}&1",
+            "ipaddress": "9.9.9.9:1000",
+        }),
+        "received": received(2),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("webhook subscribed publishes the shadow property", {
+        "response": posted("/iot/tool/mqtt/webhookv5", {
+            "event": "session.subscribed", "clientid": f"S&{sn}&{product_id}&1",
+        }),
+        "received": received(1),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("webhook disconnected publishes status and the empty clears", {
+        "response": posted("/iot/tool/mqtt/webhook", {
+            "action": "client_disconnected", "clientid": f"S&{sn}&{product_id}&1",
+        }),
+        "received": received(3),
+        "counters": settled_counters(side.redis_index),
+    })
+
+    # the uplink: the property post with two real models of the product, the values into the
+    # TSLV cache, the history rows, the front-end bridge push
+    def post(suffix: str, payload: str) -> bool:
+        return observer.publish(device_topic + suffix, payload, 1)
+
+    step("property post writes the values", {
+        "pubacked": post("/property/post", '[{"id":"temperature","value":"30.5"},{"id":"humidity","value":"60"}]'),
+        "received": received(1),
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("property post with an unknown model id", {
+        "pubacked": post("/property/post", '[{"id":"no-such-model","value":"1"}]'),
+        "received": received(1),
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("property post with an unparseable payload", {
+        "pubacked": post("/property/post", "oops"),
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("property simulate post writes too", {
+        "pubacked": post("/property/simulate/post", '[{"id":"temperature","value":"31"}]'),
+        "received": received(1),
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "counters": settled_counters(side.redis_index),
+    })
+
+    # the uplink classes the embedded broker only routes: event, info and ntp reach the
+    # subscribers and nothing is persisted
+    step("event post routed only", {
+        "pubacked": post("/event/post", '[{"id":"exception","value":"1"}]'),
+        "received": received(1),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("info post routed only", {
+        # an array payload: the seed's Groovy script throws on everything that is not a JSON
+        # object, and the message then reaches the parse unchanged on both sides
+        "pubacked": post("/info/post", '[{"id":"firmwareVersion","value":"1.0"}]'),
+        "received": received(1),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("ntp post routed only", {
+        "pubacked": post("/ntp/post", '[{"id":"deviceSendTime","value":"123"}]'),
+        "received": received(1),
+        "counters": settled_counters(side.redis_index),
+    })
+    # the simulate get topic: only the ack and the uplink queue, no fanout, no counters
+    step("simulate get topic skips fanout and counters", {
+        "pubacked": post("/property/get/simulate", '[{"id":"temperature","value":"1"}]'),
+        "received": received(0, wait=1.5),
+        "counters": settled_counters(side.redis_index),
+    })
+    step("uplink state after the routed posts", {
+        "tslv": norm(tslv(side.redis_index, product_id, sn)),
+        "uplink_logs": norm(side.sql("uplink_logs")),
+        "devices": without_drawn_names(side.sql("devices"), seed_ids),
+    })
+    observer.disconnect()
+    # the DISCONNECT's offline processing lands a moment after the packet: it writes the event
+    # row and the session's address into the device row, as Java does
+    time.sleep(1.0)
 
     side.record["snapshot_devices"] = without_drawn_names(norm(snapshot_devices["devices"]), seed_ids)
     side.record["final"] = norm(snapshot(side, seed_ids))

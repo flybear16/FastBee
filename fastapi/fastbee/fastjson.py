@@ -167,7 +167,7 @@ def _parts(declared: str) -> tuple[str, tuple[str, ...]]:
     return base, tuple(args)
 
 
-def _text(value: Any, declared: str) -> str:
+def _text(value: Any, declared: str, field=None) -> str:
     base, args = _parts(declared)
     element = args[0] if args and args[0] not in ("?", "") else "Object"
     if value is None:
@@ -178,6 +178,10 @@ def _text(value: Any, declared: str) -> str:
         return json_string(value)
     if isinstance(value, dt.datetime):
         if base in _DATES or base in _LOCAL_DATES or not _class_names():
+            if field is not None and field.format:  # the @JsonFormat of the field wins, ms cut
+                from fastbee.web.jackson import format_date
+
+                return json_string(format_date(value, field.format))
             return json_string(_datetime_text(_local(value)))
         return f"new Date({_millis(value)}L)"
     if isinstance(value, Decimal):
@@ -322,7 +326,7 @@ def _bean(value: JavaBean, base: str) -> str:
         item = getattr(value, field.name)
         if item is None or _left_out(item, field, drops):
             continue
-        members.append((field.out_name, _text(item, field.java_type)))
+        members.append((field.out_name, _text(item, field.java_type, field)))
     members.sort()  # the getters' names, in Java String order
     body = ",".join(f"{json_string(name)}:{text}" for name, text in members)
     if _class_names() and base != type(value).__name__:

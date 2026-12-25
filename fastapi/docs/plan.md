@@ -14,7 +14,7 @@
 | 2 | 193 个 GET 接口的响应与 Java 逐字节一致，含键顺序 | 同上，`--layer authed` |
 | 3 | HTTP 层行为一致：尾斜杠、未知路径、错误方法、HEAD、OPTIONS、CORS、错误输入 | 同上，`--layer edge` |
 | 4 | 204 个写接口的响应一致，调用后的数据库逐行一致 | 同上，`--layer write` |
-| 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（接入、订阅、发布的 53 步已一致；下发的报文从 R2 起比） |
+| 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（接入、订阅、发布、下发报文、属性上报落库，69 步已一致） |
 | 6 | 种子里的定时任务按计划触发，`sys_job_log` 两边一致 | `uv run python tools/job_journey.py`（尚未建成，见 P4） |
 | 7 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
 | 8 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
@@ -119,8 +119,9 @@ Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run
 | 单元 | 内容 | 验收 |
 |---|---|---|
 | R1（已完成） | 内嵌 broker：监听、编解码、连接与认证、订阅、发布、QoS 应答、保留消息、ACL、会话与路由表、空闲断开 | `tools/broker_journey.py`：一个独立的 MQTT 客户端分别连两边的 broker，按服务端、Web 端、设备端（简单认证、加密认证、授权码、自动添加设备）连接，订阅、发布、断开；比较应答码、收到的报文、`iot_device` 与 `iot_device_log` 的行、Redis 键（在线列表、失败计数、消息计数）和 `/iot/mqtt/clients` 的回答。两个实例要先重启：异常断开的连接会一直留在会话表里，脚本查到上一轮的会话就拒绝运行 |
-| R2 | 服务端自己的客户端、平台发布、上行处理（属性落库、物模型值缓存、影子） | 同一条旅程加上订阅端收到的下发报文；`tools/tool_journey.py` 里留给 P4 的那一步转为严格比对；`/iot/mqtt/clients` 不带 `isClient` 的列表也能比 |
-| R3 | 定时任务真实触发、两个设备任务、Python 脚本执行 | `tools/job_journey.py`：两边各建一个每几秒触发一次的任务，等固定时间后比较 `sys_job_log` 的行 |
+| R2（已完成） | 服务端自己的客户端、平台发布、上行处理（属性落库、物模型值缓存、影子） | 同一条旅程的后半部分（69 步）：一个观察者订阅下发和上报的主题，比较服务调用、数据同步和 Webhook 触发的平台下发报文（主题、载荷、QoS、retain），属性上报后的物模型值缓存、设备日志与功能日志、消息计数；`/iot/mqtt/clients` 不带 `isClient` 的列表两边一致，比对台对这两个接口改为严格比对 |
+| R3a | 定时任务真实触发：调度器到点执行、系统任务与设备任务的执行、每次写 `sys_job_log`；两个设备任务 `syncDeviceStatus` 与 `updateSipDeviceOnlineStatus` | `tools/job_journey.py`：两个刚重启的实例上，种子任务按分钟触发后的日志行；新建每 5 秒触发一次的系统任务和设备任务，比较日志行、设备收到的下发报文、暂停与恢复、立即执行；设备状态对账把被 Webhook 置为离线但会话还在的设备改回在线 |
+| R3b | 规则脚本：`RuleProcess` 与 Python 脚本引擎（代替 LiteFlow 与 Groovy），`device:msg:{sn}` 产品缓存 | broker 旅程加上对象载荷的上报：候选上放与种子 Groovy 脚本等价的 Python 规则，比较改写后的主题、载荷和落库的行；脚本出错时原样放行。做完后 `PUT /iot/job/run` 与 `POST /iot/runtime/service/invoke` 的比对改回连 Redis 一起比，并重录基线 |
 | R4 | SIP 信令：UDP 监听与发送、REGISTER、心跳、目录、INVITE 与 BYE | `tools/sip_signal_journey.py`：一个脚本扮演设备，向两边的 SIP 端口发请求，比较应答和 `sip_device`、`sip_device_channel` 的行。对照实例要临时开启 `sip.enabled` |
 
 ## 扇出

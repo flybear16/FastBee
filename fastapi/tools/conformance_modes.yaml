@@ -13,17 +13,15 @@ GET /monitor/cache: shape
 # Java writes operation-log rows asynchronously, so the row count at read time races the write.
 GET /monitor/operlog/list: shape
 
-# The broker's session store: the oracle holds its own netty session, the candidate none, until
-# the runtime (P4) builds the store.
-GET /iot/mqtt/clients: skip
-GET /iot/mqtt/client/out: skip
-
 # The snowflake id of a service invocation is a draw, and so is the message id in the
 # invocation log the shadow branch writes.
 POST /iot/runtime/service/invoke: shape
 
-# The message counters are the embedded broker's own statistics: they tick when a publish
-# transits it, which is the runtime (P4).
+# broker  as shape, and only the database rows are compared — not the Redis keys.  For the two
+#        paths whose Redis state waits for unit R3 of the runtime: the immediate run of a device
+#        job publishes its actions only once the scheduler fires, and a service invocation's
+#        publish caches the device's product in device:msg:{sn} inside the rule script pass
+#        (the baseline's counters of that case are older than the broker's own statistics too).
 PUT /iot/job/run: broker
 POST /iot/runtime/service/invoke: broker
 
@@ -31,11 +29,6 @@ POST /iot/runtime/service/invoke: broker
 # plan's choice, and the plan differs between two restored databases.  The rows themselves agree.
 GET /system/dict/data/list: multiset
 GET /system/dict/data/type/{dictType}: multiset
-
-# The dashboard reads the embedded broker's live counters: one session on the oracle's broker,
-# none on the candidate until the runtime (P4).  The key structure is the contract.
-GET /bashBoard/stats: shape
-GET /bashBoard/metrics: shape
 
 # The job log rows come from Quartz actually firing the seed jobs (P4): the oracle's scheduler
 # writes one every minute, the candidate's does not fire yet, so the row count drifts.

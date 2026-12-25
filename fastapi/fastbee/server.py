@@ -71,6 +71,9 @@ def wire(settings: Settings | None = None) -> Application:
     from fastbee.app.mqtt import wiring as mqtt_wiring
 
     mqtt_wiring.wire()
+    from fastbee.app.gateway.boot import wiring as gateway_boot
+
+    gateway_boot.wire(cache)
     wire_quartz()
     signatures = _signatures()
     return Application(
@@ -182,10 +185,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 @asynccontextmanager
 async def _broker_lifespan(app: FastAPI):
     """The embedded MQTT broker (MQTTBootStrap's two @Bean servers) starts and stops with the
-    application, on uvicorn's event loop."""
+    application, on uvicorn's event loop; the gateway boot (StartBoot, the ApplicationRunner)
+    follows once the broker listens."""
+    from fastbee.app.gateway.boot import wiring as gateway_boot
     from fastbee.app.mqtt import wiring
 
     await wiring.start_broker()
+    await gateway_boot.start()
     yield
     await wiring.stop_broker()
 

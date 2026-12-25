@@ -1,6 +1,8 @@
 """com.fastbee.mqtt.handler.MqttPublish (springboot/fastbee-server/mqtt-broker/src/main/java/com/fastbee/mqtt/handler/MqttPublish.java):
 客户端消息推送处理类 — the ACL, the retained store, the acks, the fan-out, the receive counters,
-and the uplink seam (sendToMQ/sendTestToMQ, whose rule-script and report processing is unit R2)."""
+and the uplink: sendToMQ hands the report to the device report service (the parse and the data
+handler of the runtime port), sendTestToMQ queues the simulate message; only the rule script
+inside is still the seam, of unit R3."""
 
 from __future__ import annotations
 
@@ -31,7 +33,12 @@ class MqttPublish(MqttHandler):
         self.messageStore = container.bean("com.fastbee.mqtt.service.IMessageStore")  # noqa: N815
         self.topicsUtils = container.bean("com.fastbee.common.utils.gateway.mq.TopicsUtils")
         self.redisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
-        self.ruleProcess = None  # RuleProcess, the R2 seam
+        self.deviceReportMessageService = container.bean("com.fastbee.mq.service.IDeviceReportMessageService")  # noqa: N815
+        try:
+            self.ruleProcess = container.bean("com.fastbee.iot.ruleEngine.RuleProcess")  # noqa: N815
+        except KeyError:
+            # RuleProcess is the script engine of unit R3: the seam answers null until then
+            self.ruleProcess = None
         self.mqttAccessControl = container.bean("com.fastbee.mqtt.acl.MqttAccessControl")  # noqa: N815
 
     def handler(self, ctx, message) -> None:  # noqa: N802, A002
@@ -98,8 +105,8 @@ class MqttPublish(MqttHandler):
         else:
             # /*设备上报数据*/
             reportBo.reportType = 1
-        # 规则引擎脚本处理,完成后返回结果 — RuleProcess is the runtime unit's next step (R2):
-        # until it is ported the script pass answers nothing and the topic and payload stand.
+        # 规则引擎脚本处理,完成后返回结果 — the script engine (LiteFlow + Groovy in Java) is
+        # unit R3: the seam answers nothing and the topic and payload stand.
         context = _process_rule_script(self.ruleProcess, reportBo.serialNumber, 1, topicName, _to_string(source))
         from fastbee.app.common.utils.string_utils import isNotEmpty
 
@@ -107,7 +114,7 @@ class MqttPublish(MqttHandler):
             reportBo.topicName = context.get("topic")
             reportBo.data = context.get("payload").encode("utf-8")
         if "property" in reportBo.topicName:
-            _parse_report_msg(reportBo)
+            self.deviceReportMessageService.parseReportMsg(reportBo)
 
     # /** 发送模拟数据进行处理 */
     def sendTestToMQ(self, message: MqttPublishMessage) -> None:  # noqa: N802
@@ -120,9 +127,10 @@ class MqttPublish(MqttHandler):
             platformDate=getNowDate(),
             data=bytes(message.payload().getBytes()),
         )
-        # MessageProducer.sendOtherMsg(reportBo): the uplink queue is the R2 seam, nothing consumes
-        # it until then
-        _send_other_msg(reportBo)
+        # /*将mqtt的消息发送至MQ队列处理消息*/
+        from fastbee.app.mq.redischannel.producer.message_producer import MessageProducer
+
+        MessageProducer.sendOtherMsg(reportBo)
 
     # /** 推送消息到订阅客户端 */
     def sendMessageToClients(self, message: MqttPublishMessage) -> None:  # noqa: N802
@@ -192,54 +200,8 @@ def _to_string(source: bytes) -> str:
 
 def _process_rule_script(ruleProcess, serialNumber: str, event: int, topicName: str, payload: str):
     """ruleProcess.processRuleScript(sn, event, topic, payload): the rule scripts run on the
-    LiteFlow port of unit R2; the seam answers null, so the topic and payload stand."""
+    LiteFlow port of unit R3; the seam answers null, so the topic and payload stand."""
     if ruleProcess is None:
-        log.debug("ruleProcess seam (R2): script pass skipped, sn=%s", serialNumber)
+        log.debug("ruleProcess seam (R3): script pass skipped, sn=%s", serialNumber)
         return None
     return ruleProcess.processRuleScript(serialNumber, event, topicName, payload)
-
-
-def _parse_report_msg(reportBo) -> None:  # noqa: N802, A002
-    """deviceReportMessageService.parseReportMsg(bo), the R1-observable part: the device the
-    topic names must exist (a missing one is 设备不存在), and the payload must read as the JSON
-    protocol's array — anything fastjson2 cannot read is 数据解析异常[...].  Both throw before
-    the handler's receive counters run, which is what the broker's client sees.  What follows
-    the parse — handlerReportMessage's reportData with the model values, the Redis cache and
-    the log rows — is the uplink processing of unit R2 and logs here until then."""
-    from fastbee.web import container
-    from fastbee.web.errors import ServiceException
-    from fastbee.web.i18n import message
-
-    deviceService = container.bean("com.fastbee.iot.service.IDeviceService")
-    serialNumber = container.bean("com.fastbee.common.utils.gateway.mq.TopicsUtils").parseSerialNumber(
-        reportBo.topicName
-    )
-    device = deviceService.selectDeviceBySerialNumber(serialNumber)
-    if device is None:  # Optional.ofNullable(device).orElseThrow(设备不存在)
-        raise ServiceException(message("device.not.exist"))
-    reportBo.productId = device.productId
-    reportBo.serialNumber = serialNumber
-    import fastbee.fastjson as fastjson
-
-    try:
-        # jsonProtocolService.decode: JSON.parseArray(data, ThingsModelSimpleItem)
-        values = fastjson.parse_array(
-            _to_string(reportBo.data or b""), "com.fastbee.common.core.thingsModel.ThingsModelSimpleItem"
-        )
-    except Exception as e:  # noqa: BLE001 -- catch (Exception e) of the decode
-        raise ServiceException(message("protocol.data.parse.exception", f"{type(e).__name__}: {e}")) from e
-    from fastbee.app.common.enums.topic_type import TopicType
-
-    topicName = reportBo.topicName
-    if not topicName.endswith(TopicType.PROPERTY_POST.topicSuffix) and not topicName.endswith(
-        TopicType.PROPERTY_POST_SIMULATE.topicSuffix
-    ):
-        return  # handlerReportMessage: only the property posts go to the data handler
-    log.debug(
-        "dataHandler seam (R2): report not persisted, sn=%s, items=%s", serialNumber, values
-    )
-
-
-def _send_other_msg(reportBo) -> None:
-    """MessageProducer.sendOtherMsg(reportBo): the device-other queue, consumed from R2 on."""
-    log.debug("MessageProducer seam (R2): simulate report queued nowhere, sn=%s", reportBo.serialNumber)

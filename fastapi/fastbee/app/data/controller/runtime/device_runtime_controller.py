@@ -8,7 +8,7 @@ from fastbee.app.common.core.mq.invoke_req_dto import InvokeReqDto
 from fastbee.app.common.enums.things_model_type import getType
 from fastbee.app.common.utils.string_utils import isEmpty
 from fastbee.web import container
-from fastbee.web.errors import ServiceException
+from fastbee.web.errors import NullPointerException, ServiceException
 from fastbee.web.jackson import AjaxResult, TableDataInfo
 
 
@@ -18,7 +18,11 @@ class DeviceRuntimeController(BaseController):
         self.runtimeService = container.bean("com.fastbee.iot.service.IDeviceRuntimeService")
 
     def invoke(self, reqDto: InvokeReqDto) -> AjaxResult:  # 服务下发
-        reqDto.value = dict(reqDto.remoteCommand or {})  # new JSONObject(getRemoteCommand())
+        # new JSONObject(getRemoteCommand()): copying a null map into the JSONObject is a
+        # NullPointerException here, before the invocation — the answer is msg null, code 500
+        if reqDto.remoteCommand is None:
+            raise NullPointerException(None)
+        reqDto.value = dict(reqDto.remoteCommand)
         message_id = self.functionInvoke.invokeNoReply(reqDto)
         return AjaxResult.success(message_id)
 

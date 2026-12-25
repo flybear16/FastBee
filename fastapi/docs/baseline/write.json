@@ -3588,12 +3588,12 @@
     "session_total": 0,
     "subscription_count": 0,
     "subscription_total": 0,
-    "retain_count": 1,
+    "retain_count": 0,
     "retain_total": 0
    }
   },
   "text": null,
-  "at": "2026-12-23T18:17:34.833399+08:00",
+  "at": "2026-12-25T08:05:44.134513+08:00",
   "db": [],
   "redis": []
  },
