@@ -10,7 +10,13 @@ import time
 
 from fastbee.app.sip.handler.i_req_handler import IReqHandler
 from fastbee.app.sip.server import sip_layer
-from fastbee.app.sip.server.jain_sip import ParseException, Response, SipFactory
+from fastbee.app.sip.server.jain_sip import (
+    ParseException,
+    Response,
+    SipFactory,
+    TransactionAlreadyExistsException,
+    TransactionUnavailableException,
+)
 from fastbee.app.sip.util.dom4j_element import read_xml
 from fastbee.web.errors import JavaError, stack_trace
 
@@ -46,7 +52,10 @@ class ReqAbstractHandler(IReqHandler):
             found = getattr(provider, "findServerTransaction", None)
             serverTransaction = found(request) if found is not None else None  # noqa: N815
             if serverTransaction is None:
-                serverTransaction = provider.getNewServerTransaction(request, evt.getPeerAddress())  # noqa: N815
+                try:
+                    serverTransaction = provider.getNewServerTransaction(request, evt.getPeerAddress())  # noqa: N815
+                except (TransactionAlreadyExistsException, TransactionUnavailableException) as e:
+                    print_stack_trace(e)  # an ACK has no server transaction: null is returned
         return serverTransaction
 
     def getHeaderFactory(self):  # noqa: N802

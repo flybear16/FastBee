@@ -36,6 +36,7 @@ from fastbee.app.sip.server.jain_sip import (
     ServerTransaction,
     SipFactory,
     TimeoutEvent,
+    TransactionUnavailableException,
     ViaHeader,
 )
 from fastbee.web.errors import JavaError, stack_trace
@@ -187,6 +188,10 @@ class UdpSipProvider:
         return CallIdHeader(f"{uuid.uuid4().hex}@{self.ip}")
 
     def getNewServerTransaction(self, request: Request, peer=None) -> ServerTransaction:  # noqa: N802
+        """SipProviderImpl.getNewServerTransaction: an ACK has no server transaction ("Cannot
+        create Server transaction for ACK"), any other request the one of its transaction."""
+        if request.getMethod() == Request.ACK:
+            raise TransactionUnavailableException("Cannot create Server transaction for ACK")
         key = transaction_key(request)
         with self.lock:
             found = self.server_transactions.get(key)
@@ -268,8 +273,16 @@ class UdpSipProvider:
             self._response_arrived(message, addr)
 
     def _request_arrived(self, request: Request, addr: tuple[str, int]) -> None:
+        """What the NIST stack does when a request arrives: the Via is filled from the source;
+        an ACK matches no transaction and goes to the listener as it is; a BYE or CANCEL outside
+        any dialog is answered 481 by the dialog filter; an INVITE's server transaction answers
+        100 Trying first; the request then goes to the listener on a worker thread."""
         via = request.getHeader("Via")
         fill_via(via, addr)
+        method = request.getMethod()
+        if method == Request.ACK:
+            self._dispatch(lambda: self._listener_call("processRequest", RequestEvent(request, None, addr)))
+            return
         key = transaction_key(request)
         with self.lock:
             existing = self.server_transactions.get(key)
@@ -280,7 +293,29 @@ class UdpSipProvider:
             existing = ServerTransaction(request, addr)
             self.server_transactions[key] = existing
         self._later(TIMER_J, self._forget_server, key)
+        if method in (Request.BYE, Request.CANCEL) and not self._dialog_of(request):
+            response = SipFactory.getInstance().createMessageFactory().createResponse(481, request)
+            existing.last_response = response.encode()
+            self._send(existing.last_response, _reply_address(via, addr))
+            return  # DialogFilter.sendCallOrTransactionDoesNotExistResponse: the listener hears nothing
+        if method == Request.NOTIFY and not self._dialog_of(request):
+            # DialogFilter: automatic dialog support, a NOTIFY with no subscription is 481
+            response = SipFactory.getInstance().createMessageFactory().createResponse(481, request)
+            response.setReasonPhrase("Subscription does not exist")
+            existing.last_response = response.encode()
+            self._send(existing.last_response, _reply_address(via, addr))
+            return
+        if method == Request.INVITE:  # DialogFilter.sendTryingResponse
+            trying = SipFactory.getInstance().createMessageFactory().createResponse(Response.TRYING, request)
+            existing.last_response = trying.encode()
+            self._send(existing.last_response, _reply_address(via, addr))
         self._dispatch(lambda: self._listener_call("processRequest", RequestEvent(request, existing, addr)))
+
+    def _dialog_of(self, request: Request):  # noqa: N802
+        call_id, from_header, to_header = request.getHeader("Call-ID"), request.getHeader("From"), request.getHeader("To")
+        if call_id is None or from_header is None or to_header is None:
+            return None
+        return self.dialogs.get((call_id.getCallId(), from_header.getTag(), to_header.getTag()))
 
     def _response_arrived(self, response: Response, addr: tuple[str, int]) -> None:
         with self.lock:
@@ -309,6 +344,10 @@ class UdpSipProvider:
             getattr(listener, method)(event)
         except Exception as error:  # SimpleAsyncUncaughtExceptionHandler.handleUncaughtException
             trace = stack_trace(error)
+            head, _, frames = trace.partition("\n")
+            if ": " not in head:  # logback prints the throwable's first line as "Class: null"
+                head += ": null"
+            trace = head + ("\n" + frames if frames else "")
             if not isinstance(error, JavaError):  # the port's own error behind the Java class
                 trace += f"\n\t({type(error).__name__}: {error})"
             _uncaught_logger.error(

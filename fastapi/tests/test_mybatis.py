@@ -410,3 +410,19 @@ def test_statements_are_recorded_on_the_request_context() -> None:
         sql, params = ctx.statements[0]
         assert "u.user_name like concat('%', ?, '%')" in sql
         assert params == ("admin",)
+
+
+def test_a_param_map_read_of_a_name_it_does_not_hold_is_the_binding_exception() -> None:
+    """``selectChannelWithCivilCodeAndLength`` tests ``parent_id`` in OGNL while its names are
+    deviceSipId/parentId/length: MyBatis's ParamMap.get throws BindingException (and with it the
+    channel tree route answers 500 once a device has channels)."""
+    from fastbee.web.errors import JavaError
+
+    mapper = engine.namespace("com.fastbee.sip.mapper.SipDeviceChannelMapper")
+    with pytest.raises(JavaError) as caught:
+        mapper.selectChannelWithCivilCodeAndLength.render("34020000001320000001", None, 6)
+    assert caught.value.message == (
+        "nested exception is org.apache.ibatis.binding.BindingException: Parameter 'parent_id' not found. "
+        "Available parameters are [deviceSipId, length, param3, param1, parentId, param2]"
+    )
+    assert caught.value.java_class == "org.mybatis.spring.MyBatisSystemException"

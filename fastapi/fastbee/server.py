@@ -199,15 +199,25 @@ async def _broker_lifespan(app: FastAPI):
     application, on uvicorn's event loop; the gateway boot (StartBoot, the ApplicationRunner)
     follows once the broker listens.  SipLayer's two beans are singletons too: built here, the
     UDP listening point opening with SIP enabled."""
+    import asyncio
+
     from fastbee.app.gateway.boot import wiring as gateway_boot
     from fastbee.app.mqtt import wiring
     from fastbee.app.sip.server import sip_layer
+    from fastbee.web import container
 
     await wiring.start_broker()
     sip_layer.createSipFactory()
     sip_layer.udpSipServer()
     await sip_layer.start_listener()  # SipLayer.startUdpListener: the UDP listening point
     await gateway_boot.start()
+    # @EventListener(ApplicationReadyEvent.class) MediaServerServiceImpl.syncMediaHookSecurity:
+    # with SIP enabled it provisions each node's hook token and pushes the hook config to ZLM
+    # (the ZLM call blocks to its timeout, as the ZLM call in createSipFactory does)
+    if container.bean("com.fastbee.sip.conf.SysSipConfig").isEnabled():
+        await asyncio.to_thread(
+            container.bean("com.fastbee.sip.service.IMediaServerService").syncMediaHookSecurity
+        )
     yield
     await sip_layer.stop_listener()
     await wiring.stop_broker()

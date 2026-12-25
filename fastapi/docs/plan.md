@@ -17,8 +17,9 @@
 | 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（接入、订阅、发布、下发报文、属性上报落库，69 步已一致） |
 | 6 | 种子里的定时任务按计划触发，`sys_job_log` 两边一致 | `uv run python tools/job_journey.py`（已建成：17 步一致） |
 | 7 | 设备上报和下发经过规则脚本后的主题、载荷、物模型值和设备日志两边一致 | `uv run python tools/script_journey.py`（已建成：18 步一致） |
-| 8 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
-| 9 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
+| 8 | 设备按 GB28181 接入（REGISTER 摘要认证）、心跳、目录、报警，平台下发云台控制，两边的 UDP 应答、数据库行与 MQTT 事件一致 | `uv run python tools/sip_signal_journey.py`（两边以 `sip.enabled=true` 启动：51 步已一致） |
+| 9 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
+| 10 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
 
 清单里有 427 个接口，其中 30 个属于 `fastbee-plugs/fastbee-http`。运行包的 `BOOT-INF/lib` 里没有这个模块的 jar，对照实例上这些路由不存在。它们保留在清单里，不计入上面的数字。
 
@@ -89,7 +90,7 @@ uv run pytest -q && bash tools/lint.sh
 | I1（已完成）→ I2（已完成）→ I3（已完成）→ I6（已完成）→ I4（已完成）→ I5（已完成） | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 的 HTTP 层在 SIP 决策后先行：它对 SIP 栈的依赖收在一个接缝上 |
 | Q1（已完成）→ G1（已完成）→ H1 | 插件模块 | 独立于业务，可以随时插入。H1 未部署，不做 |
 | P4 | 运行时，分四个单元 R1 内嵌 MQTT broker、R2 平台发布与上行处理、R3 定时触发与 Python 脚本、R4 SIP 信令（设计见下文） | HTTP 接口全部移植后，剩下的都是不经过 HTTP 的行为；R1 是 R2 和 `/iot/mqtt/clients` 内容的前提 |
-| P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、Collator（中文按拼音排序）用真实数据实测、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
+| P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar）。Collator（中文按拼音排序）已从 JDK 规则表生成数据落地（`fastbee/web/collation.py`，经 `tests/oracle/CollationOracle.java` 核验） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
 
 HTTP 接口的各单元（S1 到 S4、I1 到 I6、Q1、G1）已完成并提交在分支 `fastapi-port`（不推送，master 未动），之后每个运行时单元各提交一次。
 
@@ -123,7 +124,7 @@ Java 后端在 HTTP 之外还跑着四样东西。源码通读的摘要在 `.run
 | R2（已完成） | 服务端自己的客户端、平台发布、上行处理（属性落库、物模型值缓存、影子） | 同一条旅程的后半部分（69 步）：一个观察者订阅下发和上报的主题，比较服务调用、数据同步和 Webhook 触发的平台下发报文（主题、载荷、QoS、retain），属性上报后的物模型值缓存、设备日志与功能日志、消息计数；`/iot/mqtt/clients` 不带 `isClient` 的列表两边一致，比对台对这两个接口改为严格比对 |
 | R3a（已完成） | 定时任务真实触发：调度器到点执行、系统任务与设备任务的执行、每次写 `sys_job_log`；两个设备任务 `syncDeviceStatus` 与 `updateSipDeviceOnlineStatus` | `tools/job_journey.py`：两个刚重启的实例上，种子任务按分钟触发后的日志行；新建每 5 秒触发一次的系统任务和设备任务，比较日志行、设备收到的下发报文、暂停与恢复、立即执行；设备状态对账把被 Webhook 置为离线但会话还在的设备改回在线 |
 | R3b（已完成） | 规则脚本：`RuleProcess` 与 Python 脚本引擎（代替 LiteFlow 与 Groovy），`device:msg:{sn}` 产品缓存，验证/新增/修改脚本按 Python 编译，日志照 logback.xml 落盘 | `tools/script_journey.py`：两个刚重启的实例上，对象载荷的上报经规则改写后的报文、物模型值缓存、设备日志与消息计数；不合法的载荷脚本出错后原样放行（两边的日志里都有出错记录）；半途出错的脚本改写了主题、跳过了后续解析；多个脚本按顺序追加；停用的脚本不执行；下发事件（事件 2）的脚本改写服务调用的载荷；`device:msg:{sn}` 两边一致。`POST /iot/runtime/service/invoke` 的比对连 Redis 一起比，基线从刚重启的 oracle 重录 |
-| R4 | SIP 信令：UDP 监听与发送、REGISTER、心跳、目录、INVITE 与 BYE | `tools/sip_signal_journey.py`：一个脚本扮演设备，向两边的 SIP 端口发请求，比较应答和 `sip_device`、`sip_device_channel` 的行。对照实例要临时开启 `sip.enabled` |
+| R4（已完成） | SIP 信令：jain-sip（NIST 栈）在 GB28181 里用到的切片——UDP 监听与发送、报文编解码、服务端与客户端事务与重传、对话与 ACK、Via 的 rport/received；REGISTER 的摘要认证与注销、MESSAGE 处理器（Keepalive、Alarm、DeviceInfo、Catalog，薄处理器）、INVITE/BYE/ACK/CANCEL/SUBSCRIBE/OPTIONS/NOTIFY/INFO 的请求处理器、Http 云台经 MESSAGE 下发 DeviceControl；消息体按 Jackson XmlMapper 读入；`syncMediaHookSecurity` 的启动时刻 | `tools/sip_signal_journey.py`：扮演一台 GB28181 设备，向两边的 SIP 端口发 UDP 报文并逐步比对：未知设备用默认配置注册与注销、心跳与目录查询，产品 88 的设备建配置后注册、平台三个请求、DeviceInfo/Catalog 应答与通道行、心跳、报警的 MQTT 事件、各类 MESSAGE 错误码、设备发起的 INVITE/ACK/BYE/CANCEL/SUBSCRIBE/OPTIONS/NOTIFY/INFO、云台接口下发的 DeviceControl、中文通道名的通道树（拼音序）与带行政区划通道时的 500、最后的行与 Redis 键（51 步，0 差异）。两边都要临时开启 `sip.enabled`（`ORACLE_SIP_ENABLED=true`、`CANDIDATE_SIP_ENABLED=true`），`sip.ip` 由启动脚本指到 127.0.0.1 |
 
 ## 扇出
 

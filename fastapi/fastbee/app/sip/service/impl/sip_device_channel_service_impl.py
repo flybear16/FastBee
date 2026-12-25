@@ -12,7 +12,7 @@ from fastbee.app.sip.domain.sip_device_channel import SipDeviceChannel
 from fastbee.app.sip.enums.device_channel_status import DeviceChannelStatus
 from fastbee.app.sip.model.base_tree import BaseTree
 from fastbee.app.sip.util.sip_util import BUSINESS_GROUP, VIRTUAL_ORGANIZATION
-from fastbee.web import container
+from fastbee.web import collation, container
 from fastbee.web.text import java_str
 
 log = logging.getLogger("com.fastbee.sip.service.impl.SipDeviceChannelServiceImpl")
@@ -218,9 +218,7 @@ def _transport_channels_to_tree(  # noqa: N802
 
 def _base_tree_compare_to(this: BaseTree, treeNode: BaseTree) -> int:
     """BaseTree.compareTo: the parents after the children, and within a group the names in the
-    order Collator.getInstance(Locale.CHINA) gives, reversed.  The collation used here is the
-    CLDR root one approximated: latin letters before the CJK ideographs, the ideographs by
-    code point (pinyin collation keeps them apart only in a full table the port does not have)."""
+    order Collator.getInstance(Locale.CHINA) gives, reversed."""
     if this.parent or treeNode.parent:
         if not this.parent and not treeNode.parent:
             return _collator_compare(treeNode.name, this.name)
@@ -231,37 +229,5 @@ def _base_tree_compare_to(this: BaseTree, treeNode: BaseTree) -> int:
 
 
 def _collator_compare(left: str | None, right: str | None) -> int:
-    """java.text.Collator.compare for Locale.CHINA, on the strengths the tree sort can see."""
-    a, b = java_str(left), java_str(right)
-    if a == b:
-        return 0
-    ka, kb = _collation_key(a), _collation_key(b)
-    return -1 if ka < kb else (1 if ka > kb else 0)
-
-
-def _collation_key(text: str) -> list[tuple[int, int, int]]:
-    """One tuple per character: primary (the script class, then its order in it), then the
-    tertiary case weight, as the CLDR root ordering lays them out."""
-    key = []
-    for char in text:
-        code = ord(char)
-        primary, order = _primary_weight(char, code)
-        case = 0 if char.isupper() or code > 0x2000 else 1  # lowercases before uppers, as tertiary
-        key.append((primary, order, case))
-    return key
-
-
-def _primary_weight(char: str, code: int) -> tuple[int, int]:
-    """The CLDR root primary order: ignorable punctuation, digits, latin, other scripts, the CJK
-    ideographs (their pinyin collation in Java; the code point order approximates it here)."""
-    if code in (0x20,):  # space sorts before everything that carries weight
-        return (0, code)
-    if char.isdigit():
-        return (1, code)
-    if "a" <= char <= "z":
-        return (2, code)
-    if "A" <= char <= "Z":
-        return (2, code)  # the uppercases differ only in their tertiary weight
-    if code < 0x2E80:  # the rest of the latin, greek, cyrillic... scripts before the ideographs
-        return (3, code)
-    return (4, code)  # CJK: pinyin in Java, the code point order here
+    """java.text.Collator.getInstance(Locale.CHINA).compare, over the JDK's zh_CN rules."""
+    return collation.compare(left, right)

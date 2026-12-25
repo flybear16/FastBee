@@ -32,7 +32,9 @@ from fastbee.app.sip.server.jain_sip import (
     RequestEvent,
     Response,
     ServerTransaction,
+    SipException,
     SipFactory,
+    TransactionUnavailableException,
 )
 from fastbee.app.sip.util.digest_auth_util import DigestAuthUtil
 from fastbee.web import container
@@ -772,3 +774,74 @@ def test_the_system_password_registers_too_and_an_expiry_0_logs_out(sip):
     deliver(sip, RequestEvent(parse(registered.replace("Expires: 3600", "Expires: 0")), None, PEER))
     assert status_lines(sip)[-1] == "SIP/2.0 200 OK"
     assert sip.services.calls == []  # 注销成功: nothing is written
+
+
+# ---- what the NIST stack does around the listener (the dialog filter and the transaction rules)
+
+
+def request_of(method: str, branch: str, body: str = "") -> Request:
+    lines = [
+        f"{method} sip:34020000002000000001@127.0.0.1:5061 SIP/2.0",
+        f"Via: SIP/2.0/UDP 127.0.0.1:{PEER[1]};rport;branch={branch}",
+        f"From: <sip:{DEVICE}@3402000000>;tag=journey1",
+        "To: <sip:34020000002000000001@3402000000>",
+        "Call-ID: 11223344556677889900112233445566",
+        f"CSeq: 1 {method}",
+        "Max-Forwards: 70",
+        f"Content-Length: {len(body)}",
+    ]
+    return parse("\n".join(lines) + ("\n\n" + body if body else ""))
+
+
+def test_the_stack_answers_outside_a_dialog_as_the_nist_dialog_filter_does(live, monkeypatch):
+    sent: list[str] = []
+    dispatched: list = []
+    monkeypatch.setattr(live, "_send", lambda data, target: sent.append(data.decode("gb2312")))
+    monkeypatch.setattr(live, "_dispatch", lambda call: dispatched.append(call))
+
+    live._request_arrived(request_of("BYE", "z9hG4bKbye1"), PEER)
+    assert sent[-1].startswith("SIP/2.0 481 Call leg/Transaction does not exist\r\n")
+    assert "To: <sip:34020000002000000001@3402000000>\r\n" in sent[-1]  # no To tag added
+    assert dispatched == []  # the listener never hears the BYE
+
+    live._request_arrived(request_of("CANCEL", "z9hG4bKcancel1"), PEER)
+    assert sent[-1].startswith("SIP/2.0 481 Call leg/Transaction does not exist\r\n")
+    assert dispatched == []
+
+    live._request_arrived(request_of("NOTIFY", "z9hG4bKnotify1"), PEER)
+    assert sent[-1].startswith("SIP/2.0 481 Subscription does not exist\r\n")
+    assert dispatched == []
+
+    live._request_arrived(request_of("ACK", "z9hG4bKack1"), PEER)
+    assert len(sent) == 3  # an ACK is not answered by the stack ...
+    assert len(dispatched) == 1  # ... but the listener hears it, without a transaction
+    request = request_of("ACK", "z9hG4bKack1")
+    with pytest.raises(TransactionUnavailableException) as caught:
+        live.getNewServerTransaction(request)
+    assert caught.value.message == "Cannot create Server transaction for ACK"
+
+    live._request_arrived(request_of("INVITE", "z9hG4bKinvite1", "v=0\r\n"), PEER)
+    assert sent[-1].startswith("SIP/2.0 100 Trying\r\n")
+    assert len(dispatched) == 2
+
+    live._request_arrived(request_of("INVITE", "z9hG4bKinvite1", "v=0\r\n"), PEER)  # retransmission
+    assert sent[-1].startswith("SIP/2.0 100 Trying\r\n")
+    assert len(dispatched) == 2  # not dispatched twice
+
+
+def test_a_2xx_to_an_invite_without_a_contact_header_is_the_sip_exception():
+    request = request_of("INVITE", "z9hG4bKinvite2", "v=0\r\n")
+    transaction = ServerTransaction(request, PEER)
+    response = SipFactory.getInstance().createMessageFactory().createResponse(Response.OK, request)
+    with pytest.raises(SipException) as caught:
+        transaction.sendResponse(response)
+    assert caught.value.message == "Contact Header is mandatory for the OK to the INVITE"
+
+
+def test_the_jain_reason_phrases_are_the_stack_s_own():
+    factory = SipFactory.getInstance().createMessageFactory()
+    assert factory.createResponse(400, request_of("MESSAGE", "z9hG4bK1")).reasonPhrase == "Bad request"
+    assert factory.createResponse(404, request_of("MESSAGE", "z9hG4bK2")).reasonPhrase == "Not found"
+    assert factory.createResponse(415, request_of("MESSAGE", "z9hG4bK3")).reasonPhrase == "Unsupported media type"
+    assert factory.createResponse(481, request_of("BYE", "z9hG4bK4")).reasonPhrase == "Call leg/Transaction does not exist"
+    assert factory.createResponse(499, request_of("BYE", "z9hG4bK5")).reasonPhrase == "Unknown Status"

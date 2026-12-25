@@ -140,7 +140,9 @@ class FakeDevice:
         self.port = self.socket.getsockname()[1]
         self.sent: list[str] = []
         self.received: list[str] = []
-        self.sequence = random.Random(20261225)  # drawn values are the same on every run
+        # drawn values are the same on every run for a device (either backend sees the same
+        # requests); each device has its own sequence so two never share a branch or a tag
+        self.sequence = random.Random(int(hashlib.md5(device_id.encode()).hexdigest()[:8], 16))
 
     def close(self) -> None:
         self.socket.close()

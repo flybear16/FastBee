@@ -134,10 +134,13 @@ class _Scope:
     which statements need properties the parameter object does not carry.
     """
 
-    def __init__(self, root: Any):
+    def __init__(self, root: Any, param_order: list[str] | None = None):
         object.__setattr__(self, "_vars", {})
         object.__setattr__(self, "_root", root)
         object.__setattr__(self, "missing", set())
+        # a MyBatis ParamMap (a mapper method with @Param names): reading a name the map does
+        # not hold is the BindingException ParamMap.get throws, not null
+        object.__setattr__(self, "_param_order", param_order)
 
     def lookup(self, name: str) -> Any:
         vars = object.__getattribute__(self, "_vars")
@@ -148,6 +151,17 @@ class _Scope:
         if isinstance(root, dict):
             if name in root:
                 return root[name]
+            param_order = object.__getattribute__(self, "_param_order")
+            if param_order is not None:
+                from fastbee.web.jackson import java_hash_order  # noqa: PLC0415
+
+                available = "[" + ", ".join(java_hash_order(param_order)) + "]"
+                raise JavaError(
+                    *sql_errors.system(
+                        "org.apache.ibatis.binding.BindingException",
+                        f"Parameter '{name}' not found. Available parameters are {available}",
+                    )
+                )
             missing.add(name)
             return None
         value = getattr(root, name, _MISSING)
@@ -188,10 +202,15 @@ def make_binding(stmt: Statement, args: tuple, kwargs: dict) -> _Scope:
             return _Scope(_SimpleRoot(value))
         return _Scope(value)  # a bean
     if len(args) > 1:
-        names = _param_names(stmt.namespace, stmt.id) or [f"param{i}" for i in range(1, len(args) + 1)]
+        declared = _param_names(stmt.namespace, stmt.id)
+        names = declared or [f"param{i}" for i in range(1, len(args) + 1)]
         root = dict(zip(names, args))
         for index in range(1, len(args) + 1):
             root.setdefault(f"param{index}", args[index - 1])
+        if declared and len(declared) == len(args):
+            # ParamNameResolver: each @Param name, then its generic paramN (put in that order)
+            order = [item for index, name in enumerate(declared, 1) for item in (name, f"param{index}")]
+            return _Scope(root, order)
         return _Scope(root)
     return _Scope({})  # a method with no parameters
 

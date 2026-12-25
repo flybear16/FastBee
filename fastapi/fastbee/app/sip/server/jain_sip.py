@@ -42,7 +42,7 @@ class SipException(JavaError):
     """javax.sip.SipException."""
 
     def __init__(self, message: str | None = None):
-        super().__init__(None, "javax.sip.SipException")  # getMessage() after the proxy wrap
+        super().__init__(message, "javax.sip.SipException")
 
 
 class ParseException(JavaError):
@@ -71,7 +71,14 @@ class TransactionUnavailableException(JavaError):
     """javax.sip.TransactionUnavailableException."""
 
     def __init__(self, message: str | None = None):
-        super().__init__(None, "javax.sip.TransactionUnavailableException")
+        super().__init__(message, "javax.sip.TransactionUnavailableException")
+
+
+class TransactionAlreadyExistsException(JavaError):
+    """javax.sip.TransactionAlreadyExistsException."""
+
+    def __init__(self, message: str | None = None):
+        super().__init__(message, "javax.sip.TransactionAlreadyExistsException")
 
 
 class NullPointerExceptionHeader(JavaError):
@@ -770,21 +777,20 @@ class Request(Message):
         self.requestLine = uri
 
 
-REASON_PHRASES = {
-    100: "Trying", 180: "Ringing", 181: "Call Is Being Forwarded", 182: "Queued", 183: "Session Progress",
-    200: "OK", 202: "Accepted", 301: "Moved Permanently", 302: "Moved Temporarily", 305: "Use Proxy",
-    380: "Alternative Service", 400: "Bad Request", 401: "Unauthorized", 402: "Payment Required",
-    403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed", 406: "Not Acceptable",
-    407: "Proxy Authentication Required", 408: "Request Timeout", 409: "Conflict", 410: "Gone",
-    411: "Length Required", 413: "Request Entity Too Large", 414: "Request-URI Too Long",
-    415: "Unsupported Media Type", 416: "Unsupported URI Scheme", 420: "Bad Extension",
-    421: "Extension Required", 422: "Session Timer Too Small", 423: "Interval Too Brief",
-    480: "Temporarily Unavailable", 481: "Call/Transaction Does Not Exist", 482: "Loop Detected",
-    483: "Too Many Hops", 484: "Address Incomplete", 485: "Ambiguous", 486: "Busy Here",
-    487: "Request Terminated", 488: "Not Acceptable Here", 491: "Request Pending", 493: "Undecipherable",
-    500: "Server Internal Error", 501: "Not Implemented", 502: "Bad Gateway", 503: "Service Unavailable",
-    504: "Server Time-out", 505: "Version Not Supported", 513: "Message Too Large",
-    600: "Busy Everywhere", 603: "Decline", 604: "Does Not Exist Anywhere", 606: "Not Acceptable",
+REASON_PHRASES = {  # gov.nist.javax.sip.message.SIPResponse.getReasonPhrase
+    100: "Trying", 180: "Ringing", 181: "Call is being forwarded", 182: "Queued", 183: "Session progress", 200: "OK",
+    202: "Accepted", 300: "Multiple choices", 301: "Moved permanently", 302: "Moved Temporarily", 305: "Use proxy",
+    380: "Alternative service", 400: "Bad request", 401: "Unauthorized", 402: "Payment required", 403: "Forbidden",
+    404: "Not found", 405: "Method not allowed", 406: "Not acceptable", 407: "Proxy Authentication required",
+    408: "Request timeout", 410: "Gone", 412: "Conditional request failed", 413: "Request entity too large",
+    414: "Request-URI too large", 415: "Unsupported media type", 416: "Unsupported URI Scheme", 420: "Bad extension",
+    421: "Etension Required", 423: "Interval too brief", 480: "Temporarily Unavailable",
+    481: "Call leg/Transaction does not exist", 482: "Loop detected", 483: "Too many hops", 484: "Address incomplete",
+    485: "Ambiguous", 486: "Busy here", 487: "Request Terminated", 488: "Not Acceptable here", 489: "Bad Event",
+    491: "Request Pending", 493: "Undecipherable", 500: "Server Internal Error", 501: "Not implemented",
+    502: "Bad gateway", 503: "Service unavailable", 504: "Gateway timeout", 505: "SIP version not supported",
+    513: "Message Too Large", 600: "Busy everywhere", 603: "Decline", 604: "Does not exist anywhere",
+    606: "Session Not acceptable",
 }
 # The headers MessageFactoryImpl.createResponse takes over from the request, in this order.
 _RESPONSE_COPIES = ("CSeq", "Call-ID", "From", "To", "Via", "Record-Route")
@@ -970,8 +976,16 @@ class ServerTransaction:
         return self.peer
 
     def sendResponse(self, response: Response) -> None:  # noqa: N802
+        """SIPServerTransactionImpl.sendResponse: a 2xx to an INVITE must carry a Contact
+        header (the check throws before anything is sent)."""
         from fastbee.app.sip.server import sip_layer  # noqa: PLC0415
 
+        if (
+            self.request.getMethod() == Request.INVITE
+            and 200 <= response.getStatusCode() < 300
+            and response.getHeader("Contact") is None
+        ):
+            raise SipException("Contact Header is mandatory for the OK to the INVITE")
         sip_layer.udpSipServer().sendResponse(response, self)
 
 
@@ -1154,7 +1168,7 @@ class MessageFactory:
         the request's routing headers in jain-sip's order and the reason phrase of the code."""
         response = Response()
         response.statusCode = status_code
-        response.reasonPhrase = REASON_PHRASES.get(status_code, "Unknown")
+        response.reasonPhrase = REASON_PHRASES.get(status_code, "Unknown Status")
         response.request = request
         for name in _RESPONSE_COPIES:
             for header in request.getHeaders(name):
