@@ -22,7 +22,7 @@ def success(data: Any = None) -> CommonResult:
 
 def error(code: int | None = None, msg: str | None = None) -> CommonResult:
     """CommonResult.error(Integer, String): Assert.isTrue(!isSuccess(code), "code 必须是错误的！")."""
-    if code is None or code == SUCCESS_CODE:  # Assert.isTrue throws IllegalArgumentException
+    if code == SUCCESS_CODE:  # isSuccess is Integer 0.equals(code): null is not success and passes
         raise JavaError("code 必须是错误的！", "java.lang.IllegalArgumentException")
     result = CommonResult()
     result.code = code
