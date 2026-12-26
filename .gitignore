@@ -5,3 +5,7 @@
 uploadPath/
 logs/
 *.pid
+
+# 独立子项目(各自带 .git,上游 gitee 仅拉取,下游在 flybear16 私有仓库)
+/fastbee-app/
+/fastbee-sdk/
