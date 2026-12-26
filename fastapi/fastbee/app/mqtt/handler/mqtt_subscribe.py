@@ -14,7 +14,7 @@ from fastbee.app.common.utils.gateway.mq.topics_utils import TopicsUtils
 from fastbee.app.mqtt.codec.mqtt_fixed_header import MqttFixedHeader
 from fastbee.app.mqtt.codec.mqtt_message_type import MqttMessageType
 from fastbee.app.mqtt.codec.mqtt_payloads import MqttSubAckPayload
-from fastbee.app.mqtt.codec.mqtt_qos import MqttQoS
+from fastbee.app.mqtt.codec.mqtt_qos import MqttQoS, valueOf as _qos_valueOf
 from fastbee.app.mqtt.codec.mqtt_variable_headers import MqttMessageIdVariableHeader
 from fastbee.app.mqtt.handler.adapter.mqtt_message_delegate import MqttHandler
 from fastbee.app.mqtt.model import client_message_factory
@@ -87,13 +87,14 @@ class MqttSubscribe(MqttHandler):
         message = RetainMsgManager.getRetain(topicName)
         if message is None:
             return
-        qos = mqttQoS if message.qos > mqttQoS.value else MqttQoS.valueOf(message.qos)
+        qos = mqttQoS if message.qos > mqttQoS.value else _qos_valueOf(message.qos)
         value = qos.value
         if value == 0:
             self.buildMessage(qos, topicName, 0, message.message, session)  # noqa: N802
         elif value in (1, 2):
-            # /*使用实时时间戳充当 packId*/
-            self.buildMessage(qos, topicName, int(_now_millis()), message.message, session)  # noqa: N802
+            # /*使用实时时间戳充当 packId*/ — Java's (int) currentTimeMillis() truncates in
+            # ByteBuf.writeShort, so the on-wire id is the low 16 bits; mirror that here.
+            self.buildMessage(qos, topicName, int(_now_millis()) & 0xFFFF, message.message, session)  # noqa: N802
 
     # /*组装推送数据*/
     def buildMessage(self, qos, topicName: str, packetId: int, message: bytes, session: Session) -> None:  # noqa: N802
