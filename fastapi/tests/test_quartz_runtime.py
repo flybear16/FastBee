@@ -299,8 +299,9 @@ def test_misfire_policy_ignore_runs_every_missed_slot(clean_threads, clock):
 def test_misfire_policy_fire_and_proceed_fires_once(clean_threads, clock):
     scheduler = clean_threads(job_factory=lambda cls: _Echo())
     scheduler.start()
+    clock.advance(seconds=30)  # 10:00:30: the first fire, 10:01:00, is strictly in the future
     _job, _trigger = schedule(scheduler, 3, "0 */1 * * * ?", misfire="2")
-    clock.advance(seconds=4 * 60)
+    clock.advance(seconds=3 * 60 + 30)  # 10:04:00: the 10:01..10:03 slots passed while the clock jumped
     settle(until=lambda: len(_Echo.calls) == 1, seconds=4)
     assert len(_Echo.calls) == 1  # one fire now, then the schedule continues from it
     assert _Echo.calls[0][1] == "10:04:00"
@@ -309,18 +310,20 @@ def test_misfire_policy_fire_and_proceed_fires_once(clean_threads, clock):
 def test_misfire_policy_do_nothing_skips_the_missed_slots(clean_threads, clock):
     scheduler = clean_threads(job_factory=lambda cls: _Echo())
     scheduler.start()
+    clock.advance(seconds=30)  # 10:00:30: the first fire, 10:01:00, is strictly in the future
     _job, trigger = schedule(scheduler, 4, "0 */1 * * * ?", misfire="3")
-    clock.advance(seconds=4 * 60)
-    settle(0.6)
-    assert _Echo.calls == []  # nothing fires for the past
+    clock.advance(seconds=3 * 60 + 30)  # 10:04:00: the 10:01..10:03 slots passed while the clock jumped
+    settle(until=lambda: trigger.next_fire_time == dt.datetime(2026, 12, 25, 10, 5, 0, tzinfo=TZ), seconds=4)
+    assert _Echo.calls == []  # nothing fires for the past; the skipped slots land on 10:05
     assert trigger.next_fire_time == dt.datetime(2026, 12, 25, 10, 5, 0, tzinfo=TZ)
 
 
 def test_misfire_policy_default_fires_once_now(clean_threads, clock):
     scheduler = clean_threads(job_factory=lambda cls: _Echo())
     scheduler.start()
+    clock.advance(seconds=30)  # 10:00:30: the first fire, 10:01:00, is strictly in the future
     _job, _trigger = schedule(scheduler, 5, "0 */1 * * * ?", misfire="0")
-    clock.advance(seconds=4 * 60)
+    clock.advance(seconds=3 * 60 + 30)  # 10:04:00: the 10:01..10:03 slots passed while the clock jumped
     settle(until=lambda: len(_Echo.calls) == 1, seconds=4)
     assert len(_Echo.calls) == 1  # the smart policy of the CronTrigger resolves to fire-once-now
     assert _Echo.calls[0][1] == "10:04:00"
