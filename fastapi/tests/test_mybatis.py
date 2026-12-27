@@ -2,7 +2,7 @@
 
 The reference is the running Java backend: docs/notes/runtime-observations.md
 records the exact count and paged SQL it logs for a paged ``GET /system/user/list``,
-and data-access-anatomy.md censuses the statements this engine must load (500 Java ones with the port's own MyBatis-Plus `insert`, plus 10 python-only firmware/alert-log statements).
+and data-access-anatomy.md censuses the statements this engine must load (500 Java ones with the port's own MyBatis-Plus `insert`, plus 16 python-only firmware/alert-log statements).
 Runs against the ``fastbee_engine_test`` copy of the seed, restored first through
 tools/dbkit.py; the development databases are never touched.
 """
@@ -297,7 +297,7 @@ def _xml_test_count() -> int:
 
 def test_all_statements_load_and_every_test_compiles() -> None:
     statements = loader.all_statements()
-    assert len(statements) == 510
+    assert len(statements) == 516
     compiled = sum(1 for stmt in statements for node in stmt.node.walk() if node.compiled is not None)
     assert compiled == _xml_test_count()  # load compiles all of them, or refuses to start
 
@@ -335,11 +335,11 @@ def test_render_every_statement_with_an_empty_parameter_object(capsys) -> None:
             needs_property += 1
     capsys.readouterr()  # keep the report on stdout through -s
     print(
-        f"\n510 statements: {rendered} render with an empty parameter object, "
+        f"\n516 statements: {rendered} render with an empty parameter object, "
         f"{needs_property} need a property the empty object lacks"
     )
-    assert rendered == 411
-    assert needs_property == 494
+    assert rendered == 416
+    assert needs_property == 500
 
 
 def test_ognl_cross_type_comparison_matches_ognl() -> None:

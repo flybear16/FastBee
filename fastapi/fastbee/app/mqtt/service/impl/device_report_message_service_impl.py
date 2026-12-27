@@ -17,6 +17,7 @@ class DeviceReportMessageServiceImpl:
         self.jsonProtocolService = container.bean("com.fastbee.json.JsonProtocolService")  # noqa: N815
         self.topicsUtils = container.bean("com.fastbee.common.utils.gateway.mq.TopicsUtils")  # noqa: N815
         self.dataHandler = container.bean("com.fastbee.mq.service.IDataHandler")  # noqa: N815
+        self.alertRuleService = container.bean("com.fastbee.iot.service.IAlertRuleService")  # noqa: N815
 
     # /** 处理设备主动上报数据 */
     def parseReportMsg(self, bo) -> None:  # noqa: N802, A002
@@ -96,3 +97,7 @@ class DeviceReportMessageServiceImpl:
         # 属性上报执行规则引擎
         report.isRuleEngine = True
         self.dataHandler.reportData(report)
+        # 属性值入库后的自动告警比对(python-only;内部自捕获,失败不影响上报主流程)
+        self.alertRuleService.checkReport(
+            report.serialNumber, report.productId, report.deviceName, report.dataList
+        )

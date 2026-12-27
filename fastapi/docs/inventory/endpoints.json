@@ -28897,5 +28897,332 @@
    "secured": [],
    "roles_allowed": []
   }
+ },
+ {
+  "key": "439 GET /iot/alertRule/list",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertRuleController#list",
+  "file": "python-only(无 Java 上游,fastbee-app 告警功能需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertRule/list"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "TableDataInfo",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "query",
+    "name": "alertRule",
+    "java_type": "AlertRule",
+    "annotations": [],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertrule:list')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/list"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "查询告警规则列表"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警规则"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertRule"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertrule:list')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "440 GET /iot/alertRule/{alertRuleId}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertRuleController#getInfo",
+  "file": "python-only(无 Java 上游,fastbee-app 告警功能需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertRule/{alertRuleId}"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "alertRuleId",
+    "java_type": "Long",
+    "annotations": [
+     {
+      "name": "PathVariable",
+      "value": "alertRuleId"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertrule:query')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/{alertRuleId}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "获取告警规则详细信息"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警规则"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertRule"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertrule:query')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "441 POST /iot/alertRule",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertRuleController#add",
+  "file": "python-only(无 Java 上游,fastbee-app 告警功能需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertRule"
+  ],
+  "http_methods": [
+   "POST"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "alertRule",
+    "java_type": "AlertRule",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertrule:add')"
+   },
+   {
+    "name": "PostMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "新增告警规则"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警规则"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertRule"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertrule:add')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "442 PUT /iot/alertRule",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertRuleController#edit",
+  "file": "python-only(无 Java 上游,fastbee-app 告警功能需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertRule"
+  ],
+  "http_methods": [
+   "PUT"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "alertRule",
+    "java_type": "AlertRule",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertrule:edit')"
+   },
+   {
+    "name": "PutMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "修改告警规则"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警规则"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertRule"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertrule:edit')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "443 DELETE /iot/alertRule/{alertRuleIds}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertRuleController#remove",
+  "file": "python-only(无 Java 上游,fastbee-app 告警功能需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertRule/{alertRuleIds}"
+  ],
+  "http_methods": [
+   "DELETE"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "alertRuleIds",
+    "java_type": "Long[]",
+    "annotations": [
+     {
+      "name": "PathVariable"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertrule:remove')"
+   },
+   {
+    "name": "DeleteMapping",
+    "value": "/{alertRuleIds}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "批量删除告警规则"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警规则"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertRule"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertrule:remove')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
  }
 ]

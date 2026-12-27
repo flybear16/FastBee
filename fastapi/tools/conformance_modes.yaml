@@ -48,3 +48,8 @@ GET /iot/alertLog/list: skip
 GET /iot/alertLog/{alertLogId}: skip
 POST /iot/alertLog: skip
 PUT /iot/alertLog: skip
+GET /iot/alertRule/list: skip
+GET /iot/alertRule/{alertRuleId}: skip
+POST /iot/alertRule: skip
+PUT /iot/alertRule: skip
+DELETE /iot/alertRule/{alertRuleIds}: skip
