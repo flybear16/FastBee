@@ -27,6 +27,8 @@ _MEMBERS = {
     "PROPERTY_SET_SIMULATE": (4, 13, "/property/set/simulate", "发布属性写入"),
     "WS_SERVICE_INVOKE_SIMULATE": (2, 24, "/ws/post/simulate", "模拟设备WS推送"),
     "PROPERTY_POST_SIMULATE": (2, 25, "/property/simulate/post", "订阅属性"),
+    # python-only 扩展:自动告警的平台通知(fastbee-port,上游 TopicType 无此类型)
+    "ALERT_POST": (1, 26, "/alert/post", "发布告警通知"),
 }
 
 
