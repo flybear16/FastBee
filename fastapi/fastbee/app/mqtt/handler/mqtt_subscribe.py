@@ -14,7 +14,8 @@ from fastbee.app.common.utils.gateway.mq.topics_utils import TopicsUtils
 from fastbee.app.mqtt.codec.mqtt_fixed_header import MqttFixedHeader
 from fastbee.app.mqtt.codec.mqtt_message_type import MqttMessageType
 from fastbee.app.mqtt.codec.mqtt_payloads import MqttSubAckPayload
-from fastbee.app.mqtt.codec.mqtt_qos import MqttQoS, valueOf as _qos_valueOf
+from fastbee.app.mqtt.codec.mqtt_qos import MqttQoS
+from fastbee.app.mqtt.codec.mqtt_qos import valueOf as _qos_valueOf
 from fastbee.app.mqtt.codec.mqtt_variable_headers import MqttMessageIdVariableHeader
 from fastbee.app.mqtt.handler.adapter.mqtt_message_delegate import MqttHandler
 from fastbee.app.mqtt.model import client_message_factory
