@@ -19,8 +19,11 @@ def probe(path: str) -> str:
     return re.sub(r"\{[^}]+\}", "1", path)
 
 
-def test_the_inventory_counts_427_endpoints():
-    assert len(ENDPOINTS) == 427
+def test_the_inventory_counts_427_java_endpoints_plus_11_python_only():
+    """427 records come from the Java backend's inventory; 11 serve fastbee-app calls the Java
+    upstream never had (fastbee-port/python-only), so the oracle has no route to compare."""
+    assert sum(1 for e in ENDPOINTS if e.module != "fastbee-port/python-only") == 427
+    assert sum(1 for e in ENDPOINTS if e.module == "fastbee-port/python-only") == 11
 
 
 def test_the_30_endpoints_of_fastbee_http_are_not_deployed():

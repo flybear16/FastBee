@@ -210,6 +210,11 @@ class DeviceServiceImpl:
         device.thingsModelValue = ""
         return device
 
+    def selectThingsModelValueByDeviceId(self, deviceId: int | None) -> list:  # noqa: N802
+        device = self.deviceMapper.selectDeviceRunningStatusByDeviceId(deviceId)
+        _npe(device)  # getProductId()
+        return self.getCacheDeviceStatus(device.productId, device.serialNumber)
+
     def listThingsModel(self, deviceId: int | None) -> list:  # noqa: N802
         device = self.deviceMapper.selectDeviceByDeviceId(deviceId)
         _npe(device)  # getProductId()

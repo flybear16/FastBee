@@ -28175,5 +28175,727 @@
    "secured": [],
    "roles_allowed": []
   }
+ },
+ {
+  "key": "428 GET /iot/device/thingsModelValue/{deviceId}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.DeviceController#getThingsModelValue",
+  "file": "springboot/fastbee-open-api/src/main/java/com/fastbee/data/controller/DeviceController.java",
+  "line": 188,
+  "end_line": 191,
+  "paths": [
+   "/iot/device/thingsModelValue/{deviceId}"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "deviceId",
+    "java_type": "Long",
+    "annotations": [
+     {
+      "name": "PathVariable",
+      "value": "deviceId"
+     }
+    ],
+    "line": 188
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:device:query')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/thingsModelValue/{deviceId}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "查询设备物模型值"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "设备管理"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/device"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:device:query')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "429 GET /iot/firmware/list",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#list",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware/list"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "TableDataInfo",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "query",
+    "name": "firmware",
+    "java_type": "Firmware",
+    "annotations": [],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:firmware:list')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/list"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "查询固件列表"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:firmware:list')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "430 GET /iot/firmware/{firmwareId}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#getInfo",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware/{firmwareId}"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "firmwareId",
+    "java_type": "Long",
+    "annotations": [
+     {
+      "name": "PathVariable",
+      "value": "firmwareId"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:firmware:query')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/{firmwareId}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "获取固件详细信息"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:firmware:query')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "431 GET /iot/firmware/getLatest/{deviceId}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#getLatest",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware/getLatest/{deviceId}"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "deviceId",
+    "java_type": "Long",
+    "annotations": [
+     {
+      "name": "PathVariable",
+      "value": "deviceId"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:device:query')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/getLatest/{deviceId}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "获取设备产品的最新固件"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:device:query')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "432 POST /iot/firmware",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#add",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware"
+  ],
+  "http_methods": [
+   "POST"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "firmware",
+    "java_type": "Firmware",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:firmware:add')"
+   },
+   {
+    "name": "PostMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "新增固件"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:firmware:add')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "433 PUT /iot/firmware",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#edit",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware"
+  ],
+  "http_methods": [
+   "PUT"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "firmware",
+    "java_type": "Firmware",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:firmware:edit')"
+   },
+   {
+    "name": "PutMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "修改固件"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:firmware:edit')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "434 DELETE /iot/firmware/{firmwareIds}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.FirmwareController#remove",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/firmware/{firmwareIds}"
+  ],
+  "http_methods": [
+   "DELETE"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "firmwareIds",
+    "java_type": "Long[]",
+    "annotations": [
+     {
+      "name": "PathVariable"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:firmware:remove')"
+   },
+   {
+    "name": "DeleteMapping",
+    "value": "/{firmwareIds}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "批量删除固件"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "固件"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/firmware"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:firmware:remove')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "435 GET /iot/alertLog/list",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertLogController#list",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertLog/list"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "TableDataInfo",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "query",
+    "name": "alertLog",
+    "java_type": "AlertLog",
+    "annotations": [],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertlog:list')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/list"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "查询告警日志列表"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警日志"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertLog"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertlog:list')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "436 GET /iot/alertLog/{alertLogId}",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertLogController#getInfo",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertLog/{alertLogId}"
+  ],
+  "http_methods": [
+   "GET"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "path",
+    "name": "alertLogId",
+    "java_type": "Long",
+    "annotations": [
+     {
+      "name": "PathVariable",
+      "value": "alertLogId"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertlog:query')"
+   },
+   {
+    "name": "GetMapping",
+    "value": "/{alertLogId}"
+   },
+   {
+    "name": "ApiOperation",
+    "value": "获取告警日志详细信息"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警日志"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertLog"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertlog:query')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "437 POST /iot/alertLog",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertLogController#add",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertLog"
+  ],
+  "http_methods": [
+   "POST"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "alertLog",
+    "java_type": "AlertLog",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertlog:add')"
+   },
+   {
+    "name": "PostMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "新增告警日志"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警日志"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertLog"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertlog:add')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
+ },
+ {
+  "key": "438 PUT /iot/alertLog",
+  "module": "fastbee-port/python-only",
+  "java_method": "com.fastbee.data.controller.AlertLogController#edit",
+  "file": "python-only(无 Java 上游,fastbee-app 调用需要)",
+  "line": 10,
+  "end_line": 16,
+  "paths": [
+   "/iot/alertLog"
+  ],
+  "http_methods": [
+   "PUT"
+  ],
+  "returns": "AjaxResult",
+  "streams_response": false,
+  "params": [
+   {
+    "kind": "body",
+    "name": "alertLog",
+    "java_type": "AlertLog",
+    "annotations": [
+     {
+      "name": "RequestBody"
+     }
+    ],
+    "line": 10
+   }
+  ],
+  "annotations": [
+   {
+    "name": "PreAuthorize",
+    "value": "@ss.hasPermi('iot:alertlog:edit')"
+   },
+   {
+    "name": "PutMapping",
+    "value": null
+   },
+   {
+    "name": "ApiOperation",
+    "value": "修改告警日志"
+   }
+  ],
+  "class_annotations": [
+   {
+    "name": "Api",
+    "tags": "告警日志"
+   },
+   {
+    "name": "RestController"
+   },
+   {
+    "name": "RequestMapping",
+    "value": "/iot/alertLog"
+   }
+  ],
+  "consumes": null,
+  "produces": null,
+  "security": {
+   "permit_all": false,
+   "preauthorize": [
+    "@ss.hasPermi('iot:alertlog:edit')"
+   ],
+   "secured": [],
+   "roles_allowed": []
+  }
  }
 ]

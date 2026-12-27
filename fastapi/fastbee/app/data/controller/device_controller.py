@@ -72,6 +72,10 @@ class DeviceController(BaseController):
         self.accessGuard.assertDeviceAccessible(deviceId)
         return AjaxResult.success(self.deviceService.selectDeviceRunningStatusByDeviceId(deviceId, slaveId))
 
+    def getThingsModelValue(self, deviceId: int) -> AjaxResult:  # noqa: N802  # 查询设备物模型值
+        self.accessGuard.assertDeviceAccessible(deviceId)
+        return AjaxResult.success(self.deviceService.selectThingsModelValueByDeviceId(deviceId))
+
     def add(self, device: Device) -> AjaxResult:  # 新增设备
         return AjaxResult.success(self.deviceService.insertDevice(device))
 

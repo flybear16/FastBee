@@ -52,6 +52,10 @@ def module_jars() -> dict[str, str]:
     for src in sources(JAVA, COPIES[0][1]):
         module = src.parts[src.parts.index("src") - 1]
         jars["/".join(src.parts[src.parts.index("mapper") + 1 :])] = f"{module}-{version.group(1)}.jar"
+    if MODULES.exists():  # python-only mapper XMLs carry no jar; keep their manual registrations
+        for path, jar in json.loads(MODULES.read_text("utf-8")).items():
+            if path not in jars:
+                jars[path] = jar
     return jars
 
 

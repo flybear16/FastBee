@@ -34,3 +34,17 @@ POST /monitor/jobLog/export: append
 # restored, which the Java backend reads through a metadata cache filled at its first use while
 # the port reads them live.  Names and comments are the contract.
 GET /tool/gen/db/list: shape
+
+# Python-only endpoints (module fastbee-port/python-only): fastbee-app calls them, the Java
+# upstream has no such route, so the oracle answers 404 and there is nothing to compare.
+GET /iot/device/thingsModelValue/{deviceId}: skip
+GET /iot/firmware/list: skip
+GET /iot/firmware/{firmwareId}: skip
+GET /iot/firmware/getLatest/{deviceId}: skip
+POST /iot/firmware: skip
+PUT /iot/firmware: skip
+DELETE /iot/firmware/{firmwareIds}: skip
+GET /iot/alertLog/list: skip
+GET /iot/alertLog/{alertLogId}: skip
+POST /iot/alertLog: skip
+PUT /iot/alertLog: skip
