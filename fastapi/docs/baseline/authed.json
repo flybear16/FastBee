@@ -19,7 +19,7 @@
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#cn12306",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -28,19 +28,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:58.897+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/12306"
+   "msg": "[Forest] Cannot resolve variable 'idServiceUrl'\n\n\t[From Template]\n\tmethod: com.fastbee.http.client.Cn12306.index()\n\tannotation: com.dtflys.forest.annotation.@Get\n\tattribute: url = \"${idServiceUrl}\"\n",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:58.900262+08:00"
+  "at": "2026-12-27T12:42:49.008560+08:00"
  },
  "GET /amap/location": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#amapLocation",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -49,19 +47,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:58.905+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/amap/location"
+   "msg": "Required request parameter 'longitude' for method parameter type BigDecimal is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:58.906547+08:00"
+  "at": "2026-12-27T12:42:49.011851+08:00"
  },
  "GET /amap/location2": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#amapLocation2",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -70,19 +66,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:58.912+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/amap/location2"
+   "msg": "Required request parameter 'longitude' for method parameter type BigDecimal is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:58.913665+08:00"
+  "at": "2026-12-27T12:42:49.018155+08:00"
  },
  "GET /amap/location3": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#amapLocation3",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -91,13 +85,31 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:58.921+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/amap/location3"
+   "msg": "Required request parameter 'longitude' for method parameter type BigDecimal is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:58.923613+08:00"
+  "at": "2026-12-27T12:42:49.021673+08:00"
+ },
+ "GET /app/language/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.translate.AppLanguageController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "code": 0,
+   "data": null,
+   "msg": ""
+  },
+  "text": null,
+  "at": "2026-12-20T23:39:58.952856+08:00"
  },
  "GET /app/language/list": {
   "module": "fastbee-open-api",
@@ -148,9 +160,9 @@
   "text": null,
   "at": "2026-12-20T23:39:58.940930+08:00"
  },
- "GET /app/language/1": {
+ "GET /app/preferences/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.translate.AppLanguageController#getInfo",
+  "java_method": "com.fastbee.data.controller.translate.AppPreferencesController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -162,11 +174,23 @@
   },
   "json": {
    "code": 0,
-   "data": null,
+   "data": {
+    "createBy": "admin",
+    "createTime": "2024-05-31 14:25:30",
+    "updateBy": null,
+    "updateTime": null,
+    "remark": null,
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "id": 1,
+    "userId": 1,
+    "language": "zh-CN",
+    "timeZone": null
+   },
    "msg": ""
   },
   "text": null,
-  "at": "2026-12-20T23:39:58.952856+08:00"
+  "at": "2026-12-20T23:39:59.021989+08:00"
  },
  "GET /app/preferences/list": {
   "module": "fastbee-open-api",
@@ -201,10 +225,10 @@
   "text": null,
   "at": "2026-12-20T23:39:58.998646+08:00"
  },
- "GET /app/preferences/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.translate.AppPreferencesController#getInfo",
-  "stub": true,
+ "GET /async/data": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestAsyncController#getData",
+  "stub": false,
   "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
@@ -214,66 +238,10 @@
    "content-type": "application/json"
   },
   "json": {
-   "code": 0,
-   "data": {
-    "createBy": "admin",
-    "createTime": "2024-05-31 14:25:30",
-    "updateBy": null,
-    "updateTime": null,
-    "remark": null,
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "id": 1,
-    "userId": 1,
-    "language": "zh-CN",
-    "timeZone": null
-   },
-   "msg": ""
+   "value": "foo"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.021989+08:00"
- },
- "GET /async/data": {
-  "module": "fastbee-plugs/fastbee-http",
-  "java_method": "com.fastbee.http.controller.TestAsyncController#getData",
-  "stub": false,
-  "status": 404,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "timestamp": "2026-12-20T23:39:59.026+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/async/data"
-  },
-  "text": null,
-  "at": "2026-12-20T23:39:59.027813+08:00"
- },
- "GET /async/test": {
-  "module": "fastbee-plugs/fastbee-http",
-  "java_method": "com.fastbee.http.controller.TestAsyncController#testAsync",
-  "stub": false,
-  "status": 404,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "timestamp": "2026-12-20T23:39:59.032+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/async/test"
-  },
-  "text": null,
-  "at": "2026-12-20T23:39:59.033680+08:00"
+  "at": "2026-12-27T12:42:49.023008+08:00"
  },
  "GET /auth/callback/1": {
   "module": "fastbee-open-api",
@@ -497,7 +465,7 @@
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestDownloadController#downloadFile",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -506,19 +474,16 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.129+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/download-file"
+   "status": "ok"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.130598+08:00"
+  "at": "2026-12-27T12:42:49.031536+08:00"
  },
  "GET /download-image": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestDownloadController#downloadImage",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -527,19 +492,16 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.137+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/download-image"
+   "status": "ok"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.138535+08:00"
+  "at": "2026-12-27T12:42:49.040768+08:00"
  },
  "GET /download-image-to-byte-array": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestDownloadController#downloadImageToByteArray",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -548,19 +510,16 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.144+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/download-image-to-byte-array"
+   "status": "ok"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.145444+08:00"
+  "at": "2026-12-27T12:42:49.047614+08:00"
  },
  "GET /download-image-to-byte-array-with-annotation": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestDownloadController#downloadImageToByteArrayWithAnnotation",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -569,19 +528,16 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.151+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/download-image-to-byte-array-with-annotation"
+   "status": "ok"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.154101+08:00"
+  "at": "2026-12-27T12:42:49.056031+08:00"
  },
  "GET /download-image-to-stream": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestDownloadController#downloadImageToStream",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -590,13 +546,10 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.161+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/download-image-to-stream"
+   "status": "ok"
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.162073+08:00"
+  "at": "2026-12-27T12:42:49.062501+08:00"
  },
  "GET /getInfo": {
   "module": "fastbee-admin",
@@ -1275,7 +1228,7 @@
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#gitee",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1284,19 +1237,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.221+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/gitee"
+   "msg": "[Forest] Cannot resolve variable 'giteeUrl'\n\n\t[From Template]\n\tmethod: com.fastbee.http.client.Gitee.index()\n\tannotation: com.dtflys.forest.annotation.@BaseRequest\n\tattribute: baseUrl = \"${giteeUrl}\"\n",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.222458+08:00"
+  "at": "2026-12-27T12:42:49.066202+08:00"
  },
  "GET /gitee/async": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#aysncGitee",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1305,19 +1256,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.227+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/gitee/async"
+   "msg": "[Forest] Cannot resolve variable 'giteeUrl'\n\n\t[From Template]\n\tmethod: com.fastbee.http.client.Gitee.asyncIndex()\n\tannotation: com.dtflys.forest.annotation.@BaseRequest\n\tattribute: baseUrl = \"${giteeUrl}\"\n",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.228827+08:00"
+  "at": "2026-12-27T12:42:49.068307+08:00"
  },
  "GET /gitee/async2": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#aysncGitee2",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1326,19 +1275,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.233+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/gitee/async2"
+   "msg": "[Forest] Cannot resolve variable 'giteeUrl'\n\n\t[From Template]\n\tmethod: com.fastbee.http.client.Gitee.asyncIndex2(com.dtflys.forest.callback.OnSuccess, com.dtflys.forest.callback.OnError)\n\tannotation: com.dtflys.forest.annotation.@BaseRequest\n\tattribute: baseUrl = \"${giteeUrl}\"\n",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.234969+08:00"
+  "at": "2026-12-27T12:42:49.070198+08:00"
  },
  "GET /gitee/branches": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#giteeBranches",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1347,19 +1294,17 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.238+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/gitee/branches"
+   "msg": "Required request parameter 'accessToken' for method parameter type String is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.240005+08:00"
+  "at": "2026-12-27T12:42:49.071769+08:00"
  },
  "GET /gitee/readme": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.ForestExampleController#giteeReadme",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1368,19 +1313,33 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.244+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/gitee/readme"
+   "msg": "Required request parameter 'accessToken' for method parameter type String is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.245548+08:00"
+  "at": "2026-12-27T12:42:49.073217+08:00"
  },
  "GET /hello": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#hello",
   "stub": false,
-  "status": 404,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "text/plain;charset=UTF-8"
+  },
+  "json": null,
+  "text": "hello",
+  "at": "2026-12-27T12:42:49.074071+08:00"
+ },
+ "GET /iot/authorize/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.ProductAuthorizeController#getInfo",
+  "stub": true,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -1389,13 +1348,11 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:39:59.249+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/hello"
+   "msg": "操作成功",
+   "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.250745+08:00"
+  "at": "2026-12-20T23:39:59.286304+08:00"
  },
  "GET /iot/authorize/list": {
   "module": "fastbee-open-api",
@@ -1418,9 +1375,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.277735+08:00"
  },
- "GET /iot/authorize/1": {
+ "GET /iot/category/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.ProductAuthorizeController#getInfo",
+  "java_method": "com.fastbee.data.controller.CategoryController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -1432,10 +1389,26 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200
+   "code": 200,
+   "data": {
+    "createBy": null,
+    "createTime": "2022-03-01 11:44:37",
+    "updateBy": null,
+    "updateTime": "2023-04-10 01:12:48",
+    "remark": "例如：通断器、开关、插座、窗帘、灯",
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "categoryId": 1,
+    "categoryName": "电工照明",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "isSys": 1,
+    "orderNum": 1,
+    "delFlag": null
+   }
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.286304+08:00"
+  "at": "2026-12-20T23:39:59.335423+08:00"
  },
  "GET /iot/category/list": {
   "module": "fastbee-open-api",
@@ -1620,9 +1593,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.326897+08:00"
  },
- "GET /iot/category/1": {
+ "GET /iot/clientDetails/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.CategoryController#getInfo",
+  "java_method": "com.fastbee.data.controller.OauthClientDetailsController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -1634,26 +1607,10 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": null,
-    "createTime": "2022-03-01 11:44:37",
-    "updateBy": null,
-    "updateTime": "2023-04-10 01:12:48",
-    "remark": "例如：通断器、开关、插座、窗帘、灯",
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "categoryId": 1,
-    "categoryName": "电工照明",
-    "tenantId": 1,
-    "tenantName": "admin",
-    "isSys": 1,
-    "orderNum": 1,
-    "delFlag": null
-   }
+   "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.335423+08:00"
+  "at": "2026-12-20T23:39:59.362332+08:00"
  },
  "GET /iot/clientDetails/list": {
   "module": "fastbee-open-api",
@@ -1803,9 +1760,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.352403+08:00"
  },
- "GET /iot/clientDetails/1": {
+ "GET /iot/device/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.OauthClientDetailsController#getInfo",
+  "java_method": "com.fastbee.data.controller.DeviceController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -1816,11 +1773,11 @@
    "content-type": "application/json"
   },
   "json": {
-   "msg": "操作成功",
-   "code": 200
+   "msg": null,
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.362332+08:00"
+  "at": "2026-12-20T23:39:59.632498+08:00"
  },
  "GET /iot/device/all": {
   "module": "fastbee-open-api",
@@ -2629,25 +2586,6 @@
   "text": null,
   "at": "2026-12-20T23:39:59.621760+08:00"
  },
- "GET /iot/device/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.DeviceController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": null,
-   "code": 500
-  },
-  "text": null,
-  "at": "2026-12-20T23:39:59.632498+08:00"
- },
  "GET /iot/deviceLog/list": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.DeviceLogController#list",
@@ -2690,6 +2628,45 @@
   "text": null,
   "at": "2026-12-20T23:39:59.659561+08:00"
  },
+ "GET /iot/deviceUser/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.DeviceUserController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200,
+   "data": []
+  },
+  "text": null,
+  "at": "2026-12-20T23:39:59.693084+08:00"
+ },
+ "GET /iot/deviceUser/1/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.DeviceUserController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200
+  },
+  "text": null,
+  "at": "2026-12-20T23:39:59.701537+08:00"
+ },
  "GET /iot/deviceUser/list": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.DeviceUserController#list",
@@ -2730,29 +2707,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.683952+08:00"
  },
- "GET /iot/deviceUser/1": {
+ "GET /iot/event/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.DeviceUserController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200,
-   "data": []
-  },
-  "text": null,
-  "at": "2026-12-20T23:39:59.693084+08:00"
- },
- "GET /iot/deviceUser/1/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.DeviceUserController#getInfo",
+  "java_method": "com.fastbee.data.controller.EventLogController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -2767,7 +2724,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.701537+08:00"
+  "at": "2026-12-20T23:39:59.724785+08:00"
  },
  "GET /iot/event/list": {
   "module": "fastbee-open-api",
@@ -2790,9 +2747,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.715065+08:00"
  },
- "GET /iot/event/1": {
+ "GET /iot/group/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.EventLogController#getInfo",
+  "java_method": "com.fastbee.data.controller.GroupController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -2807,7 +2764,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.724785+08:00"
+  "at": "2026-12-20T23:39:59.775104+08:00"
  },
  "GET /iot/group/getDeviceIds/1": {
   "module": "fastbee-open-api",
@@ -2926,9 +2883,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.760929+08:00"
  },
- "GET /iot/group/1": {
+ "GET /iot/job/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.GroupController#getInfo",
+  "java_method": "com.fastbee.data.controller.DeviceJobController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -2943,7 +2900,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.775104+08:00"
+  "at": "2026-12-20T23:39:59.806303+08:00"
  },
  "GET /iot/job/list": {
   "module": "fastbee-open-api",
@@ -2966,9 +2923,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.796143+08:00"
  },
- "GET /iot/job/1": {
+ "GET /iot/log/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.DeviceJobController#getInfo",
+  "java_method": "com.fastbee.data.controller.FunctionLogController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -2983,7 +2940,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.806303+08:00"
+  "at": "2026-12-20T23:39:59.837476+08:00"
  },
  "GET /iot/log/list": {
   "module": "fastbee-open-api",
@@ -3006,9 +2963,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.827387+08:00"
  },
- "GET /iot/log/1": {
+ "GET /iot/model/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.FunctionLogController#getInfo",
+  "java_method": "com.fastbee.data.controller.ThingsModelController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -3023,7 +2980,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:39:59.837476+08:00"
+  "at": "2026-12-20T23:39:59.915247+08:00"
  },
  "GET /iot/model/cache/1": {
   "module": "fastbee-open-api",
@@ -3477,25 +3434,6 @@
   "text": null,
   "at": "2026-12-20T23:39:59.904847+08:00"
  },
- "GET /iot/model/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.ThingsModelController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200
-  },
-  "text": null,
-  "at": "2026-12-20T23:39:59.915247+08:00"
- },
  "GET /iot/mqtt/client/out": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.netty.NettyManagerController#clientOut",
@@ -3533,6 +3471,45 @@
   },
   "text": null,
   "at": "2026-12-20T23:39:59.929624+08:00"
+ },
+ "GET /iot/news/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.NewsController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200,
+   "data": {
+    "createBy": "",
+    "createTime": "2022-05-12 12:13:40",
+    "updateBy": "",
+    "updateTime": "2022-05-12 12:13:40",
+    "remark": "物美智能",
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "newsId": 1,
+    "title": "广告图一",
+    "content": "<p>请后台添加内容</p>",
+    "imgUrl": "/iot/tool/download?fileName=/profile/iot/118/2022-0424-215805.png",
+    "isTop": 0,
+    "isBanner": 1,
+    "categoryId": 2,
+    "categoryName": "相关产品",
+    "status": 1,
+    "author": "物美智能",
+    "delFlag": "0"
+   }
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:00.001625+08:00"
  },
  "GET /iot/news/bannerList": {
   "module": "fastbee-open-api",
@@ -3930,9 +3907,9 @@
   "text": null,
   "at": "2026-12-20T23:39:59.990594+08:00"
  },
- "GET /iot/news/1": {
+ "GET /iot/newsCategory/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.NewsController#getInfo",
+  "java_method": "com.fastbee.data.controller.NewsCategoryController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -3947,27 +3924,20 @@
    "code": 200,
    "data": {
     "createBy": "",
-    "createTime": "2022-05-12 12:13:40",
+    "createTime": "2022-04-11 20:53:55",
     "updateBy": "",
-    "updateTime": "2022-05-12 12:13:40",
-    "remark": "物美智能",
+    "updateTime": "2022-04-13 15:30:22",
+    "remark": "新闻资讯信息",
     "pageNum": 1,
     "pageSize": 2147483647,
-    "newsId": 1,
-    "title": "广告图一",
-    "content": "<p>请后台添加内容</p>",
-    "imgUrl": "/iot/tool/download?fileName=/profile/iot/118/2022-0424-215805.png",
-    "isTop": 0,
-    "isBanner": 1,
-    "categoryId": 2,
-    "categoryName": "相关产品",
-    "status": 1,
-    "author": "物美智能",
+    "categoryId": 1,
+    "categoryName": "新闻资讯",
+    "orderNum": 3,
     "delFlag": "0"
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.001625+08:00"
+  "at": "2026-12-20T23:40:00.118638+08:00"
  },
  "GET /iot/newsCategory/list": {
   "module": "fastbee-open-api",
@@ -4046,9 +4016,9 @@
   "text": null,
   "at": "2026-12-20T23:40:00.096199+08:00"
  },
- "GET /iot/newsCategory/1": {
+ "GET /iot/platform/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.NewsCategoryController#getInfo",
+  "java_method": "com.fastbee.data.controller.SocialPlatformController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -4060,23 +4030,10 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": "",
-    "createTime": "2022-04-11 20:53:55",
-    "updateBy": "",
-    "updateTime": "2022-04-13 15:30:22",
-    "remark": "新闻资讯信息",
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "categoryId": 1,
-    "categoryName": "新闻资讯",
-    "orderNum": 3,
-    "delFlag": "0"
-   }
+   "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.118638+08:00"
+  "at": "2026-12-20T23:40:00.178928+08:00"
  },
  "GET /iot/platform/list": {
   "module": "fastbee-open-api",
@@ -4099,9 +4056,9 @@
   "text": null,
   "at": "2026-12-20T23:40:00.168512+08:00"
  },
- "GET /iot/platform/1": {
+ "GET /iot/product/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.SocialPlatformController#getInfo",
+  "java_method": "com.fastbee.data.controller.ProductController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -4116,7 +4073,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.178928+08:00"
+  "at": "2026-12-20T23:40:00.335625+08:00"
  },
  "GET /iot/product/deviceCount/1": {
   "module": "fastbee-open-api",
@@ -4396,9 +4353,9 @@
   "text": null,
   "at": "2026-12-20T23:40:00.319885+08:00"
  },
- "GET /iot/product/1": {
+ "GET /iot/protocol/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.ProductController#getInfo",
+  "java_method": "com.fastbee.data.controller.protocol.ProtocolController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -4410,10 +4367,22 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200
+   "code": 200,
+   "data": {
+    "id": 1,
+    "protocolCode": "JSON",
+    "protocolName": "JSON协议",
+    "protocolFileUrl": "/",
+    "protocolType": 0,
+    "jarSign": "系统内置JSON编解码协议",
+    "createTime": "2023-03-01T05:46:43.000+08:00",
+    "updateTime": "2023-04-10T14:42:12.000+08:00",
+    "protocolStatus": 1,
+    "delFlag": 0
+   }
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.335625+08:00"
+  "at": "2026-12-20T23:40:00.368791+08:00"
  },
  "GET /iot/protocol/list": {
   "module": "fastbee-open-api",
@@ -4448,37 +4417,6 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:00.353556+08:00"
- },
- "GET /iot/protocol/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.protocol.ProtocolController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "id": 1,
-    "protocolCode": "JSON",
-    "protocolName": "JSON协议",
-    "protocolFileUrl": "/",
-    "protocolType": 0,
-    "jarSign": "系统内置JSON编解码协议",
-    "createTime": "2023-03-01T05:46:43.000+08:00",
-    "updateTime": "2023-04-10T14:42:12.000+08:00",
-    "protocolStatus": 1,
-    "delFlag": 0
-   }
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:00.368791+08:00"
  },
  "GET /iot/runtime/fun/get": {
   "module": "fastbee-open-api",
@@ -4539,6 +4477,25 @@
   "text": null,
   "at": "2026-12-20T23:40:00.395353+08:00"
  },
+ "GET /iot/scene/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.SceneController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": null,
+   "code": 500
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:00.437326+08:00"
+ },
  "GET /iot/scene/list": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.SceneController#list",
@@ -4560,9 +4517,9 @@
   "text": null,
   "at": "2026-12-20T23:40:00.426510+08:00"
  },
- "GET /iot/scene/1": {
+ "GET /iot/script/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.SceneController#getInfo",
+  "java_method": "com.fastbee.data.controller.ScriptController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -4573,11 +4530,11 @@
    "content-type": "application/json"
   },
   "json": {
-   "msg": null,
-   "code": 500
+   "msg": "操作成功",
+   "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.437326+08:00"
+  "at": "2026-12-20T23:40:00.498668+08:00"
  },
  "GET /iot/script/list": {
   "module": "fastbee-open-api",
@@ -4646,25 +4603,6 @@
   "text": null,
   "at": "2026-12-20T23:40:00.487478+08:00"
  },
- "GET /iot/script/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.ScriptController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:00.498668+08:00"
- },
  "GET /iot/social/bind/1": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.UserSocialController#bind",
@@ -4721,6 +4659,64 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:00.519602+08:00"
+ },
+ "GET /iot/template/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.ThingsModelTemplateController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200,
+   "data": {
+    "createBy": "admin",
+    "createTime": "2022-03-09 17:41:49",
+    "updateBy": "admin",
+    "updateTime": "2023-04-10 01:12:06",
+    "remark": null,
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "templateId": 1,
+    "templateName": "空气温度",
+    "tenantId": 1,
+    "tenantName": "admin",
+    "identifier": "temperature",
+    "type": 1,
+    "tempSlaveId": null,
+    "regStr": null,
+    "formula": null,
+    "specs": "{\"max\": 120, \"min\": -20, \"step\": 0.1, \"type\": \"decimal\", \"unit\": \"℃\"}",
+    "isSys": 1,
+    "reverseFormula": null,
+    "regAddr": null,
+    "isChart": 1,
+    "isHistory": 1,
+    "isMonitor": 1,
+    "isSharePerm": 0,
+    "delFlag": "0",
+    "unit": null,
+    "valueType": null,
+    "datatype": "decimal",
+    "limitValue": null,
+    "bitOption": null,
+    "isReadonly": 1,
+    "isParams": null,
+    "quantity": null,
+    "parseType": null,
+    "oldTempSlaveId": null,
+    "code": null,
+    "modelOrder": 4
+   }
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:00.656212+08:00"
  },
  "GET /iot/template/getPoints": {
   "module": "fastbee-open-api",
@@ -5152,64 +5148,6 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:00.644914+08:00"
- },
- "GET /iot/template/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.ThingsModelTemplateController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": "admin",
-    "createTime": "2022-03-09 17:41:49",
-    "updateBy": "admin",
-    "updateTime": "2023-04-10 01:12:06",
-    "remark": null,
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "templateId": 1,
-    "templateName": "空气温度",
-    "tenantId": 1,
-    "tenantName": "admin",
-    "identifier": "temperature",
-    "type": 1,
-    "tempSlaveId": null,
-    "regStr": null,
-    "formula": null,
-    "specs": "{\"max\": 120, \"min\": -20, \"step\": 0.1, \"type\": \"decimal\", \"unit\": \"℃\"}",
-    "isSys": 1,
-    "reverseFormula": null,
-    "regAddr": null,
-    "isChart": 1,
-    "isHistory": 1,
-    "isMonitor": 1,
-    "isSharePerm": 0,
-    "delFlag": "0",
-    "unit": null,
-    "valueType": null,
-    "datatype": "decimal",
-    "limitValue": null,
-    "bitOption": null,
-    "isReadonly": 1,
-    "isParams": null,
-    "quantity": null,
-    "parseType": null,
-    "oldTempSlaveId": null,
-    "code": null,
-    "modelOrder": 4
-   }
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:00.656212+08:00"
  },
  "GET /iot/tool/decode": {
   "module": "fastbee-open-api",
@@ -5806,6 +5744,25 @@
   "text": null,
   "at": "2026-12-20T23:40:00.844114+08:00"
  },
+ "GET /monitor/job/1": {
+  "module": "fastbee-plugs/fastbee-quartz",
+  "java_method": "com.fastbee.quartz.controller.SysJobController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:00.870722+08:00"
+ },
  "GET /monitor/job/list": {
   "module": "fastbee-plugs/fastbee-quartz",
   "java_method": "com.fastbee.quartz.controller.SysJobController#list",
@@ -5882,9 +5839,9 @@
   "text": null,
   "at": "2026-12-20T23:40:00.864089+08:00"
  },
- "GET /monitor/job/1": {
+ "GET /monitor/jobLog/1": {
   "module": "fastbee-plugs/fastbee-quartz",
-  "java_method": "com.fastbee.quartz.controller.SysJobController#getInfo",
+  "java_method": "com.fastbee.quartz.controller.SysJobLogController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -5896,10 +5853,28 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200
+   "code": 200,
+   "data": {
+    "createBy": null,
+    "createTime": "2025-03-26 17:52:59",
+    "updateBy": null,
+    "updateTime": null,
+    "remark": null,
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "jobLogId": 1,
+    "jobName": "设备定时同步",
+    "jobGroup": "SYSTEM",
+    "invokeTarget": "deviceJob.syncDeviceStatus",
+    "jobMessage": "设备定时同步 总共耗时：35毫秒",
+    "status": "0",
+    "exceptionInfo": "",
+    "startTime": null,
+    "stopTime": null
+   }
   },
   "text": null,
-  "at": "2026-12-20T23:40:00.870722+08:00"
+  "at": "2026-12-20T23:40:00.908248+08:00"
  },
  "GET /monitor/jobLog/list": {
   "module": "fastbee-plugs/fastbee-quartz",
@@ -6102,43 +6077,6 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:00.899375+08:00"
- },
- "GET /monitor/jobLog/1": {
-  "module": "fastbee-plugs/fastbee-quartz",
-  "java_method": "com.fastbee.quartz.controller.SysJobLogController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": null,
-    "createTime": "2025-03-26 17:52:59",
-    "updateBy": null,
-    "updateTime": null,
-    "remark": null,
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "jobLogId": 1,
-    "jobName": "设备定时同步",
-    "jobGroup": "SYSTEM",
-    "invokeTarget": "deviceJob.syncDeviceStatus",
-    "jobMessage": "设备定时同步 总共耗时：35毫秒",
-    "status": "0",
-    "exceptionInfo": "",
-    "startTime": null,
-    "stopTime": null
-   }
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:00.908248+08:00"
  },
  "GET /monitor/logininfor/list": {
   "module": "fastbee-admin",
@@ -6560,6 +6498,25 @@
   "text": "The product list was queried",
   "at": "2026-12-20T23:40:02.263839+08:00"
  },
+ "GET /sip/channel/1": {
+  "module": "fastbee-open-api",
+  "java_method": "com.fastbee.data.controller.media.SipDeviceChannelController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:02.326643+08:00"
+ },
  "GET /sip/channel/list": {
   "module": "fastbee-open-api",
   "java_method": "com.fastbee.data.controller.media.SipDeviceChannelController#list",
@@ -6674,9 +6631,9 @@
   "text": null,
   "at": "2026-12-20T23:40:02.318465+08:00"
  },
- "GET /sip/channel/1": {
+ "GET /sip/device/1": {
   "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.media.SipDeviceChannelController#getInfo",
+  "java_method": "com.fastbee.data.controller.media.SipDeviceController#getInfo",
   "stub": true,
   "status": 200,
   "headers": {
@@ -6691,7 +6648,7 @@
    "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:40:02.326643+08:00"
+  "at": "2026-12-20T23:40:02.393137+08:00"
  },
  "GET /sip/device/list": {
   "module": "fastbee-open-api",
@@ -6916,25 +6873,6 @@
   "json": null,
   "text": "",
   "at": "2026-12-20T23:40:02.372245+08:00"
- },
- "GET /sip/device/1": {
-  "module": "fastbee-open-api",
-  "java_method": "com.fastbee.data.controller.media.SipDeviceController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:02.393137+08:00"
  },
  "GET /sip/mediaserver": {
   "module": "fastbee-open-api",
@@ -7194,6 +7132,39 @@
   "text": null,
   "at": "2026-12-20T23:40:12.758478+08:00"
  },
+ "GET /system/config/1": {
+  "module": "fastbee-admin",
+  "java_method": "com.fastbee.web.controller.system.SysConfigController#getInfo",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "操作成功",
+   "code": 200,
+   "data": {
+    "createBy": "admin",
+    "createTime": "2021-12-15 21:36:18",
+    "updateBy": "",
+    "updateTime": null,
+    "remark": "蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow",
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "configId": 1,
+    "configName": "主框架页-默认皮肤样式名称",
+    "configKey": "sys.index.skinName",
+    "configValue": "skin-blue",
+    "configType": "Y"
+   }
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:12.794276+08:00"
+ },
  "GET /system/config/configKey/1": {
   "module": "fastbee-admin",
   "java_method": "com.fastbee.web.controller.system.SysConfigController#getConfigKey",
@@ -7305,9 +7276,9 @@
   "text": null,
   "at": "2026-12-20T23:40:12.781624+08:00"
  },
- "GET /system/config/1": {
+ "GET /system/dept/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysConfigController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysDeptController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -7319,24 +7290,10 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": "admin",
-    "createTime": "2021-12-15 21:36:18",
-    "updateBy": "",
-    "updateTime": null,
-    "remark": "蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow",
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "configId": 1,
-    "configName": "主框架页-默认皮肤样式名称",
-    "configKey": "sys.index.skinName",
-    "configValue": "skin-blue",
-    "configType": "Y"
-   }
+   "code": 200
   },
   "text": null,
-  "at": "2026-12-20T23:40:12.794276+08:00"
+  "at": "2026-12-20T23:40:12.840882+08:00"
  },
  "GET /system/dept/list": {
   "module": "fastbee-admin",
@@ -7800,9 +7757,9 @@
   "text": null,
   "at": "2026-12-20T23:40:12.832505+08:00"
  },
- "GET /system/dept/1": {
+ "GET /system/dict/data/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysDeptController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysDictDataController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -7814,10 +7771,31 @@
   },
   "json": {
    "msg": "操作成功",
-   "code": 200
+   "code": 200,
+   "data": {
+    "createBy": "admin",
+    "createTime": "2021-12-15 21:36:18",
+    "updateBy": null,
+    "updateTime": null,
+    "remark": "性别男",
+    "pageNum": 1,
+    "pageSize": 2147483647,
+    "dictCode": 1,
+    "dictSort": 1,
+    "dictLabel": "man",
+    "dictValue": "0",
+    "dictType": "sys_user_sex",
+    "cssClass": "",
+    "listClass": "",
+    "isDefault": "Y",
+    "status": "0",
+    "dictLabel_zh_CN": null,
+    "dictLabel_en_US": null,
+    "language": null
+   }
   },
   "text": null,
-  "at": "2026-12-20T23:40:12.840882+08:00"
+  "at": "2026-12-20T23:40:12.873169+08:00"
  },
  "GET /system/dict/data/list": {
   "module": "fastbee-admin",
@@ -8071,9 +8049,9 @@
   "text": null,
   "at": "2026-12-20T23:40:12.866185+08:00"
  },
- "GET /system/dict/data/1": {
+ "GET /system/dict/type/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysDictDataController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysDictTypeController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -8091,25 +8069,20 @@
     "createTime": "2021-12-15 21:36:18",
     "updateBy": null,
     "updateTime": null,
-    "remark": "性别男",
+    "remark": "用户性别列表",
     "pageNum": 1,
     "pageSize": 2147483647,
-    "dictCode": 1,
-    "dictSort": 1,
-    "dictLabel": "man",
-    "dictValue": "0",
+    "dictId": 1,
+    "dictName": "User gender",
     "dictType": "sys_user_sex",
-    "cssClass": "",
-    "listClass": "",
-    "isDefault": "Y",
     "status": "0",
-    "dictLabel_zh_CN": null,
-    "dictLabel_en_US": null,
+    "dictName_zh_CN": null,
+    "dictName_en_US": null,
     "language": null
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:12.873169+08:00"
+  "at": "2026-12-20T23:40:12.914185+08:00"
  },
  "GET /system/dict/type/list": {
   "module": "fastbee-admin",
@@ -9050,9 +9023,9 @@
   "text": null,
   "at": "2026-12-20T23:40:12.906854+08:00"
  },
- "GET /system/dict/type/1": {
+ "GET /system/menu/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysDictTypeController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysMenuController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -9066,24 +9039,37 @@
    "msg": "操作成功",
    "code": 200,
    "data": {
-    "createBy": "admin",
+    "createBy": null,
     "createTime": "2021-12-15 21:36:18",
     "updateBy": null,
     "updateTime": null,
-    "remark": "用户性别列表",
+    "remark": null,
     "pageNum": 1,
     "pageSize": 2147483647,
-    "dictId": 1,
-    "dictName": "User gender",
-    "dictType": "sys_user_sex",
+    "menuId": 1,
+    "menuName": "system management",
+    "parentName": null,
+    "parentId": 0,
+    "orderNum": 4,
+    "path": "system",
+    "component": null,
+    "query": "",
+    "routeName": null,
+    "isFrame": "1",
+    "isCache": "0",
+    "menuType": "M",
+    "visible": "0",
     "status": "0",
-    "dictName_zh_CN": null,
-    "dictName_en_US": null,
-    "language": null
+    "perms": "",
+    "icon": "system",
+    "children": [],
+    "language": null,
+    "menuName_zh_CN": null,
+    "menuName_en_US": null
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:12.914185+08:00"
+  "at": "2026-12-20T23:40:13.001764+08:00"
  },
  "GET /system/menu/list": {
   "module": "fastbee-admin",
@@ -15144,9 +15130,9 @@
   "text": null,
   "at": "2026-12-20T23:40:12.991408+08:00"
  },
- "GET /system/menu/1": {
+ "GET /system/notice/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysMenuController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysNoticeController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -15160,37 +15146,22 @@
    "msg": "操作成功",
    "code": 200,
    "data": {
-    "createBy": null,
+    "createBy": "admin",
     "createTime": "2021-12-15 21:36:18",
-    "updateBy": null,
-    "updateTime": null,
-    "remark": null,
+    "updateBy": "admin",
+    "updateTime": "2023-09-26 21:21:30",
+    "remark": "管理员",
     "pageNum": 1,
     "pageSize": 2147483647,
-    "menuId": 1,
-    "menuName": "system management",
-    "parentName": null,
-    "parentId": 0,
-    "orderNum": 4,
-    "path": "system",
-    "component": null,
-    "query": "",
-    "routeName": null,
-    "isFrame": "1",
-    "isCache": "0",
-    "menuType": "M",
-    "visible": "0",
-    "status": "0",
-    "perms": "",
-    "icon": "system",
-    "children": [],
-    "language": null,
-    "menuName_zh_CN": null,
-    "menuName_en_US": null
+    "noticeId": 1,
+    "noticeTitle": "FastBeeV1.2版本发布",
+    "noticeType": "2",
+    "noticeContent": "<p>这是测试内容，新版本功能：</p><ol><li>支持多租户</li><li>支持设备分享</li><li>支持时序数据库</li><li>简单认证和加密认证统一</li></ol>",
+    "status": "0"
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:13.001764+08:00"
+  "at": "2026-12-20T23:40:13.021488+08:00"
  },
  "GET /system/notice/list": {
   "module": "fastbee-admin",
@@ -15242,9 +15213,9 @@
   "text": null,
   "at": "2026-12-20T23:40:13.015228+08:00"
  },
- "GET /system/notice/1": {
+ "GET /system/post/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysNoticeController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysPostController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -15260,20 +15231,21 @@
    "data": {
     "createBy": "admin",
     "createTime": "2021-12-15 21:36:18",
-    "updateBy": "admin",
-    "updateTime": "2023-09-26 21:21:30",
-    "remark": "管理员",
+    "updateBy": null,
+    "updateTime": null,
+    "remark": "",
     "pageNum": 1,
     "pageSize": 2147483647,
-    "noticeId": 1,
-    "noticeTitle": "FastBeeV1.2版本发布",
-    "noticeType": "2",
-    "noticeContent": "<p>这是测试内容，新版本功能：</p><ol><li>支持多租户</li><li>支持设备分享</li><li>支持时序数据库</li><li>简单认证和加密认证统一</li></ol>",
-    "status": "0"
+    "postId": 1,
+    "postCode": "ceo",
+    "postName": "董事长",
+    "postSort": 1,
+    "status": "0",
+    "flag": false
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:13.021488+08:00"
+  "at": "2026-12-20T23:40:13.047331+08:00"
  },
  "GET /system/post/list": {
   "module": "fastbee-admin",
@@ -15438,9 +15410,9 @@
   "text": null,
   "at": "2026-12-20T23:40:13.040628+08:00"
  },
- "GET /system/post/1": {
+ "GET /system/role/1": {
   "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysPostController#getInfo",
+  "java_method": "com.fastbee.web.controller.system.SysRoleController#getInfo",
   "stub": false,
   "status": 200,
   "headers": {
@@ -15454,23 +15426,31 @@
    "msg": "操作成功",
    "code": 200,
    "data": {
-    "createBy": "admin",
+    "createBy": null,
     "createTime": "2021-12-15 21:36:18",
     "updateBy": null,
     "updateTime": null,
-    "remark": "",
+    "remark": "超级管理员",
     "pageNum": 1,
     "pageSize": 2147483647,
-    "postId": 1,
-    "postCode": "ceo",
-    "postName": "董事长",
-    "postSort": 1,
+    "roleId": 1,
+    "roleName": "超级管理员",
+    "roleKey": "admin",
+    "roleSort": 1,
+    "dataScope": "1",
+    "menuCheckStrictly": true,
+    "deptCheckStrictly": true,
     "status": "0",
-    "flag": false
+    "delFlag": "0",
+    "flag": false,
+    "menuIds": null,
+    "deptIds": null,
+    "permissions": null,
+    "admin": true
    }
   },
   "text": null,
-  "at": "2026-12-20T23:40:13.047331+08:00"
+  "at": "2026-12-20T23:40:13.114891+08:00"
  },
  "GET /system/role/authUser/allocatedList": {
   "module": "fastbee-admin",
@@ -15854,48 +15834,6 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:13.109407+08:00"
- },
- "GET /system/role/1": {
-  "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.system.SysRoleController#getInfo",
-  "stub": false,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": "操作成功",
-   "code": 200,
-   "data": {
-    "createBy": null,
-    "createTime": "2021-12-15 21:36:18",
-    "updateBy": null,
-    "updateTime": null,
-    "remark": "超级管理员",
-    "pageNum": 1,
-    "pageSize": 2147483647,
-    "roleId": 1,
-    "roleName": "超级管理员",
-    "roleKey": "admin",
-    "roleSort": 1,
-    "dataScope": "1",
-    "menuCheckStrictly": true,
-    "deptCheckStrictly": true,
-    "status": "0",
-    "delFlag": "0",
-    "flag": false,
-    "menuIds": null,
-    "deptIds": null,
-    "permissions": null,
-    "admin": true
-   }
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:13.114891+08:00"
  },
  "GET /system/user/": {
   "module": "fastbee-admin",
@@ -16939,7 +16877,7 @@
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.InterceptorController#testInterceptor",
   "stub": false,
-  "status": 404,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16948,13 +16886,36 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T23:40:13.231+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/test-interceptor"
+   "msg": "Required request parameter 'username' for method parameter type String is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T23:40:13.232417+08:00"
+  "at": "2026-12-27T12:42:49.075378+08:00"
+ },
+ "GET /test/user/1": {
+  "module": "fastbee-admin",
+  "java_method": "com.fastbee.web.controller.tool.TestController#getUser",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "code": 200,
+   "msg": "操作成功",
+   "data": {
+    "userId": 1,
+    "username": "admin",
+    "password": "admin123",
+    "mobile": "15888888888"
+   }
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:13.239665+08:00"
  },
  "GET /test/user/list": {
   "module": "fastbee-admin",
@@ -16989,31 +16950,6 @@
   "text": null,
   "at": "2026-12-20T23:40:13.236670+08:00"
  },
- "GET /test/user/1": {
-  "module": "fastbee-admin",
-  "java_method": "com.fastbee.web.controller.tool.TestController#getUser",
-  "stub": false,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "code": 200,
-   "msg": "操作成功",
-   "data": {
-    "userId": 1,
-    "username": "admin",
-    "password": "admin123",
-    "mobile": "15888888888"
-   }
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:13.239665+08:00"
- },
  "GET /test2/add": {
   "module": "fastbee-admin",
   "java_method": "com.fastbee.web.controller.tool.TestController2#add",
@@ -17028,6 +16964,25 @@
   "json": null,
   "text": "",
   "at": "2026-12-20T23:40:13.254459+08:00"
+ },
+ "GET /tool/gen/1": {
+  "module": "fastbee-plugs/fastbee-generator",
+  "java_method": "com.fastbee.generator.controller.GenController#getInfo",
+  "stub": true,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": null,
+   "code": 500
+  },
+  "text": null,
+  "at": "2026-12-20T23:40:13.489675+08:00"
  },
  "GET /tool/gen/batchGenCode": {
   "module": "fastbee-plugs/fastbee-generator",
@@ -17582,25 +17537,6 @@
   },
   "text": null,
   "at": "2026-12-20T23:40:13.483267+08:00"
- },
- "GET /tool/gen/1": {
-  "module": "fastbee-plugs/fastbee-generator",
-  "java_method": "com.fastbee.generator.controller.GenController#getInfo",
-  "stub": true,
-  "status": 200,
-  "headers": {
-   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
-   "x-content-type-options": "nosniff",
-   "x-xss-protection": "1; mode=block",
-   "x-frame-options": "SAMEORIGIN",
-   "content-type": "application/json"
-  },
-  "json": {
-   "msg": null,
-   "code": 500
-  },
-  "text": null,
-  "at": "2026-12-20T23:40:13.489675+08:00"
  },
  "GET /tool/swagger": {
   "module": "fastbee-admin",

@@ -26,17 +26,21 @@ def test_the_inventory_counts_427_java_endpoints_plus_16_python_only():
     assert sum(1 for e in ENDPOINTS if e.module == "fastbee-port/python-only") == 16
 
 
-def test_the_30_endpoints_of_fastbee_http_are_not_deployed():
-    """The module is source in the repository and not in the shipped jar: behind a token the
-    oracle answers 404, so the candidate routes none of them."""
-    undeployed = [endpoint for endpoint in ENDPOINTS if not endpoint.deployed]
-    assert len(undeployed) == 30
-    assert {endpoint.module for endpoint in undeployed} == {"fastbee-plugs/fastbee-http"}
+def test_the_30_endpoints_of_fastbee_http_are_deployed():
+    """The Forest sample plugin joined the deployment on 2026-12-27 (39596846 wired its jar into
+    fastbee-admin, whose BOOT-INF/lib had never carried it): the oracle answers its 30 routes for
+    real, so every inventory endpoint is deployed and the candidate routes them all."""
+    assert not [endpoint for endpoint in ENDPOINTS if not endpoint.deployed]
+    http = [endpoint for endpoint in ENDPOINTS if endpoint.module == "fastbee-plugs/fastbee-http"]
+    assert len(http) == 30
     router, _ = registry.build(ENDPOINTS)
-    for endpoint in undeployed:
+    for endpoint in http:
         for path in endpoint.paths:
-            with pytest.raises(NotFound):
-                router.resolve((endpoint.methods or ("GET",))[0], probe(path))
+            for method in endpoint.methods or ("GET",):
+                try:
+                    router.resolve(method, probe(path))
+                except NotFound:
+                    pytest.fail(f"{method} {path} is not routed")
 
 
 @pytest.mark.parametrize("endpoint", [e for e in ENDPOINTS if e.deployed], ids=lambda endpoint: endpoint.key)

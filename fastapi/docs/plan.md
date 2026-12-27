@@ -10,10 +10,10 @@
 
 | # | 完成标准 | 检验命令 |
 |---|---|---|
-| 1 | 397 个已部署接口的路由存在，安全边界相同 | `uv run python tools/conformance.py compare --layer anonymous --target http://localhost:8090 --db fastbee_candidate --redis-db 1`，输出 `DIFF=0` |
-| 2 | 193 个 GET 接口的响应与 Java 逐字节一致，含键顺序 | 同上，`--layer authed` |
+| 1 | 427 个清单接口的路由存在，安全边界相同 | `uv run python tools/conformance.py compare --layer anonymous --target http://localhost:8090 --db fastbee_candidate --redis-db 1`，输出 `DIFF=0` |
+| 2 | 全部 GET 接口的响应与 Java 逐字节一致，含键顺序（`/async/test` 除外：20000×200 自压测，照抄实现但不带令牌发送） | 同上，`--layer authed` |
 | 3 | HTTP 层行为一致：尾斜杠、未知路径、错误方法、HEAD、OPTIONS、CORS、错误输入 | 同上，`--layer edge` |
-| 4 | 204 个写接口的响应一致，调用后的数据库逐行一致 | 同上，`--layer write` |
+| 4 | 216 个写接口的响应一致，调用后的数据库逐行一致 | 同上，`--layer write` |
 | 5 | 设备通过 MQTT 接入、上报、下发，两边的应答、下发的报文、留下的数据库行和 Redis 键一致 | `uv run python tools/broker_journey.py`（接入、订阅、发布、下发报文、属性上报落库，69 步已一致） |
 | 6 | 种子里的定时任务按计划触发，`sys_job_log` 两边一致 | `uv run python tools/job_journey.py`（已建成：17 步一致） |
 | 7 | 设备上报和下发经过规则脚本后的主题、载荷、物模型值和设备日志两边一致 | `uv run python tools/script_journey.py`（已建成：18 步一致） |
@@ -21,13 +21,15 @@
 | 9 | 前端指向复刻版后，登录、首页、设备、产品、场景页面可用 | 浏览器脚本走一遍，无失败的请求 |
 | 10 | 测试和静态检查通过 | `uv run pytest -q` 和 `bash tools/lint.sh` |
 
-清单里有 427 个接口，其中 30 个属于 `fastbee-plugs/fastbee-http`。运行包的 `BOOT-INF/lib` 里没有这个模块的 jar，对照实例上这些路由不存在。它们保留在清单里，不计入上面的数字。
+清单里有 427 个接口，全部已部署：`fastbee-plugs/fastbee-http` 的 30 个于 2026-12-27 随上游激活（提交 39596846）进入运行包——此前该模块的 jar 不在 `BOOT-INF/lib`、对照实例一律 404，按 H1 拍板排除在比对数字之外。
 
 ## 现状
 
-框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册并移植，没有桩（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3、MQTT 客户端管理 2，I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4），I4 应用端 32（语言 6、偏好 6、三方平台 6、三方登录 7、微信 7），I5 工具 12（注册、用户选择列表、MQTT 认证与回调、上传下载、SDK 生成、话题与编解码；登出属于安全链路，不在清单里），30 个未部署。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，36 个导出接口共用它。
+框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册并移植，没有桩（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3、MQTT 客户端管理 2，I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4），I4 应用端 32（语言 6、偏好 6、三方平台 6、三方登录 7、微信 7），I5 工具 12（注册、用户选择列表、MQTT 认证与回调、上传下载、SDK 生成、话题与编解码；登出属于安全链路，不在清单里），H1 的 HTTP 插件 30 个（Forest 示例；2026-12-27 上游激活后移植比对，见下）。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，36 个导出接口共用它。
 
 2026-12-26 浏览器级总验收通过：397 个已部署接口的 handler 全部在位（UNPORTED=0），33 个前端路由走查 31 个全绿（两个后端控制台页一是 Druid，已按拍板用等价页面替代，一是 springfox，属已记录偏差），关键 CRUD 闭环，定时任务与 MQTT 冒烟正常。四层全量回归与全部旅程的最后一次 0 差异记录在 R4 验收（2026-12-25）；此后的修复（Druid 等价页、OCR 评审修复、retained 推送修复）各自带单元测试并通过全量 pytest。走查报告在 `.run/notes/total-acceptance.md`（不属于版本库）。
+
+2026-12-27：fastbee-http 30 个接口随上游激活（39596846）纳入复刻。上游实测暴露该模块从未被接进运行时（根 pom 连 dependencyManagement 都没有它），补齐后 oracle 真实应答，行为矩阵成为移植规格：amap 三端点真外呼（时间戳易变→shape 模式）、gitee/12306 走占位符缺失的定长 500 串、上传族按 HashMap 桶序落盘、下载族把报文体写进实例 cwd 的 `D:\TestDownload\...` 字面反斜杠名、多个端点按 Java 硬编码自调用 localhost:8080 无凭证吃 401。Python 侧 Forest 等价层 + 五个 controller + FileService 共 416 行，探针 29/29 逐行一致（amap timestamp 除外）；四层比对在隔离候选（8092）全绿：匿名 393+9、带令牌 184+8、边界 125、写 874+10+7。`/async/test`（20000×200 自压测，约小时级）忠实实现但不带令牌发送（conformance 的 UNSENT_AUTHED）。
 
 ## 工作单元
 
@@ -47,10 +49,10 @@
 | I5 | 工具：注册、用户选择列表、解码、NTP、MQTT 认证与回调、上传下载、SDK 生成、话题（已完成） | 12 | 6 | 218–229 | `ToolController` |
 | I6 | 视频：SIP 设备与通道、SIP 配置、流媒体、播放器、云台、ZLM 回调（已完成 HTTP 层；SIP 信令留到 P4） | 49 | 34 | 266–427 | `SipDeviceController`、`SipDeviceChannelController`、`SipConfigController`、`MediaServerController`、`PlayerController`、`PtzController`、`ZmlHookController` |
 | G1 | 代码生成（已完成） | 13 | 3 | 391–403 | `GenController` |
-| H1 | HTTP 插件：Forest 示例、异步、上传、下载、拦截器 | 30 | 12 | 002–407 | `ForestExampleController`、`TestAsyncController`、`TestUploadController`、`TestDownloadController`、`InterceptorController` |
+| H1 | HTTP 插件：Forest 示例、异步、上传、下载、拦截器（已完成；2026-12-27 上游激活 39596846 后移植比对） | 30 | 12 | 002–407 | `ForestExampleController`、`TestAsyncController`、`TestUploadController`、`TestDownloadController`、`InterceptorController` |
 | Q1 | 定时任务与任务日志（已完成） | 13 | 9 | 238–250 | `SysJobController`、`SysJobLogController` |
 
-合计 427 个接口，其中 193 个 GET、234 个写接口。单元表由 `docs/inventory/endpoints.json` 生成。改动清单后，按控制器重新计数。H1 的 30 个接口未部署，不移植也不比对。
+合计 427 个接口，其中 193 个 GET、234 个写接口。单元表由 `docs/inventory/endpoints.json` 生成。改动清单后，按控制器重新计数。H1 的 30 个接口自 2026-12-27 起随上游激活纳入移植与比对（`/async/test` 只匿名发送，带令牌层除外）。
 
 ## 每个单元的交付和验收
 

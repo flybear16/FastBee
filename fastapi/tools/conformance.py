@@ -304,6 +304,12 @@ def probe_path(endpoint: dict) -> str:
     return re.sub(r"\{[^}]+\}", "1", endpoint["paths"][0])
 
 
+# fastbee-http's stress endpoint: a faithful call runs 20000 batches x 100 loopback requests
+# and takes the better part of an hour.  The port implements it as written, but no layer may
+# send it authenticated; its anonymous 401 is compared like any other route's.
+UNSENT_AUTHED = frozenset({"GET /async/test"})
+
+
 def layer_requests(layer: str, endpoints: list[dict]) -> list[tuple[dict, str, str]]:
     """(endpoint, method, path) for every inventory request a layer sends."""
     out, skipped = [], []
@@ -312,7 +318,10 @@ def layer_requests(layer: str, endpoints: list[dict]) -> list[tuple[dict, str, s
         methods = ep["http_methods"] or ["GET"]
         if layer == "authed":
             if "GET" in methods:
-                out.append((ep, "GET", path))
+                if f"GET {path}" in UNSENT_AUTHED:
+                    print(f"skip slow authed: GET {path}")
+                else:
+                    out.append((ep, "GET", path))
             continue
         public = any(path == p or (p != "/" and path.startswith(p)) for p in PUBLIC_PREFIXES)
         for method in methods:
@@ -1020,12 +1029,13 @@ def header_diff(base: dict, cand: dict, anchor: datetime | None = None) -> str |
 
 
 def item_key(layer: str, item) -> str:
-    """The baseline key of one pending request."""
+    """The baseline key of one pending request, plus the java method a filter may name (the
+    --filter help promises both; the key alone cannot select one controller's routes)."""
     if layer == "write":
-        _, method, path, case = item
-        return f"{method} {path} [{case.get('name', 'default')}]"
-    _, method, path, extra = item[:4]
-    return request_key(method, path, extra)
+        ep, method, path, case = item
+        return f"{method} {path} [{case.get('name', 'default')}] {ep.get('java_method', '')}"
+    ep, method, path, extra = item[:4]
+    return f"{request_key(method, path, extra)} {ep.get('java_method', '')}"
 
 
 def run_layer(args, layer: str) -> dict:
@@ -1123,6 +1133,10 @@ def cmd_compare(args) -> int:
         mode = modes.get(key) or modes.get(key.rsplit(" [", 1)[0]) or "exact"
         anchor = datetime.fromisoformat(base["at"]) if base.get("at") else None
         if mode == "skip":
+            verdicts["SKIP"] += 1
+            continue
+        if args.layer == "authed" and key in UNSENT_AUTHED:
+            # never sent authenticated: no candidate answer exists; the other layers send it
             verdicts["SKIP"] += 1
             continue
         cand = results.get(key)

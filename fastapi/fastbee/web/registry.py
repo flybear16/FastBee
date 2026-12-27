@@ -17,9 +17,10 @@ from fastbee.settings import RESOURCES
 from fastbee.web.router import Router
 
 INVENTORY = RESOURCES / "endpoints.json"
-# Source in the repository that the backend does not ship: the module's jar is not in
-# fastbee-admin's BOOT-INF/lib, and the oracle answers its paths with a 404 behind a token.
-UNDEPLOYED_MODULES = frozenset({"fastbee-plugs/fastbee-http"})
+# Modules the backend did not ship when they were ported.  fastbee-plugs/fastbee-http (the Forest
+# sample plugin) joined the deployment with commit 39596846: its jar ships in fastbee-admin's
+# BOOT-INF/lib now and the oracle answers its 30 paths for real, so the set is empty.
+UNDEPLOYED_MODULES = frozenset()
 
 
 @dataclass(frozen=True)

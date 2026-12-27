@@ -5885,5 +5885,102 @@
  ],
  "GET /bashBoard/metrics": [
   {}
+ ],
+ "POST /upload": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "txt",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /upload2": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "txt-user",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   },
+   "form": {
+    "username": "forest"
+   }
+  },
+  {
+   "name": "no-username",
+   "files": {
+    "file": "tests/fixtures/upload/note.txt"
+   }
+  },
+  {
+   "name": "no-file-user",
+   "form": {
+    "username": "forest"
+   }
+  }
+ ],
+ "POST /upload-array": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "one",
+   "files_list": {
+    "files": [
+     "tests/fixtures/upload/note.txt"
+    ]
+   }
+  },
+  {
+   "name": "two",
+   "files_list": {
+    "files": [
+     "tests/fixtures/upload/note.txt",
+     "tests/fixtures/upload/avatar.png"
+    ]
+   }
+  }
+ ],
+ "POST /do-upload-multipart-file": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "txt",
+   "files": {
+    "multipartFile": "tests/fixtures/upload/note.txt"
+   }
+  }
+ ],
+ "POST /do-upload-multipart-file-list": [
+  {
+   "name": "no-file"
+  },
+  {
+   "name": "two",
+   "files_list": {
+    "multipartFile1": [
+     "tests/fixtures/upload/note.txt"
+    ],
+    "multipartFile2": [
+     "tests/fixtures/upload/avatar.png"
+    ]
+   }
+  }
+ ],
+ "POST /receive-interceptor": [
+  {
+   "name": "no-username"
+  },
+  {
+   "name": "forest",
+   "form": {
+    "username": "forest"
+   }
+  }
  ]
 }

@@ -53,3 +53,9 @@ GET /iot/alertRule/{alertRuleId}: skip
 POST /iot/alertRule: skip
 PUT /iot/alertRule: skip
 DELETE /iot/alertRule/{alertRuleIds}: skip
+
+# The regeo answers are fetched live from ditu.amap.com at request time; the service stamps its
+# own processing timestamp into the body, which differs between the two backends' calls.
+GET /amap/location: shape
+GET /amap/location2: shape
+GET /amap/location3: shape

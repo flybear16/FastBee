@@ -16874,7 +16874,8 @@
  "POST /do-upload-bytes [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadBytes",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16883,20 +16884,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:40.032+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-bytes"
+   "msg": "class path resource [test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:40.032952+08:00",
+  "at": "2026-12-27T12:42:51.937017+08:00",
   "db": [],
   "redis": []
  },
  "POST /do-upload-file [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadFile",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16905,20 +16905,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:42.571+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-file"
+   "msg": "class path resource [test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:42.572676+08:00",
+  "at": "2026-12-27T12:42:55.405300+08:00",
   "db": [],
   "redis": []
  },
  "POST /do-upload-file-path [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadFilePath",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16927,20 +16926,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:45.114+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-file-path"
+   "msg": "class path resource [test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:45.115083+08:00",
+  "at": "2026-12-27T12:42:58.841165+08:00",
   "db": [],
   "redis": []
  },
  "POST /do-upload-input-stream [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadInputStream",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16949,20 +16947,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:47.544+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-input-stream"
+   "msg": "class path resource [test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:47.545774+08:00",
+  "at": "2026-12-27T12:43:02.086223+08:00",
   "db": [],
   "redis": []
  },
- "POST /do-upload-multipart-file [default]": {
+ "POST /do-upload-multipart-file [no-file]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadMultipartFile",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16971,20 +16968,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:49.817+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-multipart-file"
+   "msg": null,
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:49.818372+08:00",
+  "at": "2026-12-27T12:43:05.331066+08:00",
   "db": [],
   "redis": []
  },
- "POST /do-upload-multipart-file-list [default]": {
+ "POST /do-upload-multipart-file [txt]": {
   "module": "fastbee-plugs/fastbee-http",
-  "java_method": "com.fastbee.http.controller.TestUploadController#doUploadMultipartFileList",
-  "status": 404,
+  "java_method": "com.fastbee.http.controller.TestUploadController#doUploadMultipartFile",
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -16993,20 +16989,53 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:52.184+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-multipart-file-list"
+   "msg": "请求访问：/upload，认证失败，无法访问系统资源",
+   "code": 401
   },
   "text": null,
-  "at": "2026-12-20T17:40:52.184905+08:00",
+  "at": "2026-12-27T12:43:08.661861+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /do-upload-multipart-file-list [no-file]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#doUploadMultipartFileList",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN"
+  },
+  "json": null,
+  "text": "",
+  "at": "2026-12-27T12:43:12.026274+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /do-upload-multipart-file-list [two]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#doUploadMultipartFileList",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN"
+  },
+  "json": null,
+  "text": "",
+  "at": "2026-12-27T12:43:15.403612+08:00",
   "db": [],
   "redis": []
  },
  "POST /do-upload-path-list [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadPathList",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -17015,20 +17044,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:54.503+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-path-list"
+   "msg": "class path resource [static/images/test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:54.503652+08:00",
+  "at": "2026-12-27T12:43:18.704421+08:00",
   "db": [],
   "redis": []
  },
  "POST /do-upload-resource [default]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#doUploadResource",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -17037,13 +17065,11 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:40:57.275+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/do-upload-resource"
+   "msg": "java.io.FileNotFoundException: class path resource [test-img.jpg] cannot be resolved to URL because it does not exist",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:40:57.275955+08:00",
+  "at": "2026-12-27T12:43:22.009364+08:00",
   "db": [],
   "redis": []
  },
@@ -174912,10 +174938,29 @@
   ],
   "redis": []
  },
- "POST /receive-interceptor [default]": {
+ "POST /receive-interceptor [forest]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.InterceptorController#receiveInterceptor",
-  "status": 404,
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "text/plain;charset=UTF-8"
+  },
+  "json": null,
+  "text": "ok",
+  "at": "2026-12-27T12:43:28.657446+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /receive-interceptor [no-username]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.InterceptorController#receiveInterceptor",
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -174924,13 +174969,11 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:46:19.309+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/receive-interceptor"
+   "msg": "Required request parameter 'username' for method parameter type String is not present",
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:46:19.309990+08:00",
+  "at": "2026-12-27T12:43:25.419626+08:00",
   "db": [],
   "redis": []
  },
@@ -358104,10 +358147,11 @@
   ],
   "redis": []
  },
- "POST /upload [default]": {
+ "POST /upload [no-file]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#upload",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -358116,20 +358160,41 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:50:24.907+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/upload"
+   "msg": null,
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:50:24.908411+08:00",
+  "at": "2026-12-27T12:43:32.074068+08:00",
   "db": [],
   "redis": []
  },
- "POST /upload-array [default]": {
+ "POST /upload [txt]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#upload",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "flag": "success",
+   "webUrl": "upload/note.txt",
+   "message": "文件上传成功"
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:35.604368+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload-array [no-file]": {
   "module": "fastbee-plugs/fastbee-http",
   "java_method": "com.fastbee.http.controller.TestUploadController#uploadList",
-  "status": 404,
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -358138,20 +358203,19 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:50:27.281+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/upload-array"
+   "msg": null,
+   "code": 500
   },
   "text": null,
-  "at": "2026-12-20T17:50:27.282719+08:00",
+  "at": "2026-12-27T12:43:38.860521+08:00",
   "db": [],
   "redis": []
  },
- "POST /upload2 [default]": {
+ "POST /upload-array [one]": {
   "module": "fastbee-plugs/fastbee-http",
-  "java_method": "com.fastbee.http.controller.TestUploadController#upload2",
-  "status": 404,
+  "java_method": "com.fastbee.http.controller.TestUploadController#uploadList",
+  "stub": false,
+  "status": 200,
   "headers": {
    "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
    "x-content-type-options": "nosniff",
@@ -358160,13 +358224,123 @@
    "content-type": "application/json"
   },
   "json": {
-   "timestamp": "2026-12-20T17:50:29.599+08:00",
-   "status": 404,
-   "error": "Not Found",
-   "path": "/upload2"
+   "files": {
+    "flag": "success",
+    "webUrl": "upload/note.txt",
+    "message": "文件上传成功"
+   }
   },
   "text": null,
-  "at": "2026-12-20T17:50:29.600620+08:00",
+  "at": "2026-12-27T12:43:42.394031+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload-array [two]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#uploadList",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "files": {
+    "flag": "success",
+    "webUrl": "upload/avatar.png",
+    "message": "文件上传成功"
+   }
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:46.056945+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload2 [no-file-user]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#upload2",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": null,
+   "code": 500
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:59.444520+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload2 [no-file]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#upload2",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "Required request parameter 'username' for method parameter type String is not present",
+   "code": 500
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:49.468205+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload2 [no-username]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#upload2",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "msg": "Required request parameter 'username' for method parameter type String is not present",
+   "code": 500
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:55.899422+08:00",
+  "db": [],
+  "redis": []
+ },
+ "POST /upload2 [txt-user]": {
+  "module": "fastbee-plugs/fastbee-http",
+  "java_method": "com.fastbee.http.controller.TestUploadController#upload2",
+  "stub": false,
+  "status": 200,
+  "headers": {
+   "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+   "x-content-type-options": "nosniff",
+   "x-xss-protection": "1; mode=block",
+   "x-frame-options": "SAMEORIGIN",
+   "content-type": "application/json"
+  },
+  "json": {
+   "flag": "success",
+   "webUrl": "upload/note.txt",
+   "message": "文件上传成功"
+  },
+  "text": null,
+  "at": "2026-12-27T12:43:52.620734+08:00",
   "db": [],
   "redis": []
  },
