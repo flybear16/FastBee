@@ -369,6 +369,12 @@
                 <artifactId>fastbee-generator</artifactId>
                 <version>${fastbee.version}</version>
             </dependency>
+            <!--HTTP客户端(Forest)模块-->
+            <dependency>
+                <groupId>com.fastbee</groupId>
+                <artifactId>fastbee-http</artifactId>
+                <version>${fastbee.version}</version>
+            </dependency>
 
             <!--基于netty的MqttBroker-->
             <dependency>

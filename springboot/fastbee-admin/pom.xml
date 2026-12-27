@@ -67,6 +67,12 @@
             <artifactId>fastbee-generator</artifactId>
         </dependency>
 
+        <!-- HTTP客户端(Forest)-->
+        <dependency>
+            <groupId>com.fastbee</groupId>
+            <artifactId>fastbee-http</artifactId>
+        </dependency>
+
         <!-- controller API模块-->
         <dependency>
             <groupId>com.fastbee</groupId>
