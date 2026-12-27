@@ -27,6 +27,8 @@
 
 框架层已完成：请求管线、Jackson 读写、MyBatis 引擎、JDBC 取值、fastjson2（读入标量字段与无类型树都经 jar 核验）、富文本净化器、四层比对台（匿名、带令牌的 GET、HTTP 边界行为、写接口）。427 个接口都已注册并移植，没有桩（P0.6 登录链路 4 个，P0.8 通知公告 5 个，S2 字典、参数、翻译 25 个，S1 部门 6 个、岗位 7 个、菜单管理 7 个、角色 15 个、用户 14 个、个人中心 4 个，S3 登录日志 5 个、操作日志 4 个、在线用户 2 个、缓存 7 个、服务器 1 个，S4 通用上传下载 4 个、注册 1 个、接口文档页 1 个、测试接口 6 个，I1 产品 14、物模型 14、物模型模板 12、协议 6、分类 5、授权 4、客户端 4，I2 设备 20、设备用户 8、分组 8、设备日志 3、定时任务 8、运行时 4、用户社交 3、MQTT 客户端管理 2，I3 新闻 8、新闻分类 7、事件日志 6、功能日志 6、脚本 8、场景联动 7、数据中心 2、仪表盘 2，Q1 定时任务 8、调度日志 5，G1 代码生成 13，I6 视频 49（36 个 `/sip` 接口与 13 个 ZLM 回调；SIP 信令与 UDP 监听留到 P4），I4 应用端 32（语言 6、偏好 6、三方平台 6、三方登录 7、微信 7），I5 工具 12（注册、用户选择列表、MQTT 认证与回调、上传下载、SDK 生成、话题与编解码；登出属于安全链路，不在清单里），30 个未部署。Quartz 的 CronExpression 与调度器键值（`fastbee/quartz.py`）经 CronOracle 对 jar 核验；SimpleDateFormat.parse 经 DateFormatOracle 核验。`/profile/**` 的静态文件由 `fastbee/web/resources.py` 按 Spring MVC 的 `ResourceHttpRequestHandler` 回答（媒体类型、条件请求、字节范围）。Excel 的导出和导入（`ExcelUtil`）已经移植，36 个导出接口共用它。
 
+2026-12-26 浏览器级总验收通过：397 个已部署接口的 handler 全部在位（UNPORTED=0），33 个前端路由走查 31 个全绿（两个后端控制台页一是 Druid，已按拍板用等价页面替代，一是 springfox，属已记录偏差），关键 CRUD 闭环，定时任务与 MQTT 冒烟正常。四层全量回归与全部旅程的最后一次 0 差异记录在 R4 验收（2026-12-25）；此后的修复（Druid 等价页、OCR 评审修复、retained 推送修复）各自带单元测试并通过全量 pytest。走查报告在 `.run/notes/total-acceptance.md`（不属于版本库）。
+
 ## 工作单元
 
 每个单元对应一组 Java 控制器，连同控制器用到的服务、Mapper 接口和 Mapper XML。“写接口”一列是不含 GET 的接口数。编号是该单元接口在清单里的序号范围。
@@ -90,9 +92,9 @@ uv run pytest -q && bash tools/lint.sh
 | I1（已完成）→ I2（已完成）→ I3（已完成）→ I6（已完成）→ I4（已完成）→ I5（已完成） | 物联网模块 | I1 的产品、物模型、协议是 I2 设备和 I3 场景的前置。I6 的 HTTP 层在 SIP 决策后先行：它对 SIP 栈的依赖收在一个接缝上 |
 | Q1（已完成）→ G1（已完成）→ H1 | 插件模块 | 独立于业务，可以随时插入。H1 未部署，不做 |
 | P4 | 运行时，分四个单元 R1 内嵌 MQTT broker、R2 平台发布与上行处理、R3 定时触发与 Python 脚本、R4 SIP 信令（设计见下文） | HTTP 接口全部移植后，剩下的都是不经过 HTTP 的行为；R1 是 R2 和 `/iot/mqtt/clients` 内容的前提 |
-| P5 | 未决项：生成的模块装载进运行中的复刻版（注册表由接口清单驱动，生成的控制器要登记并重启）、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、导出接口的 Accept 协商、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（有会话时是 522 KB 与 473 KB 的 OpenAPI 文档，`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar）。Collator（中文按拼音排序）已从 JDK 规则表生成数据落地（`fastbee/web/collation.py`，经 `tests/oracle/CollationOracle.java` 核验） | 都有记录在案的偏差，不挡接口移植；Swagger 页面前端不调用 |
+| P5（已完成） | Collator（中文按拼音排序）从 JDK 规则表生成数据落地（`fastbee/web/collation.py`，经 `tests/oracle/CollationOracle.java` 核验）；导出接口的 Accept 协商两边实测相同，不算偏差；其余小项保留为已记录偏差：生成模块装载（生成的控制器登记进接口清单并重启后即可服务）、XML 请求体、MyBatis-Plus 语句的异常文本、`.xls` 导入、springfox 的 Swagger 页面与 `/v2|v3/api-docs`（`/swagger-ui/**`、`/webjars/**`、`/swagger-resources` 来自 springfox 的 jar），见 architecture.md 的 Known deviations | 小项全部有结论，或落地或记录在案；Swagger 页面前端不调用 |
 
-HTTP 接口的各单元（S1 到 S4、I1 到 I6、Q1、G1）已完成并提交在分支 `fastapi-port`（不推送，master 未动），之后每个运行时单元各提交一次。
+HTTP 接口的各单元（S1 到 S4、I1 到 I6、Q1、G1）已完成并提交在分支 `fastapi-port`（master 未动），之后每个运行时单元各提交一次。2026-12-25 起分支推送到 fork `flybear16/FastBee`（origin `beecue/FastBee` 对登录账号无写权限，推送走 `fork` remote）。
 
 ## 运行时（P4）的设计
 
@@ -153,6 +155,10 @@ R3b 落地（2026-12-25）：验证、新增、修改脚本都按 Python 编译�
 - H1 HTTP 插件 30 个接口不移植不比对（Java 未部署）。
 - Swagger 页面不自移植 springfox：暴露 FastAPI 自带的 OpenAPI 页面（/docs、/openapi.json），接口目录来自移植清单。
 - P5 小项由执行方判断：XML 请求体、.xls 导入、导出 Accept 协商保持已记录偏差；Groovy 语法拒绝文本随 Python 脚本决策作废。getPoints 的计数 SQL 已在 G1 验收时关闭（jsqlparser 重印表达式列表的逗号后补空格，带令牌层 0 差异）。
+
+更新（2026-12-25）：导出 Accept 协商实测两边相同（旧记录的 400 不再复现），不算偏差。分支 `fastapi-port` 开始推送，remote 是 fork `flybear16/FastBee`（origin 对登录账号无写权限）。
+
+已拍板（2026-12-26）：总验收新发现的 Druid 控制台 UI（`/druid/**`）不按 Java 原页移植，用等价页面替代（`fastbee/db/druid_console.py`）。
 
 ## 审计
 
