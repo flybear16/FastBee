@@ -81,11 +81,11 @@ Seed credentials: `admin` / `Admin@12345` (the seed's own password; `admin123` t
 
 ## Drive
 
-**HTTP**: any HTTP client with `Authorization: Bearer <token>`. Route truth is `docs/inventory/endpoints.json` (427 entries: method, path, params, security). Do not invent routes; grep the inventory. **Proxy**: this host exports `HTTP_PROXY`/`ALL_PROXY=socks5h://127.0.0.1:10808` — curl honors `no_proxy` for localhost, but Python httpx dies at construction (`socksio` not installed); pass `trust_env=False` to every `httpx.Client(...)`.
+**HTTP**: any HTTP client with `Authorization: Bearer <token>`. Route truth is `docs/inventory/endpoints.json` — 443 entries: 427 Java-parity routes (all deployed, including the 30 fastbee-http ones since its activation) plus 16 python-only (`module: fastbee-port/python-only`). Do not invent routes; grep the inventory. **Proxy**: this host exports `HTTP_PROXY`/`ALL_PROXY=socks5h://127.0.0.1:10808` — curl honors `no_proxy` for localhost, but Python httpx dies at construction (`socksio` not installed); pass `trust_env=False` to every `httpx.Client(...)`.
 
 **MQTT** (paho-mqtt, plain TCP): the recipe below is lifted from `tools/broker_journey.py` — read it for edge cases. Device auth: pick a product with `status=2` (published) and `vertificate_method` set from `iot_product`; its device's `serial_number` from `iot_device`; clientId `S&{sn}&{product_id}&1` (simple auth) or `E&{sn}&{product_id}&1` with an AES-encrypted `password&expiryMs` using the product's `mqtt_secret` (encrypted auth); username = product's `mqtt_account`, password = product's `mqtt_password`. Base topic `/{product_id}/{sn}`; uplink `POST {base}/property/post` with payload `[{"id":"temperature","value":"30.5"},{"id":"humidity","value":"60"}]` (array of `{id, value}`, id = things-model identifier); downlink: subscribe `{base}/function/get`. Platform clients: `fastbee-server` / `FASTBEE_MQTT_SERVER_PASSWORD` (from `tools/harness_tokens.env`) and web clients username `web` with a login JWT as password.
 
-**Database**: everything runs inside the MySQL container — `uv run tools/dbkit.py diff --a db1 --b db2` for row-level diffs, or `docker exec fastbee-mysql mysql -uroot -pfastbee <db> -e "<sql>"` for one-off reads. **Redis**: `docker exec fastbee-redis redis-cli -n <index> ...` or a Python client on port 6380.
+**Database**: everything runs inside the MySQL container — `uv run tools/dbkit.py diff --a db1 --b db2` for row-level diffs, or `docker exec fastbee-mysql mysql -uroot -pfastbee <db> -e "<sql>"` for one-off reads. Don't guess column names — `DESCRIBE <table>` first (a drive once died on an invented `topic` column in `iot_event_log`). **Redis**: `docker exec fastbee-redis redis-cli -n <index> ...` or a Python client on port 6380.
 
 **Exhaustive comparison harnesses exist** (`tools/conformance.py` layers anonymous/authed/edge/write, plus the journeys `broker/app/tool/sip/script/job/gen_journey.py`) — use them when the task is parity with the Java oracle. They restore both databases, need both instances fresh, and the dual-side journeys refuse to run otherwise; for verifying one change on one instance, drive directly instead.
 
@@ -104,7 +104,7 @@ n=0; while kill -0 "$p" 2>/dev/null && [ $n -lt 15 ]; do sleep 1; n=$((n+1)); do
 kill -0 "$p" 2>/dev/null && kill -9 "$p"
 docker exec fastbee-mysql mysql -uroot -pfastbee -e "DROP DATABASE IF EXISTS fastbee_verify"
 docker exec fastbee-redis redis-cli -n 4 flushdb
-rm -f .run/verify-8093.pid
+rm -f .run/verify-8093.pid && rm -rf .run/verify-upload
 ss -tlnH '( sport = :8093 or sport = :1888 or sport = :8094 )' | wc -l   # expect 0
 ```
 

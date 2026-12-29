@@ -27,17 +27,21 @@ h = {"Authorization": f"Bearer {tok}"}
 db = pymysql.connect(host="localhost", port=3308, user="root", password="fastbee",
                      database="fastbee_verify", cursorclass=pymysql.cursors.DictCursor)
 with db.cursor() as cur:
-    cur.execute("SELECT product_id FROM iot_product WHERE status=2 ORDER BY product_id LIMIT 1"); pid = cur.fetchone()["product_id"]
+    cur.execute("SELECT product_id,product_name FROM iot_product WHERE status=2 ORDER BY product_id LIMIT 1")
+    row = cur.fetchone(); pid, pname = row["product_id"], row["product_name"]
     cur.execute("SELECT identifier FROM iot_things_model WHERE product_id=%s ORDER BY model_id", (pid,))
     ident = cur.fetchone()["identifier"]
-# 1) 建规则（identifier/operationName/threshold 字段名以 GET /iot/alertRule/list 现有行或 domain 定义为准，别凭空造字段）
-r0 = c.post("/iot/alertRule", json={"productId": pid, "identifier": ident,
-           "operator": ">", "threshold": "1", "status": "0", "silentPeriod": 60}, headers=h)
+# 1) 建规则（字段是 domain 的真名：thresholdValue/silenceSeconds/enable，content 里 {value} 会被替换）
+r0 = c.post("/iot/alertRule", json={
+    "alertName": "verify-high-temp", "alertLevel": 3, "productId": pid, "productName": pname,
+    "identifier": ident, "operator": ">", "thresholdValue": "1",
+    "silenceSeconds": 60, "content": "过高 {value}", "enable": 1}, headers=h)
 print("create rule:", r0.json())
-# 2) 设备上报超阈值（MQTT 驱动见 telemetry feature），等引擎求值
-time.sleep(2)
-print("alert logs:", c.get("/iot/alertLog/list?pageNum=1&pageSize=10", headers=h).json())
-# 3) 静默：同值再上报一次，日志不新增；静默期过后再报，新增
+rules = c.get("/iot/alertRule/list?pageNum=1&pageSize=10", headers=h).json()
+rule_id = rules["rows"][0]["alertRuleId"]
+# 2) 设备上报超阈值（MQTT 驱动见 telemetry feature，监听端口 1888）→ /{pid}/{sn}/alert/post 收到通知帧、iot_alert_log +1
+#    订阅端用 web 客户端：username="web"，password=登录 JWT
+# 3) 静默：silenceSeconds 窗口内同设备同规则再报，日志不新增（fire 与否看 GET /iot/alertLog/list 的 total）
 PY
 ```
 
