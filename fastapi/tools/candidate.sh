@@ -89,7 +89,14 @@ wait_ready() {
     sleep 1; n=$((n + 1))
   done
   grep -oE "Application startup complete|already in use" "$LOG" | tail -1
-  grep -q "Application startup complete" "$LOG"
+  grep -q "Application startup complete" "$LOG" || return 1
+  # listening is not ready: /captchaImage must answer (proves DB + Redis, writes one
+  # captcha key into the harness Redis index, flushed by the next restore anyway)
+  n=0
+  until [ "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "http://localhost:$HTTP_PORT/captchaImage")" = 200 ] || [ $n -ge 15 ]; do
+    sleep 1; n=$((n + 1))
+  done
+  [ "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "http://localhost:$HTTP_PORT/captchaImage")" = 200 ]
 }
 
 case "${1:-status}" in

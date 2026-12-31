@@ -72,6 +72,13 @@ def cmd_snapshot(args) -> int:
     return 0
 
 
+PYTHON_ONLY_SCHEMA = ROOT / "fastbee" / "db" / "python_only_schema.sql"
+
+
+def database_exists(database: str) -> bool:
+    return bool(run(MYSQL + ["-N", "-e", f"select 1 from information_schema.schemata where schema_name = '{database}';"]).strip())
+
+
 def restore_sql(src: Path) -> Path:
     """The statements that put a database back to the snapshot's rows: every table emptied and
     refilled in one transaction, then the auto-increment counters set where the snapshot left
@@ -99,19 +106,37 @@ def restore_sql(src: Path) -> Path:
     return cached
 
 
+def fresh_load(database: str, src: Path) -> None:
+    create_empty(database)
+    run(MYSQL + [database], gzip.decompress(src.read_bytes()))
+    RUN.mkdir(exist_ok=True)
+
+
 def cmd_restore(args) -> int:
-    """The first restore of a target from a snapshot drops and reloads it from the file; later
-    ones replay the snapshot's rows into the existing tables, which is several times faster."""
+    """Put a target back to the snapshot's rows.  The first restore (or any restore whose
+    target database is missing — a stale marker from a dropped database heals here) drops
+    and reloads it from the file; when the target already holds the snapshot's tables the
+    rows are replayed, which is several times faster, and a replay that fails for any other
+    reason falls back to the fresh load instead of leaving the target broken.  The
+    python-only tables (fastbee/db/python_only_schema.sql) are applied afterwards on every
+    path: the seed does not contain them, so both the fresh load and — after a database
+    that lost them — the replay would otherwise leave them missing."""
     guard(args.target)
     marker = RUN / f"restored-{args.target}-{hashlib.sha256(args.src.read_bytes()).hexdigest()[:12]}"
     sql = restore_sql(args.src)
-    if not marker.exists():
-        create_empty(args.target)
-        run(MYSQL + [args.target], gzip.decompress(args.src.read_bytes()))
-        RUN.mkdir(exist_ok=True)
-        marker.touch()
+    if marker.exists() and database_exists(args.target):
+        try:
+            run(MYSQL + [args.target], sql.read_bytes())
+        except subprocess.CalledProcessError as exc:
+            sys.stderr.write(
+                f"replaying the snapshot into the existing tables failed (exit {exc.returncode}); "
+                f"reloading {args.src} from scratch instead\n"
+            )
+            fresh_load(args.target, args.src)
     else:
-        run(MYSQL + [args.target], sql.read_bytes())
+        fresh_load(args.target, args.src)
+        marker.touch()
+    run(MYSQL + [args.target], PYTHON_ONLY_SCHEMA.read_bytes())
     print(f"restored {args.src} -> {args.target}")
     return 0
 
