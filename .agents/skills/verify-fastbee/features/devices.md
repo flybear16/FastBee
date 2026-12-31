@@ -9,7 +9,7 @@
 - 设备的物模型值：`GET /iot/device/thingsModelValue/{deviceId}`（读 Redis `TSLV:{product_id}_{SN大写}` 的缓存视图）。
 - 设备用户：`/iot/deviceUser/*` 8 个接口（授权用户、分享 `GET /iot/deviceUser/shareUser`、`POST /iot/deviceUser/addDeviceUsers`）。
 - 分组：`/iot/group/*` 8 个接口（含 `GET /iot/group/getDeviceIds/{groupId}`、`PUT /iot/group/updateDeviceGroups`）。
-- 设备日志：设备日志 3 个接口 + 事件日志（`iot_event_log`，上下线日志落这里，`iot_device_log` 两边都保持空——Java 行为如此）。
+- 设备日志：设备日志 3 个接口 + 事件日志（上下线 logType 5/6 落 `iot_event_log`；属性历史 logType=1 才落 `iot_device_log`——不驱动 is_history 属性时它是空的）。
 
 ## How to get to it (user POV)
 
@@ -30,6 +30,6 @@ uv run tools/dbkit.py diff --a fastbee_seed --b fastbee_verify   # 驱动前后�
 ## Gotchas
 
 - 设备 `status` 会自己变：每分钟 `syncDeviceStatus` 以 broker 会话表为准纠正状态并下发；异常断开的设备按 Java 缺陷照搬会一直"在线"直到重连/被踢/实例重启。看到"在线"别当回归，先查会话表（`GET /iot/mqtt/clients` 不带过滤）。
-- 删除是逻辑删除（`del_flag=2`），行还在 DB 里；比对"少了行"会误报。
+- 删除是**物理 DELETE**（两侧 DeviceMapper 都是硬删，代码里不写 `del_flag='2'`）——行真的没了，dbkit diff 少行是预期不是误报。另：`DELETE /iot/device/{ids}` 传多个 id **只删第一个**（`deviceIds[0]`，照搬 Java）。
 - 分页参数错误（`pageNum`/`pageSize` 越界）有专门行为，属 `edge` 层覆盖面。
 - 种子设备属于种子产品，`mqtt_account/mqtt_password` 在 `iot_product` 行上，不在设备行上。

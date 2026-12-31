@@ -4,8 +4,8 @@
 
 ## Sub-features
 
-- 告警规则：`/iot/alertRule/*` 5 个接口（list/{id}/POST/PUT/DELETE）；规则 = 物模型 `identifier` + `operator` + 阈值，作用于上报的物模型值（域定义见 `fastbee/app/iot/domain/alert_rule.py`）。
-- 告警日志：`/iot/alertLog/*` 5 个接口；命中规则自动落 `iot_alert_log` 行，也可手工 `POST`。
+- 告警规则：`/iot/alertRule/*` 5 个接口（list/{id}/POST/PUT/DELETE）；规则 = 物模型 `identifier` + `operator`（数值比对，支持 `> < >= <= ==`，未知跳过）+ `thresholdValue`，作用于上报的物模型值（域定义见 `fastbee/app/iot/domain/alert_rule.py`）；静默 TTL=`silenceSeconds`（缺省 3600s）。
+- 告警日志：`/iot/alertLog/*` **4 个接口**（list/{id}/POST/PUT，无 DELETE——APP 无 delete 封装，落点时就没做）；命中规则自动落 `iot_alert_log` 行（`processStatus=2` 未处理），也可手工 `POST`。
 - 静默：同一告警在静默窗口内不重复触发（端到端已四轮复验，见提交 b9e5aa61 的教训）。
 - MQTT 通知：命中后经平台客户端向通知主题发布；订阅者收到帧（订阅投递已端到端验证）。
 - 相关表：`iot_alert_rule`、`iot_alert_log` —— 都在 `fastbee/db/python_only_schema.sql`，**不在种子快照里**。
@@ -49,8 +49,10 @@ PY
 
 ## Gotchas
 
-- **恢复种子 = 删表**：种子快照不含这两张表，任何 conformance/journey 跑完（或 `dbkit.py restore` 后）都必须重新执行 `docker exec -i fastbee-mysql mysql -uroot -pfastbee <库> < fastbee/db/python_only_schema.sql` 再驱动本域，否则 500/表不存在。
+- **恢复种子 = 数据清零**：种子快照不含这两张表（`dbkit.py restore` 自动重建表结构，行不保留）；若遇表不存在，多半是库被手工 drop 过，重跑一次 `dbkit.py restore` 即可。
 - 这些接口是 python-only：Java 对照实例上**不存在**，不要试图用 oracle 验 parity——它的验证标准是自身实现与需求，不是上游。
 - 规则求值发生在**上报处理链**里：规则建好后必须真实走一次 MQTT 上行才触发，直接改 Redis TSLV 不算数（那不是用户路径）。
 - 静默逻辑按窗口判重，验证时要控制两次上报的间隔；间隔本身也是规则行的一部分，改了它预期就变。
 - TopicType 白名单：`/alert/post` 曾因不在白名单导致断连（b9e5aa61 修复）；再遇 MQTT 通知相关断连先查白名单。
+- 通知订阅端是 **web 身份**：username=`web`、password=登录 JWT，且 **clientId 必须以 `web` 开头**——前缀决定认证分支，别的 clientId（如 `maint-web-sub`）会被路由到设备认证分支直接拒绝，订阅了也永远收不到帧（01-01 维护轮实测踩过）。SUBSCRIBE 要在 CONNACK 之后发，早发的会静默丢失。
+- `GET /iot/mqtt/clients` 在干净房的无参形态下照 Java 回 `{"code":500,"msg":null}`——oracle 基线的 stub 条目逐字一致，不是回归（broker_journey 的条件下它才返回会话列表）。

@@ -5,8 +5,8 @@
 ## Sub-features
 
 - 设备接入认证：简单认证 clientId `S&{sn}&{product_id}&1` + 产品 `mqtt_account`/`mqtt_password`；加密认证 `E&...` + AES(`password&过期毫秒`, `mqtt_secret`)；错误密码拒绝并有 Redis 失败计数（`mqtt:auth:fail:*`）；未知 sn 自动添加设备。
-- 订阅 ACL：设备只能订自己产品/自己主题的 `/function/get` 类主题，非法过滤器会被断开。
-- 上行：`POST /{product_id}/{sn}/property/post`，payload `[{"id":"temperature","value":"30.5"},...]` → 值写 Redis `TSLV:{product_id}_{SN大写}`（hash，field=identifier，value=ValueItem JSON）、写设备日志、经 `/ws/service` 推前台；`/property/simulate/post` 同样落值。
+- 订阅 ACL：**设备主体订阅一律放行**（归属判定在认证时做），产品/主题归属限制只对 web 主体生效，SERVER 另有发布后缀白名单；非法过滤器（`#`/`+` 开头、无 `/` 等）直接断开连接。
+- 上行：`POST /{product_id}/{sn}/property/post`，payload `[{"id":"temperature","value":"30.5"},...]` → 值写 Redis `TSLV:{product_id}_{SN大写}`（hash，field=identifier，value=ValueItem JSON）、写设备日志、经 `/{product_id}/{sn}/ws/service` **MQTT 主题**扇出（前台以 web 客户端订阅该主题可见，无独立 WebSocket 通道）；`/property/simulate/post` 同样落值。
 - 下行：平台发布到 `/{product_id}/{sn}/function/get`（服务调用走 shadow 分支），订阅中的设备收到帧；`iot_function_log` 落一行。
 - 在线状态：连接/断开改 `iot_device.status`、写 `device:online:list`（Redis zset）与 `iot_event_log`，计数器在 `message:*`。
 - 会话表：`GET /iot/mqtt/clients` 读 broker 会话（平台自己的 `server-<毫秒>` 客户端常驻其中）。
@@ -62,6 +62,6 @@ PY
 - 两个端口概念：**监听**端口由 `FASTBEE_BROKER_LISTEN_PORT`/`FASTBEE_BROKER_WS_LISTEN_PORT` 环境变量决定（干净房 1888/8094）；接口里回答的**配置**端口恒为 `--server.broker.port=1885`/`websocket-port=8084`。连错端口是环境错误不是产品缺陷。
 - 内嵌模式只落库 `property/post`；事件、设备信息、对时、应答类上报只转发给订阅者不落库（Java 半成品照搬）。
 - Java 缺陷照搬三条：异常断开不清会话（设备"在线"到重连/被踢/重启）、遗嘱消息存而不发、QoS2 不去重。驱动时撞到别当 bug。
-- 种子里有启用的规则脚本会改写上行载荷（`device:msg:{sn}` 缓存、`rule/script.log`）；对不上原始 payload 先查脚本。
+- 种子里唯一启用的规则脚本是 **Groovy 源码**（product 41，"消息转发规则"），而 Python 引擎的编译器只认 Python——**全新种子下每次上行它都编译失败**（实例日志出现"规则脚本执行发生错误"），payload **原样通过**。payload 没被改写不是 bug；改写只在把脚本 PUT 成 Python 版之后才发生（`tools/script_journey.py` 就是这么做的）。
 - 平台自己的 `server-<毫秒>` 会话常在会话表里；比对会话数时把它算进去。
 - broker_journey 类比对要求**刚重启**的实例（旧会话会污染会话表，脚本会自检并拒绝）；单实例驱动没这要求，但解释会话表内容时记住它。
