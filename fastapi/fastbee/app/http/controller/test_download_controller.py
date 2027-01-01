@@ -9,8 +9,8 @@ from pathlib import Path
 from fastbee.app.http import forest
 from fastbee.web.jackson import HashMap
 
-IMAGE = f"{forest.DEV_INSTANCE}/images/test-img.jpg"  # DownloadClient's baseURL + url
-ARG_DIR = "D:\\TestDownload"  # the downloadFile("${0}") argument as the string arrives
+IMAGE = f"{forest.DEV_INSTANCE}/images/test-img.jpg"
+ARG_DIR = "D:\\TestDownload"
 # the @DownloadFile(dir = "D:\\TestDownload") literals: what Forest keeps of the annotation value,
 # the escape doubled where the ${0} argument's backslashes stay single
 ANNOTATION_DIR = "D:\\\\TestDownload"

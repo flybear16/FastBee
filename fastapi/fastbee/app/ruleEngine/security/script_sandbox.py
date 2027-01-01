@@ -8,7 +8,6 @@ from __future__ import annotations
 
 class ScriptSandbox:
     def __init__(self) -> None:
-        # @Value("${script.sandbox.enabled:true}") — 不允许关闭规则脚本安全校验
         self.enabled = True
         self.allowNetwork = True  # noqa: N815
 

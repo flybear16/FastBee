@@ -21,7 +21,7 @@ def _decimal(value) -> Decimal:
 
 
 def _double(value: Decimal) -> float:
-    return float(value)  # BigDecimal.doubleValue(): the nearest double
+    return float(value)
 
 
 def add(v1, v2) -> float:

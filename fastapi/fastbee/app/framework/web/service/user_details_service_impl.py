@@ -10,6 +10,7 @@ import logging
 from typing import Any
 
 from fastbee.app.common.core.domain.model.login_user import LoginUser
+from fastbee.app.common.constant import user_constants
 from fastbee.app.common.utils import string_utils
 from fastbee.web import container
 from fastbee.web.errors import ServiceException
@@ -29,10 +30,10 @@ class UserDetailsServiceImpl:
         if string_utils.isNull(user):
             log.info("登录用户：%s 不存在.", username)
             raise ServiceException(message("user.not.exists"))
-        elif "2" == user.delFlag:  # UserStatus.DELETED
+        elif user_constants.USER_DELETE == user.delFlag:
             log.info("登录用户：%s 已被删除.", username)
             raise ServiceException(message("user.password.delete"))
-        elif "1" == user.status:  # UserStatus.DISABLE
+        elif user_constants.USER_DISABLE == user.status:
             log.info("登录用户：%s 已被停用.", username)
             raise ServiceException(message("user.blocked"))
         self.passwordService.validate(user)

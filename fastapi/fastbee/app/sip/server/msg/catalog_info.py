@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.msg.CatalogInfo (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/msg/CatalogInfo.java)."""
 
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

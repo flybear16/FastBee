@@ -41,7 +41,7 @@ def is_valid_html_name(name: str) -> bool:
             if i == 0 or ch < "0":
                 return False
         elif "A" <= ch <= "z":
-            if "Z" < ch < "a":  # the six characters between the cases
+            if "Z" < ch < "a":
                 return False
         else:
             return False
@@ -74,7 +74,7 @@ def _check_html_cdata_closeable(local_name: str, sb: str) -> int:
             if i + 3 < n and sb[i + 1] == "!":
                 if sb[i + 2] == "-" and sb[i + 3] == "-":
                     if inner_start >= 0:
-                        return i  # nesting
+                        return i
                     inner_start = i
             else:  # an embedded <script or </script
                 start = i + 1

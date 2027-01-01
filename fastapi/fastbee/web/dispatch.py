@@ -101,7 +101,6 @@ class Application:
             item.strip() for item in str(settings.get("xss.excludes", "")).split(",") if item.strip()
         ]
 
-    # --- entry
     def handle(
         self, scope: dict[str, Any], body: bytes, form: Any = None
     ) -> tuple[int, list[tuple[str, str]], bytes]:
@@ -244,7 +243,6 @@ class Application:
             target = (b"/" + rest if slash else b"/") + (b"?" + query if query else b"")
         return screen(method.encode("ascii"), target)
 
-    # --- 2. the security chain
     def _chain(
         self, request: HttpServletRequest, response: HttpServletResponse, url: Url, method: str
     ) -> tuple[int, list[tuple[str, str]], bytes]:
@@ -280,7 +278,6 @@ class Application:
             if self.on_logout is not None:
                 self.on_logout(user.username)
 
-    # --- 4. Spring MVC
     def _dispatch(
         self, request: HttpServletRequest, response: HttpServletResponse, url: Url, method: str
     ) -> tuple[int, list[tuple[str, str]], bytes]:
@@ -389,7 +386,6 @@ class Application:
         _disposition(response, disposition)
         return self._json(payload, response, content_type, jackson=jackson)
 
-    # --- responses the framework writes itself
     def _json(
         self, payload, response: HttpServletResponse, content_type: str = JSON, jackson: bool = False
     ) -> tuple[int, list[tuple[str, str]], bytes]:
@@ -433,7 +429,6 @@ class Application:
             headers.insert(0, ("Content-Disposition", disposition))
         return status, headers, body.encode("utf-8")
 
-    # --- interceptors and filters
     def _xss(self, method: str, lookup: str) -> bool:
         """XssFilter.handleExcludeURL: GET and DELETE and the excluded URLs are not filtered."""
         if not self.xss_enabled or method in ("GET", "DELETE"):

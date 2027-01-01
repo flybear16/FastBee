@@ -34,7 +34,7 @@ def _objects_equals(left: Any, right: Any) -> bool:
 class VideoSessionManager:
     def __init__(self) -> None:
         self.redisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
-        self.sessionMap: dict[str, Any] = {}  # ConcurrentHashMap<String, ClientTransaction>
+        self.sessionMap: dict[str, Any] = {}
 
     def createPlaySsrc(self, domain: str) -> str:  # noqa: N802
         return getPlaySsrc(domain)
@@ -45,7 +45,7 @@ class VideoSessionManager:
     def put(self, info: VideoSessionInfo, client: Any) -> None:
         ssrc = info.ssrc
         if info.type == SessionType.play or info.type == SessionType.playrecord:
-            ssrc = str(info.type)  # info.getType().name()
+            ssrc = str(info.type)
         key = RedisKeyBuilder.buildStreamCacheKey(info.deviceId, info.channelId, info.stream, ssrc)
         self.redisCache.setCacheObject(key, info)
         if not _is_empty(client):

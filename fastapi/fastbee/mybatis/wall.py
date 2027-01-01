@@ -121,7 +121,7 @@ def tokenize(sql: str) -> list[Tok] | None:
             index += 1
             continue
         if char == "#" or (sql.startswith("--", index) and (index + 2 == length or sql[index + 2].isspace())):
-            end = sql.find("\n", index)  # a comment to the end of the line
+            end = sql.find("\n", index)
             index = length if end < 0 else end + 1
             continue
         if sql.startswith("/*", index):
@@ -170,7 +170,6 @@ def tokenize(sql: str) -> list[Tok] | None:
     return tokens
 
 
-# ---- positions, as the lexer reports them
 
 
 def _line_column(sql: str, index: int) -> tuple[int, int]:
@@ -209,7 +208,6 @@ def _context(sql: str, mark: int) -> str:
     return sql[start:end]
 
 
-# ---- the checks
 
 
 def violation(sql: str) -> str | None:

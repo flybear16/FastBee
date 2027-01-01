@@ -225,7 +225,6 @@ def restart_instances() -> None:
     # "Application startup complete"); the journey compares what both left behind.
 
 
-# ---------------------------------------------------------------- one side
 
 
 def run(side: Side, sip_port: int) -> None:
@@ -264,14 +263,12 @@ def run(side: Side, sip_port: int) -> None:
             if text.startswith(("MESSAGE ", "SUBSCRIBE ", "INVITE ", "BYE ", "INFO ", "NOTIFY ")):
                 device.answer(text)
 
-    # ---------------------------------------------------------------- the MQTT observer
     product = db_rows(side.database, "SELECT mqtt_account, mqtt_password FROM iot_product WHERE product_id = 88")[0]
     observer = side.mqtt(f"S&{DEVICE_A}&88&1")
     step("mqtt connect", observer.connect(str(product["mqtt_account"]), str(product["mqtt_password"])))
     step("mqtt subscribe info", observer.subscribe(f"/88/{DEVICE_A}/info/post", 1))
     step("mqtt subscribe event", observer.subscribe(f"/88/{DEVICE_A}/event/post", 1))
 
-    # ---------------------------------------------------------------- U: the default config
     u = FakeDevice(("127.0.0.1", sip_port), DEVICE_U)
     ports.append(u.port)
     u.register()
@@ -294,7 +291,6 @@ def run(side: Side, sip_port: int) -> None:
     say(u, raw)
     step("U keepalive -> 200 and Catalog query", shown(raw))
 
-    # ---------------------------------------------------------------- A: product 88
     a = FakeDevice(("127.0.0.1", sip_port), DEVICE_A)
     ports.append(a.port)
     a.register()
@@ -359,7 +355,6 @@ def run(side: Side, sip_port: int) -> None:
     a.request("MESSAGE", f"<Notify><CmdType>MediaStatus</CmdType><SN>3</SN><DeviceID>{DEVICE_A}</DeviceID></Notify>")
     step("A MediaStatus notify -> no answer", shown(collect(a, 0.6)))
 
-    # ---------------------------------------------------------------- MESSAGE errors
     a.request("MESSAGE", "", content_type=None)
     step("message no body -> 400", shown(collect(a, 0.8)))
     a.request("MESSAGE", "<Control><CmdType>DeviceConfig</CmdType></Control>")
@@ -376,7 +371,6 @@ def run(side: Side, sip_port: int) -> None:
     step("message unknown device -> 404", shown(collect(x, 0.8)))
     x.close()
 
-    # ---------------------------------------------------------------- requests the device makes
     for label, method, branch, body, cseq in (
         ("INVITE", "INVITE", "z9hG4bKjourneyInvite", "v=0\r\no=- 0 0 IN IP4 127.0.0.1\r\ns=Play\r\n", 1),
         ("ACK", "ACK", "z9hG4bKjourneyAck", "", 1),
@@ -403,7 +397,6 @@ def run(side: Side, sip_port: int) -> None:
         a.send("\n".join(lines) + ("\n\n" + body if body else ""))
         step(f"device {label}", shown(collect(a, 0.9)))
 
-    # ---------------------------------------------------------------- PTZ over HTTP
     for label, method, path, body in (
         ("ptz UP/5", "POST", f"/sip/ptz/ptz/{DEVICE_A}/{CHANNEL_A}/UP/5", None),
         ("ptz STOP", "POST", f"/sip/ptz/ptz/{DEVICE_A}/{CHANNEL_A}/STOP", None),
@@ -417,7 +410,6 @@ def run(side: Side, sip_port: int) -> None:
         say(a, raw)
         step(f"{label} -> {answer['status']} {json.dumps(answer['json'], ensure_ascii=False)}", shown(raw))
 
-    # ---------------------------------------------------------------- the lists over HTTP
     step("device list", call("GET", "/sip/device/list", None))
     step("channel list", call("GET", "/sip/channel/list", None))
     # the channel tree: BaseTree.compareTo sorts the names with Collator(Locale.CHINA) (pinyin)
@@ -442,7 +434,6 @@ def run(side: Side, sip_port: int) -> None:
     ))
     step("device channel list -> BindingException", call("GET", f"/sip/device/listchannel/{DEVICE_A}"))
 
-    # ---------------------------------------------------------------- the end state
     record["db"] = dump(side.database, ports)
     record["redis"] = redis_sip_keys(side.redis_index)
     a.close()
@@ -450,7 +441,6 @@ def run(side: Side, sip_port: int) -> None:
     observer.disconnect()
 
 
-# ---------------------------------------------------------------- the report
 
 
 def main() -> int:

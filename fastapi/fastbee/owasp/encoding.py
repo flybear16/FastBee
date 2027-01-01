@@ -10,7 +10,6 @@ from fastbee.owasp import _java, html_entities
 
 _HEX = "0123456789abcdef"
 
-# The ASCII characters the writer replaces, and what it writes instead
 _REPLACEMENTS: dict[int, str] = {i: "" for i in range(0x20) if i not in (9, 10, 13)}
 _REPLACEMENTS.update(
     {
@@ -43,7 +42,7 @@ def longest_prefix_of_good_codeunits(text: str) -> int:
         elif ch >= "\ud800":
             if ch <= "\udfff":
                 if i + 1 < n and _java.is_surrogate_pair(ch, text[i + 1]):
-                    i += 1  # the low surrogate is fine too
+                    i += 1
                 else:
                     return i
             elif (ord(ch) & 0xFFFE) == 0xFFFE:
@@ -105,11 +104,17 @@ def decode_html(text: str, in_attribute: bool = False) -> str:
         pos = html_entities.append_decoded_entity(text, amp, n, in_attribute, builder)
         amp = text.find("&", pos)
     builder.append(text[pos:n])
-    # the text before the first "&" or banned code unit, whichever comes first, needs no look
-    _strip(
-        builder, safe_limit if first_amp < 0 else first_amp if safe_limit < 0 else min(first_amp, safe_limit)
-    )
+    _strip(builder, _text_limit(safe_limit, first_amp))
     return "".join(builder)
+
+
+def _text_limit(safe_limit: int, first_amp: int) -> int:
+    """The tighter of the two decode bounds; negative means unbounded."""
+    if safe_limit < 0:
+        return first_amp
+    if first_amp < 0:
+        return safe_limit
+    return min(safe_limit, first_amp)
 
 
 def _append_numeric_entity(codepoint: int, out: list[str]) -> None:
@@ -143,7 +148,7 @@ def _encode_html_onto(text: str, out: list[str], brace_replacement: str | None) 
     while i < n:
         ch = text[i]
         o = ord(ch)
-        if o < 0x80:  # ASCII
+        if o < 0x80:
             repl = _REPLACEMENTS.get(o)
             if ch == "{" and repl is None:
                 if i + 1 == n or text[i + 1] == "{":

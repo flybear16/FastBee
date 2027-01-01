@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.impl.RequestBuilderImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/impl/RequestBuilderImpl.java)."""
 
+
 from __future__ import annotations
 
 from typing import Any
@@ -21,7 +22,7 @@ class RequestBuilderImpl:
         self.user: str | None = None
         self.method: str | None = None
         self.transportTcp: bool = False  # noqa: N806
-        self.cSeq: int = 1  # long cSeq = 1L  # noqa: N806
+        self.cSeq: int = 1
         self.viaHeaders: list = []  # noqa: N806
 
         self.contactHeader = None  # noqa: N806

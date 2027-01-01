@@ -6,6 +6,7 @@ from __future__ import annotations
 class DeviceChannelStatus:
     """The enum with an Integer value: 1-未使用，2-在线，3-离线，4-禁用."""
 
+
     def __init__(self, name: str, value: int) -> None:
         self.name = name
         self.value = value

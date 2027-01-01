@@ -147,7 +147,6 @@ class FakeDevice:
     def close(self) -> None:
         self.socket.close()
 
-    # -- the socket
 
     def send(self, text: str) -> None:
         wire = text.replace("\n", "\r\n") if "\r\n" not in text else text
@@ -183,7 +182,6 @@ class FakeDevice:
     def _branch(self) -> str:
         return f"z9hG4bK{self.sequence.randint(100000000, 1999999999)}"
 
-    # -- what the device sends
 
     def register(self, expires: int = 3600, *, password: str | None = None, nonce: str | None = None) -> str:
         """A REGISTER; with a nonce, carrying the digest for the password given (the device's
@@ -244,7 +242,6 @@ class FakeDevice:
     def notify(self, body: str) -> str:
         return self.request("MESSAGE", body.format(sn=self.sequence.randint(1, 9999), device=self.device_id))
 
-    # -- what the device answers
 
     def answer(self, request_text: str, status: str = "200 OK", *, extra: list[str] | None = None) -> str | None:
         """The response to a request the platform sent: its Via, From, Call-ID and CSeq copied,

@@ -107,7 +107,6 @@ def serve(request, response, lookup: str) -> Reply:
     return Reply(206, headers, b"".join(parts))
 
 
-# ---- the resource under the location
 
 
 def resolve(path: str) -> Path | None:
@@ -140,7 +139,6 @@ def _profile() -> Path:
     return Path(RuoYiConfig.getProfile())
 
 
-# ---- conditional requests
 
 
 def _date_header(request, name: str) -> int:
@@ -161,7 +159,6 @@ def _http_date(millis: int) -> str:
     return email.utils.formatdate(millis // 1000, usegmt=True)
 
 
-# ---- byte ranges (org.springframework.http.HttpRange)
 
 
 def parse_ranges(header: str | None) -> list[tuple[int, int | None]]:
@@ -230,7 +227,6 @@ def _boundary() -> str:
     return "".join(secrets.choice(BOUNDARY_CHARS) for _ in range(30 + secrets.randbelow(11)))
 
 
-# ---- media types
 
 
 @functools.cache
@@ -271,7 +267,7 @@ def media_type_of(filename: str) -> str:
     media = None
     index = filename.rfind(".")
     if index >= 0:
-        extension = filename[index + 1 :].lower()  # empty when the name ends with a dot: no lookup
+        extension = filename[index + 1 :].lower()
         media = context.get(extension) if extension else None
         if media is None or media == "application/octet-stream":
             media = factory.get(extension) or media

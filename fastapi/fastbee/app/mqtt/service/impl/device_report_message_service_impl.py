@@ -97,7 +97,10 @@ class DeviceReportMessageServiceImpl:
         # 属性上报执行规则引擎
         report.isRuleEngine = True
         self.dataHandler.reportData(report)
-        # 属性值入库后的自动告警比对(python-only;内部自捕获,失败不影响上报主流程)
+        self.pythonOnlyAlertCheck(report)
+
+    def pythonOnlyAlertCheck(self, report) -> None:
+        """Python-only 自动告警比对: 内部自捕获, 失败不影响上报主流程."""
         self.alertRuleService.checkReport(
             report.serialNumber, report.productId, report.deviceName, report.dataList
         )

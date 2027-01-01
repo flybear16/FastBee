@@ -134,7 +134,7 @@ def inArray(s: str, array) -> bool:
 
 
 class HTMLFilter:
-    """set of allowed html elements, along with allowed attributes for each element: vAllowed."""
+
 
     def __init__(self, conf: dict | None = None):
         if conf is None:
@@ -149,7 +149,7 @@ class HTMLFilter:
             self.vSelfClosingTags = ["img"]
             self.vNeedClosingTags = ["a", "b", "strong", "i", "em"]
             self.vDisallowed: list[str] = []
-            self.vAllowedProtocols = ["http", "mailto", "https"]  # no ftp.
+            self.vAllowedProtocols = ["http", "mailto", "https"]
             self.vProtocolAtts = ["src", "href"]
             self.vRemoveBlanks = ["a", "b", "strong", "i", "em"]
             self.vAllowedEntities = ["amp", "gt", "lt", "quot"]
@@ -202,7 +202,6 @@ class HTMLFilter:
 
         s = self.processRemoveBlanks(s)
 
-        # s = self.validateEntities(s)
 
         return s
 
@@ -230,7 +229,6 @@ class HTMLFilter:
             # escape stray brackets
             s = regexReplace(P_STRAY_LEFT_ARROW, r"&lt;\g<1>", s)
             s = regexReplace(P_STRAY_RIGHT_ARROW, r"\g<1>\g<2>&gt;<", s)
-            # the last regexp causes '<>' entities to appear (we need to do a lookahead assertion
             # so that the last bracket can be used in the next pass of the regexp)
             s = regexReplace(P_BOTH_ARROWS, "", s)
         return s
@@ -245,7 +243,6 @@ class HTMLFilter:
         parts.append(s[last:])
         buf = "".join(parts)
 
-        # these get tallied in processTag (remember to reset before subsequent calls to filter)
         for key in java_hash_order(list(self.vTagCounts)):
             buf += f"</{key}>" * self.vTagCounts[key]
         return buf
@@ -285,11 +282,11 @@ class HTMLFilter:
                 paramNames: list[str] = []
                 paramValues: list[str] = []
                 for m2 in P_QUOTED_ATTRIBUTES.finditer(body):
-                    paramNames.append(m2.group(1))  # ([a-zA-Z0-9]+)
-                    paramValues.append(m2.group(3))  # (.*?)
+                    paramNames.append(m2.group(1))
+                    paramValues.append(m2.group(3))
                 for m3 in P_UNQUOTED_ATTRIBUTES.finditer(body):
-                    paramNames.append(m3.group(1))  # ([a-zA-Z0-9]+)
-                    paramValues.append(m3.group(3))  # ([^"\s']+)
+                    paramNames.append(m3.group(1))
+                    paramValues.append(m3.group(3))
 
                 for ii in range(len(paramNames)):
                     paramName = paramNames[ii].lower()

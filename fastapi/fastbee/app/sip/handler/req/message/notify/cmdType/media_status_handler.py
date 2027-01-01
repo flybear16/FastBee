@@ -11,7 +11,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.message.notify.cmdType.Medi
 
 
 class MediaStatusHandler(IMessageHandler):
-    def __init__(self, notifyMessageHandler) -> None:  # @Autowired NotifyMessageHandler
+    def __init__(self, notifyMessageHandler) -> None:
         self.notifyMessageHandler = notifyMessageHandler  # noqa: N815
         self.afterPropertiesSet()
 

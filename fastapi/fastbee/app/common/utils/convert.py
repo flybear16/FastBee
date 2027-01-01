@@ -65,7 +65,7 @@ def to_str(value: Any, default: str | None = None) -> str | None:
     if isinstance(value, float):
         return java_double(value)
     if isinstance(value, Decimal):
-        return str(value)  # BigDecimal.toString()
+        return str(value)
     if isinstance(value, datetime):
         # java.sql.Timestamp.toString(): the fraction keeps one digit at least
         micros = f"{value.microsecond:06d}".rstrip("0") or "0"
@@ -75,7 +75,6 @@ def to_str(value: Any, default: str | None = None) -> str | None:
     return str(value)
 
 
-# ---------------------------------------------------------------- the JDK's number parsing
 
 
 def _int32(value: int) -> int:
@@ -249,7 +248,6 @@ def _big_decimal(text: str) -> Decimal:
         raise JavaError(error.message, NFE) from None
 
 
-# ---------------------------------------------------------------- Number.longValue() and the rest
 
 
 def _narrow(number: Decimal, bits: int) -> int:
@@ -327,7 +325,6 @@ def _epoch_millis(value: datetime) -> int:
     return int(value.replace(tzinfo=ZONE).timestamp() * 1000)
 
 
-# ---------------------------------------------------------------- NumberUtil.parseInt and its kin
 
 
 def _parse_long_text(text: str) -> int:
@@ -387,7 +384,6 @@ def _big_decimal_text(text: str) -> Decimal | None:
         return _big_decimal(text)
 
 
-# ---------------------------------------------------------------- NumberConverter.convert
 
 
 def _number_text(value: Any) -> str | None:
@@ -442,7 +438,7 @@ def _convert_number(value: Any, target: str) -> Any:
             return _as_big_decimal(number)
         return _NUMBERS[target](number)
     text = _number_text(value)
-    if target == "BigDecimal":  # its own path: blank text is zero, not null
+    if target == "BigDecimal":
         return _TEXTS[target](text)
     if _is_blank(text):
         return None
@@ -512,7 +508,6 @@ def to_bool(value: Any, default: bool | None = None) -> bool | None:
     return java_trim(text).lower() in _TRUE_WORDS if not _is_blank(text) else False
 
 
-# ---------------------------------------------------------------- arrays
 
 
 def to_long_array(value: Any) -> list[int | None] | None:

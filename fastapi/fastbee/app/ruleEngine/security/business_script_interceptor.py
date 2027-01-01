@@ -113,10 +113,8 @@ def _visit(tree: ast.AST) -> None:
         if isinstance(node, ast.Import) or isinstance(node, ast.ImportFrom):
             raise SecurityException("规则脚本无此能力: import")
         if isinstance(node, ast.ClassDef):
-            # 规则脚本不允许声明类或包
             raise SecurityException("规则脚本不允许声明类或包")
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.decorator_list:
-            # 规则脚本不允许注解或编译期转换
             raise SecurityException("规则脚本不允许注解或编译期转换")
         if isinstance(node, ast.Attribute):
             if node.attr.startswith("__"):

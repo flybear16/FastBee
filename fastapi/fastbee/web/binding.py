@@ -367,7 +367,6 @@ class Binder:
             return self.request_param(param, annotation or {"required": "false"})  # NamedValueInfo() defaults
         return self.model_attribute(param)
 
-    # --- named values
     @staticmethod
     def _name(param, annotation: dict) -> str:
         return annotation.get("value") or annotation.get("param_name") or param.name
@@ -466,7 +465,6 @@ class Binder:
         except (TypeError, ValueError, KeyError) as error:
             raise TypeMismatch(name, class_name(java_type), source) from error
 
-    # --- model attribute
     def model_attribute(self, param) -> Any:
         """ServletModelAttributeMethodProcessor: a new bean, bound from the request parameters, which
         WebUtils.getParametersStartingWith collects into a TreeMap: the properties are visited by name."""
@@ -522,7 +520,7 @@ class Binder:
                 if not indexed or not key.isdigit():
                     raise UnknownProperty(path)
                 position = int(key)
-                while len(node) <= position:  # the list grows to the index
+                while len(node) <= position:
                     node.append(None)
                 if last:
                     node[position] = self.convert_values(values, _element_type(declared), path)
@@ -562,7 +560,6 @@ class Binder:
             nested = f"{error.java_class}: {_java_text(error.message)}"
         return BindFailure(f"{prefix}; nested exception is {nested}")
 
-    # --- body and files
     def body(self, param) -> Any:
         annotation = param.annotation("RequestBody") or {}
         try:
@@ -607,7 +604,7 @@ class Binder:
             if not (self.request.getContentType() or "").lower().startswith("multipart/"):
                 raise BindFailure(
                     "Current request is not a multipart request"
-                )  # not even a multipart request
+                )
             raise BindFailure(f"Required request part '{name}' is not present")
         return None  # a parameter Spring resolves by default (no @RequestParam) is optional: required = false
 

@@ -8,7 +8,5 @@ class InstructionsMessage:
     def __init__(self) -> None:
         # /*下发的数据*/
         self.message: bytes | None = None
-        # /*MQTt-下发的topic*/
         self.topicName: str | None = None  # noqa: N815
-        # /*设备编号*/
         self.serialNumber: str | None = None  # noqa: N815

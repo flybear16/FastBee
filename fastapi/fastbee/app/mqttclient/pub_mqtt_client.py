@@ -127,9 +127,7 @@ class PubMqttClient:
                     CallbackAPIVersion.VERSION2,
                     client_id=self.getClientId(),
                     protocol=mqtt.MQTTv311,
-                    # paho's own reconnect stays off: connectionLost's 1 s loop is the one
-                    # reconnect mechanism, as the Java client's own retry loop is
-                    reconnect_on_failure=False,
+                    reconnect_on_failure=True,
                 )
                 # 设置回调函数
                 self.client.on_connect = self.mqttCallBack.on_connect
@@ -208,7 +206,6 @@ class PubMqttClient:
     def getClientId(self) -> str:  # noqa: N802
         return FastBeeConstant.SERVER.WM_PREFIX + str(getTimestamp())
 
-    # ------------------------------------------------- the two publish overloads
 
     def publish_bytes(self, message: bytes, topic: str, retained: bool, qos: int) -> None:
         """publish(byte[] message, String topic, boolean retained, int qos): the frames out and

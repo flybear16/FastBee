@@ -29,7 +29,7 @@ class SessionManager:
         return self.sessionStore.getSessionMap().values()
 
     # /** 新建session TCP */ newInstance(channel) and 新建session UDP newInstance(channel, sender,
-    # remover): the two overloads, told apart by the sender argument
+    # remover): the two overloads, told apart by the remover argument
     def newInstance(self, channel, sender=None, remover=None):  # noqa: N802
         udp = remover is not None
         if sender is None:

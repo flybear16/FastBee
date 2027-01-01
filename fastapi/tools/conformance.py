@@ -339,7 +339,6 @@ def request_key(method: str, path: str, headers: dict) -> str:
     return f"{method} {path}{label}"
 
 
-# ---------------------------------------------------------------- the write layer
 
 SETTLE_SECONDS = 0.6  # the Java backend writes its log rows through a 10 ms delayed executor
 # Tables the scheduler's own jobs write while a case runs, whatever the request does.
@@ -493,7 +492,7 @@ def payload(case: dict) -> dict:
             part: (Path(path).name, (ROOT / path).read_bytes(), XLSX_TYPE if path.endswith(".xlsx") else None)
             for part, path in case["files"].items()
         }
-    parts = []  # several files under one part name, and plain parts where a file is expected
+    parts = []
     for part, paths in case.get("files_list", {}).items():
         parts += [(part, (Path(path).name, (ROOT / path).read_bytes(), None)) for path in paths]
     for part, value in case.get("plain_parts", {}).items():
@@ -632,7 +631,7 @@ def mask_drawn_columns(line: str) -> str:
     the column is one, and kept where it holds anything else."""
     prefix, _, rest = line.partition(" VALUES (")
     table = prefix.split("`")[1]
-    values = split_values(rest[:-2])  # the dump line ends with ");
+    values = split_values(rest[:-2])
     placeholders = drawn_column_slots()[table]
     for slot, placeholder in placeholders.items():
         if placeholder == "'<el>'" or DRAWN_NUMBER.match(values[slot].strip("'")):
@@ -1039,7 +1038,7 @@ def item_key(layer: str, item) -> str:
 
 
 def run_layer(args, layer: str) -> dict:
-    if not args.no_restore and layer != "write":  # the write layer restores before each case
+    if not args.no_restore and layer != "write":
         reset_state(args.db, args.redis_db, args.redis_port)
     # (endpoint, method, path, extra headers, authenticated); for the write layer (endpoint, method, path, case)
     if layer == "edge":

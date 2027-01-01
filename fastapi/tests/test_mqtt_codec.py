@@ -63,7 +63,6 @@ def subscribe_packet(message_id: int, topic: bytes, qos: int = 1) -> bytes:
     return bytes([0x82, len(body)]) + body
 
 
-# ---------------------------------------------------------------- decode
 
 
 def test_decodes_connect() -> None:
@@ -261,7 +260,6 @@ def test_non_zero_remaining_payload_fails() -> None:
     assert "non-zero remaining payload bytes: 1 (PINGREQ)" == str(messages[0].decoderResult().cause)
 
 
-# ---------------------------------------------------------------- encode
 
 
 def test_encodes_connack_accepted() -> None:
@@ -364,7 +362,6 @@ def test_retained_delivery_of_the_retain_map_payload_shape() -> None:
     assert RetainMsgManager.getRetain("/a/b") is None
 
 
-# ---------------------------------------------------------------- the search of a publish topic
 
 
 def test_search_topic_lists_the_exact_and_the_wildcards() -> None:

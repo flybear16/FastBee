@@ -82,7 +82,6 @@ class TranslateError(Exception):
     """A getter or default that cannot be translated faithfully."""
 
 
-# ---------------------------------------------------------------- tree-sitter helpers
 
 
 def text(node) -> str:
@@ -284,7 +283,7 @@ def first_javadoc_sentence(field_node) -> str | None:
     body = text(prev)[3:-2]
     lines = [line.strip().lstrip("*").strip().rstrip("*").strip() for line in body.splitlines()]
     doc = " ".join(line for line in lines if line)
-    doc = re.split(r"\s+@\w", doc)[0]  # stop at the first @tag
+    doc = re.split(r"\s+@\w", doc)[0]
     sentence = re.split(r"(?<=\.)\s|。", doc, maxsplit=1)[0].strip()
     return sentence or None
 
@@ -306,7 +305,6 @@ def literal(value: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------- helpers emitted into modules
 
 
 HELPER_SOURCES: dict[str, str] = {
@@ -510,7 +508,6 @@ OVERRIDE_HELPERS: dict[str, set[str]] = {
 }
 
 
-# ---------------------------------------------------------------- model
 
 
 @dataclass
@@ -761,7 +758,7 @@ def constructor_defaults(info: ClassInfo, repo: Repo) -> dict[str, str]:
         left, right = assignment.child_by_field_name("left"), assignment.child_by_field_name("right")
         if left is None or right is None:
             continue
-        if left.type == "field_access":  # this.field = ...
+        if left.type == "field_access":
             owner = left.child_by_field_name("object")
             field = left.child_by_field_name("field")
             if owner is None or text(owner) != "this" or field is None:
@@ -772,11 +769,10 @@ def constructor_defaults(info: ClassInfo, repo: Repo) -> dict[str, str]:
         try:
             defaults[text(left)] = default_source(right, info, repo)
         except TranslateError:
-            return {}  # keep pure field defaults rather than a half-translated constructor
+            return {}
     return defaults
 
 
-# ---------------------------------------------------------------- expression translation
 
 
 class Translator:
@@ -984,7 +980,6 @@ class Translator:
         raise TranslateError(f"{self.info.java_path}: unsupported call {owner}.{name}({len(args)} args)")
 
 
-# ---------------------------------------------------------------- class modeling
 
 
 def build_class(info: ClassInfo, repo: Repo) -> None:
@@ -1292,7 +1287,6 @@ def translate_derived(info: ClassInfo, repo: Repo) -> list[dict]:
     return out
 
 
-# ---------------------------------------------------------------- scope
 
 
 def resolve_scope(repo: Repo) -> list[str]:
@@ -1401,7 +1395,6 @@ def _constants_only(node) -> bool:
     )
 
 
-# ---------------------------------------------------------------- emission
 
 
 def field_line(f: FieldInfo) -> str:

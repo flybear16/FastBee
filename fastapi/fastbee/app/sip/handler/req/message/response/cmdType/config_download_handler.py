@@ -11,7 +11,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.message.response.cmdType.Co
 
 
 class ConfigDownloadHandler(IMessageHandler):
-    def __init__(self, responseMessageHandler) -> None:  # @Autowired ResponseMessageHandler
+    def __init__(self, responseMessageHandler) -> None:
         self.responseMessageHandler = responseMessageHandler  # noqa: N815
         self.afterPropertiesSet()
 

@@ -9,7 +9,7 @@ from fastbee.app.sip.server import sip_layer
 
 class CancelResHandler(IResHandler):
     def __init__(self) -> None:
-        self.sipListener = sip_layer.gbListener()  # noqa: N815  # the IGBListener bean
+        self.sipListener = sip_layer.gbListener()
         self.afterPropertiesSet()
 
     def afterPropertiesSet(self) -> None:  # noqa: N802

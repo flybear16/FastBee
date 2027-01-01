@@ -111,7 +111,7 @@ def handleLog(
         getControllerMethodDescription(controllerLog, operLog, arguments, jsonResult)
         operLog.costTime = time.monotonic_ns() // 1_000_000 - started
         me().execute(AsyncFactory.recordOper(operLog))
-    except Exception as exp:  # the aspect never fails the request
+    except Exception as exp:
         log.error("异常信息:%s", exp)
 
 

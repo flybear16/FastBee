@@ -126,7 +126,6 @@ def _target_text(target: dt.date | dt.time) -> str:
     return _time_text(target) if isinstance(target, dt.time) else _date_text(target)
 
 
-# ---------------------------------------------------------------- the parse context
 
 
 class _Context:
@@ -153,8 +152,6 @@ class _Context:
         return ~error_pos if old != value else success_pos
 
 
-# ---------------------------------------------------------------- printer-parsers
-#
 # ``parse`` returns the position after the element, or ``~index`` of the failure, like the JDK.
 # Every formatter here parses strictly.
 
@@ -269,7 +266,7 @@ class _Fraction:
             digits, pos = digits + char, pos + 1
         return ctx.set_parsed_field(
             NANO, int((digits + "000000000")[:9]), position, pos
-        )  # the fraction of a second
+        )
 
 
 @dataclass
@@ -364,7 +361,6 @@ class _Builder:
         return _Composite(self.elements)
 
 
-# ---------------------------------------------------------------- the formatters
 
 
 class Formatter:
@@ -440,7 +436,7 @@ def of_pattern(pattern: str) -> Formatter:
                     builder.value(field, count, 19, "NORMAL")
                 else:
                     builder.value(field, count, 19, "EXCEEDS_PAD")
-            elif cur in _LETTER_FIELDS:  # M, d, H, m, s
+            elif cur in _LETTER_FIELDS:
                 if count == 1:
                     builder.value(_LETTER_FIELDS[cur])
                 elif count == 2:
@@ -498,7 +494,6 @@ def local_date_time(
     return dt.datetime.combine(date, dt.time(hour, minute, second, nano // 1000))
 
 
-# ---------------------------------------------------------------- resolution
 
 
 class _Parsed:
@@ -535,7 +530,6 @@ class _Parsed:
             f"Unable to obtain LocalDateTime from TemporalAccessor: {{{fields}}},ISO{resolved} of type java.time.format.Parsed"
         )
 
-    # -- date
 
     def _resolve_date(self) -> None:
         """IsoChronology.resolveDate: the year of an era becomes a year, then year, month and day
@@ -570,7 +564,6 @@ class _Parsed:
         else:
             self.date = resolved
 
-    # -- time
 
     def _resolve_time_fields(self) -> None:
         if all(name in self.fields for name in TIME_FIELDS):

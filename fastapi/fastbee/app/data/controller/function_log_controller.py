@@ -14,22 +14,22 @@ class FunctionLogController(BaseController):
     def __init__(self) -> None:
         self.functionLogService = container.bean("com.fastbee.iot.service.IFunctionLogService")
 
-    def list(self, functionLog: FunctionLog) -> TableDataInfo:  # 查询服务下发日志列表
+    def list(self, functionLog: FunctionLog) -> TableDataInfo:  # 查询设备服务下发日志列表
         self.startPage()
         return self.getDataTable(self.functionLogService.selectFunctionLogList(functionLog))
 
-    def export(self, response, functionLog: FunctionLog) -> None:  # 导出服务下发日志列表
+    def export(self, response, functionLog: FunctionLog) -> None:  # 导出设备服务下发日志列表
         rows = self.functionLogService.selectFunctionLogList(functionLog)
         ExcelUtil(FunctionLog).exportExcel(response, rows, "设备服务下发日志数据")
 
-    def getInfo(self, id: int) -> AjaxResult:  # noqa: N802, A002  # 获取服务下发日志详细信息
+    def getInfo(self, id: int) -> AjaxResult:  # noqa: N802, A002  # 获取设备服务下发日志详细信息
         return AjaxResult.success(self.functionLogService.selectFunctionLogById(id))
 
-    def add(self, functionLog: FunctionLog) -> AjaxResult:  # 新增服务下发日志
+    def add(self, functionLog: FunctionLog) -> AjaxResult:  # 新增设备服务下发日志
         return self.toAjax(self.functionLogService.insertFunctionLog(functionLog))
 
-    def edit(self, functionLog: FunctionLog) -> AjaxResult:  # 修改服务下发日志
+    def edit(self, functionLog: FunctionLog) -> AjaxResult:  # 修改设备服务下发日志
         return self.toAjax(self.functionLogService.updateFunctionLog(functionLog))
 
-    def remove(self, ids: list) -> AjaxResult:  # 删除服务下发日志
+    def remove(self, ids: list) -> AjaxResult:  # 删除设备服务下发日志
         return self.toAjax(self.functionLogService.deleteFunctionLogByIds(ids))

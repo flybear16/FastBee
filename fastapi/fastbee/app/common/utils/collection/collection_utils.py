@@ -15,7 +15,7 @@ def startPage(items: list | None, pageNum: int | None, pageSize: int | None) -> 
         return None
     if pageSize is None:  # count % pageSize: unboxed into an int
         raise NullPointerException(None)
-    count = len(items)  # 记录总数
+    count = len(items)
     try:
         pageCount = count // pageSize if count % pageSize == 0 else count // pageSize + 1
     except ZeroDivisionError:

@@ -169,7 +169,6 @@ def _seed_product(beans: _Beans) -> None:
     )
 
 
-# ---------------------------------------------------------------- the sandbox
 
 
 @pytest.mark.parametrize(
@@ -246,7 +245,6 @@ def test_json_namespace_fails_on_an_array_like_hutools_parseobj() -> None:
         evaluate(code, script_variables(context))
 
 
-# ---------------------------------------------------------------- the context surface
 
 
 def test_msg_context_reads_and_writes_both_ways() -> None:
@@ -314,7 +312,6 @@ def test_placeholders_on_an_empty_context_throws_like_java() -> None:
         MsgContext().placeholders("${topic}")
 
 
-# ---------------------------------------------------------------- the script run
 
 
 def test_failing_script_leaves_partial_mutations_and_the_next_script_still_runs(beans) -> None:
@@ -401,7 +398,6 @@ def test_the_binding_the_script_sees(beans) -> None:
     ]
 
 
-# ---------------------------------------------------------------- getDeviceDetail
 
 
 def test_get_device_detail_reads_the_cache_and_skips_the_database(beans) -> None:
@@ -444,7 +440,6 @@ def test_get_device_detail_of_an_unknown_serial_is_none(beans) -> None:
     assert "device:msg:nobody" not in _cache(beans).store
 
 
-# ------------------------------------------------------- validation: the API's view of the compiler
 
 
 def _validator():

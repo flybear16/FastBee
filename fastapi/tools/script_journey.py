@@ -104,7 +104,6 @@ FUNCTION_LOGS_SQL = (
     "message_id, model_name, create_time, mode, user_id FROM iot_function_log ORDER BY id"
 )
 
-# ---------------------------------------------------------------- the script texts
 
 # the Python translation of the seed's Groovy rule (the candidate's seed text after the PUT)
 SEED_PYTHON = """#消息转发规则
@@ -318,7 +317,6 @@ def uplink_rows_none(side: Side, before: int, timeout: float = 3.0) -> int:
     return len(uplink_rows(side)) - before
 
 
-# ---------------------------------------------------------------- the run
 
 
 def run(side: Side) -> None:
@@ -395,7 +393,6 @@ def run(side: Side) -> None:
         subscriptions[suffix] = observer.subscribe(device_topic + suffix, 1)
     step("observer subscribes", subscriptions)
 
-    # ------------------------------------------------- the script rows, before anything
     rows = script_rows(side)
     seed = next((row for row in rows if row["script_id"] == SEED_ID), None)
     assert_true(seed is not None, f"the seed script row {SEED_ID} is missing")
@@ -405,7 +402,6 @@ def run(side: Side) -> None:
     side.note({"seed script text sha": sha_of(script_text(side, SEED_NAME))})
     step("script rows at the start", rows)
 
-    # ------------------------------------------------- P1: the seed rule in the two languages
     if side.name == "candidate":
         # the seed's text becomes the Python translation of the Groovy rule; the oracle keeps
         # its Groovy text and runs the same rule in its own language
@@ -442,7 +438,6 @@ def run(side: Side) -> None:
     )
     rows_seen = len(got["uplink_logs"])
 
-    # ------------------------------------------------- P2: an array payload fails the rule
     step("array payload fails the rule and is processed", {
         "pubacked": post('[{"id":"temperature","value":"99"}]'),
         "received": received(1),
@@ -456,7 +451,6 @@ def run(side: Side) -> None:
     assert_true(tslv_holds(got["tslv"], "temperature", "99"), "the TSLV temperature did not become 99")
     rows_seen = len(got["uplink_logs"])
 
-    # ------------------------------------------------- P3: a script that fails half-way
     fail_id = new_script("journey半途失败脚本", 2, 1, HALF_FAIL_GROOVY, HALF_FAIL_PYTHON)
     rows_before = script_rows(side)
     assert_true(any(row["script_id"] == fail_id and row["enable"] == 1 for row in rows_before), "the half-fail script row is not enabled")
@@ -484,7 +478,6 @@ def run(side: Side) -> None:
     assert_true(all(row["script_id"] != fail_id for row in rows_after), "the half-fail row survived the delete")
     step("half-fail script deleted", rows_after)
 
-    # ------------------------------------------------- P4a: two enabled scripts in order
     co2_id = new_script("journey追加co2", 2, 1, APPEND_CO2_GROOVY, APPEND_CO2_PYTHON)
     humidity_id = new_script("journey追加湿度", 3, 1, APPEND_HUMIDITY_GROOVY, APPEND_HUMIDITY_PYTHON)
     step("two append scripts created", script_rows(side))
@@ -508,7 +501,6 @@ def run(side: Side) -> None:
     )
     rows_seen = len(got["uplink_logs"])
 
-    # ------------------------------------------------- P4b: a fourth script, then disabled
     reset_id = new_script("journey追加reset", 4, 1, APPEND_RESET_GROOVY, APPEND_RESET_PYTHON)
 
     step("the enabled fourth script appends too", {
@@ -540,7 +532,6 @@ def run(side: Side) -> None:
     assert_true(ids == ["temperature", "co2", "humidity"], f"a disabled script ran: {ids}")
     assert_true(tslv_holds(got["tslv"], "temperature", "32"), "the TSLV temperature did not become 32")
 
-    # ------------------------------------------------- P4c: the event-2 rewrite of an invocation
     rewrite_id = new_script("journey改写下发", 1, 2, REWRITE_GROOVY, REWRITE_PYTHON)
     step("event-2 script created", script_rows(side))
 
@@ -565,7 +556,6 @@ def run(side: Side) -> None:
     assert_true(frame["payload"] == '[{"id":"switch","value":"script"}]', f"the invocation payload was not rewritten: {frame['payload']}")
     assert_true(got["function_logs"] and got["function_logs"][-1]["identify"] == "switch", "the invocation wrote no function log")
 
-    # ------------------------------------------------- P5: the device:msg cache
     client = harness.harness_redis(side.redis_index)
     raw = client.get(f"device:msg:{OBSERVER_SN}")
     assert_true(raw is not None, f"device:msg:{OBSERVER_SN} was not written")
@@ -593,7 +583,6 @@ def run(side: Side) -> None:
     side.note({"created script ids": [fail_id, co2_id, humidity_id, reset_id, rewrite_id]})
 
 
-# ---------------------------------------------------------------- the two against each other
 
 
 def main() -> int:

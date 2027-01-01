@@ -18,7 +18,6 @@ class _GuavaArgumentError(ValueError):
     """java.lang.IllegalArgumentException, the exception Guava's parsing throws."""
 
 
-# ---------------------------------------------------------------- InetAddresses
 
 
 def isInetAddress(ipString: str | None) -> bool:  # noqa: N802
@@ -112,7 +111,7 @@ def _parse_octet(ipString: str, begin: int, end: int) -> int:  # noqa: A002
     if length <= 0 or length > 3:
         raise _NumberFormatException()
     if length > 1 and ipString[begin] == "0":
-        raise _NumberFormatException()  # no leading zero
+        raise _NumberFormatException()
     octet = 0
     for i in range(begin, end):
         octet *= 10
@@ -134,7 +133,7 @@ def _text_to_numeric_format_v6(ipString: str) -> bytes | None:  # noqa: A002
     for i in range(len(ipString) - 1):
         if ipString[i] == ":" and ipString[i + 1] == ":":
             if skip:
-                return None  # more than one '::'
+                return None
             skip = True
             parts_size += 1
             if i == 0:
@@ -251,7 +250,6 @@ class _NumberFormatException(Exception):
     """java.lang.NumberFormatException inside the byte parsers."""
 
 
-# ---------------------------------------------------------------- HostAndPort
 
 
 class HostAndPort:
@@ -278,15 +276,13 @@ class HostAndPort:
         else:
             colon_pos = hostPortString.find(":")
             if colon_pos >= 0 and hostPortString.find(":", colon_pos + 1) == -1:
-                # Exactly one colon: split into host "host" and port "port".
                 host = hostPortString[:colon_pos]
                 port_string = hostPortString[colon_pos + 1 :]
             else:
-                # 0 or n colons: make the whole string the host.
                 host = hostPortString
                 has_brackets = colon_pos >= 0
         port = HostAndPort.NO_PORT
-        if port_string:  # Strings.isNullOrEmpty
+        if port_string:
             if not (port_string.startswith("+") or all(_is_ascii(char) for char in port_string)):
                 raise _GuavaArgumentError(f"Unparseable port number: {hostPortString}")
             try:

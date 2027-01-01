@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.impl.MessageInvokerImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/impl/MessageInvokerImpl.java)."""
 
+
 from __future__ import annotations
 
 import logging
@@ -24,14 +25,14 @@ from fastbee.web.text import java_parse_double, java_parse_int, java_parse_long
 
 log = logging.getLogger("com.fastbee.sip.server.impl.MessageInvokerImpl")
 
-mapper = object()  # static XmlMapper mapper
+mapper = object()
 
 
 class MessageInvokerImpl:
     def __init__(self) -> None:
-        self.sipFactory = SipFactory.getInstance()  # @Autowired SipFactory  # noqa: N806
+        self.sipFactory = SipFactory.getInstance()
         self.sipConfigService = container.bean("com.fastbee.sip.service.ISipConfigService")  # noqa: N806
-        self.sipserver = sip_layer.udpSipServer()  # @Qualifier("udpSipServer") SipProvider
+        self.sipserver = sip_layer.udpSipServer()
 
     def sendRequest(  # noqa: N802
         self,
@@ -43,7 +44,7 @@ class MessageInvokerImpl:
         to_tag: str | None,
         *headers,
     ) -> None:
-        id = int((random.random() * 9 + 1) * 100000)  # noqa: A001  # (int) ((Math.random() * 9 + 1) * 100000)
+        id = int((random.random() * 9 + 1) * 100000)
         self.createTransaction(
             request_method, body_builder(id), device.deviceSipId, device, via_tag, from_tag, to_tag, *headers
         )
@@ -193,11 +194,11 @@ class MessageInvokerImpl:
             if request.getMethod() not in ("MESSAGE", "NOTIFY", "SUBSCRIBE") or request.getRawContent() is None:
                 return None
             content = request.getRawContent().decode("GB2312")
-            jsonNode = ElementTree.fromstring(_without_declaration(content))  # mapper.readTree(content)
-            cmdTypeNode = jsonNode.find("CmdType")  # jsonNode.get("CmdType")
+            jsonNode = ElementTree.fromstring(_without_declaration(content))
+            cmdTypeNode = jsonNode.find("CmdType")
             if cmdTypeNode is None:  # .asText() on a missing node
                 raise NullPointerException(None)
-            cmdType = cmdTypeNode.text or ""  # noqa: N815  .asText()
+            cmdType = cmdTypeNode.text or ""
             converter = valueConverter.get(cmdType)
             if converter is not None:
                 return converter(content)
@@ -408,7 +409,6 @@ def jsonNodeToObject(content: str, target_type) -> object:  # noqa: N802
     return _xml_to_object(content, target_type)
 
 
-# static Map<String, Function<String, SipMessage>> valueConverter
 valueConverter: dict[str, object] = {
     "DeviceInfo": lambda xml: jsonNodeToObject(xml, GB28181Device),
     "Keepalive": lambda xml: jsonNodeToObject(xml, KeepaliveMessage),

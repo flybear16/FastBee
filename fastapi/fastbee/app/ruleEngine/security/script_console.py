@@ -48,7 +48,4 @@ def _string_of(value) -> str:
 
 def _java_format(format: str, args: tuple) -> str:
     """String.format: the common %s/%d conversions through Python's own formatting."""
-    try:
-        return format % args if args else format
-    except (TypeError, ValueError):  # noqa: PIE799 -- a script's own format mistake is its failure
-        return format
+    return format % args if args else format

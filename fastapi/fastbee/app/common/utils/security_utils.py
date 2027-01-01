@@ -35,7 +35,6 @@ class Authentication:
         self.principal = principal
 
 
-# ---------------------------------------------------------------- password
 
 
 def encryptPassword(password: str | None) -> str:
@@ -44,6 +43,15 @@ def encryptPassword(password: str | None) -> str:
     if password is None:
         raise JavaError("rawPassword cannot be null", "java.lang.IllegalArgumentException")
     return bcrypt.hashpw(password.encode("utf-8")[:72], bcrypt.gensalt(rounds=10, prefix=b"2a")).decode()
+
+
+def _checkpw_pre_2a(encodedPassword: str, rawPassword: str) -> bool:
+    """BCrypt.checkpw against a $2$ (pre-2a) hash: streamtowords reads a zero-length salt
+    array on an empty password and raises ArrayIndexOutOfBoundsException("0"), and no hash
+    this encoder writes ($2a$) can match a $2$ record, so every other password reads false."""
+    if rawPassword == "":
+        raise JavaError("0", "java.lang.ArrayIndexOutOfBoundsException")
+    return False
 
 
 def matchesPassword(rawPassword: str | None, encodedPassword: str | None) -> bool:
@@ -56,12 +64,7 @@ def matchesPassword(rawPassword: str | None, encodedPassword: str | None) -> boo
             log.warning("Encoded password does not look like BCrypt")
             return False
         if encodedPassword.startswith("$2$"):
-            # a hash from the algorithm before 2a: Spring clears the first password byte at the end of
-            # hashpw, which fails for an empty password; any other password cannot match a hash this
-            # encoder ever wrote
-            if rawPassword == "":
-                raise JavaError("0", "java.lang.ArrayIndexOutOfBoundsException")
-            return False
+            return _checkpw_pre_2a(encodedPassword, rawPassword)
         try:
             return bcrypt.checkpw(rawPassword.encode("utf-8")[:72], encodedPassword.encode("utf-8"))
         except ValueError:
@@ -71,7 +74,6 @@ def matchesPassword(rawPassword: str | None, encodedPassword: str | None) -> boo
     return False
 
 
-# ---------------------------------------------------------------- request
 
 
 def getAuthentication() -> Authentication | None:

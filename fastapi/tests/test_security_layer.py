@@ -76,7 +76,6 @@ def admin():
     )
 
 
-# ---------------------------------------------------------------- tokens and sessions
 
 
 def test_create_token_stores_the_session_under_both_keys(client, cache):
@@ -216,7 +215,6 @@ def token_service_now():
     return time.time_ns() // 1_000_000
 
 
-# ---------------------------------------------------------------- permissions and the login user
 
 
 def test_security_utils_without_a_login():
@@ -319,7 +317,6 @@ def test_roles():
         )
 
 
-# ---------------------------------------------------------------- password retries
 
 
 def test_retry_counter_locks_the_account(client, cache):
@@ -382,7 +379,6 @@ def test_social_validate(client, cache):
         assert ctx.auth_context is None and UsernamePasswordAuthenticationToken(None).getName() == ""
 
 
-# ---------------------------------------------------------------- client address
 
 
 def test_get_ip_addr_header_order():

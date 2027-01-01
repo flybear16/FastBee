@@ -18,13 +18,13 @@ def toHexString(data: bytes) -> str:  # noqa: N802
 
 class DigestAuthUtil:
     def __init__(self) -> None:
-        self.messageDigest = hashlib.md5  # MessageDigest.getInstance(DEFAULT_ALGORITHM)
+        self.messageDigest = hashlib.md5
 
     def _digest(self, text: str) -> str:
         return toHexString(hashlib.md5(text.encode()).digest())
 
     def generateNonce(self) -> str:  # noqa: N802
-        pad = random.getrandbits(64)  # rand.nextLong()
+        pad = random.getrandbits(64)
         nonceString = str(int(time.time() * 1000)) + str(pad)
         return toHexString(hashlib.md5(nonceString.encode()).digest())
 
@@ -78,7 +78,7 @@ class DigestAuthUtil:
             return False
         qop = authHeader.getQop()
         nc = authHeader.getNonceCount()
-        ncStr = "00000000" if nc == -1 else format(nc, "08d")  # noqa: N806  # new DecimalFormat("00000000")
+        ncStr = "00000000" if nc == -1 else format(nc, "08d")
         A1 = username + ":" + realm + ":" + _text(password)  # noqa: N806
         A2 = request.getMethod().upper() + ":" + str(uri)  # noqa: N806
         HA1, HA2 = self._digest(A1), self._digest(A2)  # noqa: N806

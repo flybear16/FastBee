@@ -64,7 +64,7 @@ def events(html_content: str):
                     html_lexer.canonical_element_name(html_content[token.start + 2 : token.end]),
                 )
                 while lexer.has_next() and lexer.next().type != HtmlTokenType.TAGEND:
-                    pass  # skip the tokens until the ">"
+                    pass
             else:
                 attrs: list[str] = []
                 attrs_ready_for_name = True

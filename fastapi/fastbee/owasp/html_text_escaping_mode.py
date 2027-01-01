@@ -14,7 +14,6 @@ class HtmlTextEscapingMode(Enum):
     VOID = 6
 
 
-# ESCAPING_MODES: the canonical tag name and its mode
 ESCAPING_MODES = {
     "iframe": HtmlTextEscapingMode.CDATA,
     "listing": HtmlTextEscapingMode.CDATA_SOMETIMES,

@@ -11,7 +11,6 @@ from fastbee.web.errors import JavaError
 class TestController2:
     def __init__(self) -> None:
         self.deviceMapper = container.bean("com.fastbee.iot.mapper.DeviceMapper")
-        # IDeviceService is injected too, but add() never reads it; it comes with the IoT module.
 
     def add(self) -> None:
         deviceNumbers = {"D1PGLPG58K88", "D1F0L7P84D8Z", "D1F0L7P84D8Z_2"}

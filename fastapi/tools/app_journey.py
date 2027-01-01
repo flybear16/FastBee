@@ -272,7 +272,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         record["steps"].append({"name": name, "method": method, "path": path, **entry})
         return entry
 
-    # ---------------------------------------------------------------- the language CRUD
     call("language_list", "GET", "/app/language/list?pageNum=1&pageSize=10")
     call("language_list_like", "GET", "/app/language/list?langName=English")
     for language_id in (2, 3, 4):
@@ -294,7 +293,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
     call("language_delete_new", "DELETE", "/app/language/5")
     call("language_get_deleted", "GET", "/app/language/5")
 
-    # ---------------------------------------------------------------- the seeded user's preferences
     call("preferences_get_1", "GET", "/app/preferences/1")
     call("preferences_list", "GET", "/app/preferences/list?pageNum=1&pageSize=10")
     call(
@@ -312,7 +310,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
     )
     call("preferences_export", "POST", "/app/preferences/export")
 
-    # ---------------------------------------------------------------- a social platform configured
     call(
         "platform_add",
         "POST",
@@ -350,7 +347,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         },
     )
 
-    # ---------------------------------------------------------------- the third-party login
     call("render", "GET", "/auth/render/wechat_open_web")
     call("render_unknown_source", "GET", "/auth/render/not_a_platform")
     call("render_unconfigured", "GET", "/auth/render/qq_open_web")
@@ -402,7 +398,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         },
     )
 
-    # ---------------------------------------------------------------- the WeChat endpoints
     call(
         "mobile_platform_add",
         "POST",
@@ -497,7 +492,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         {"verifyType": 1, "password": "admin123"},
     )
 
-    # ---------------------------------------------------------------- cleanups over the added rows
     call(
         "platform_delete",
         "DELETE",

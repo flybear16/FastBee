@@ -319,7 +319,7 @@ class HtmlInputSplitter(_AbstractTokenStream):
                             type = HtmlTokenType.TAGBEGIN
                         else:
                             type = HtmlTokenType.TEXT
-        if type is None:  # text up to the next "<"
+        if type is None:
             while end < limit and input[end] != "<":
                 end += 1
             type = HtmlTokenType.TEXT

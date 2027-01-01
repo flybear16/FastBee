@@ -108,7 +108,6 @@ def substring(value: str | None, start: int, end: int) -> str:
     return value[max(start, 0) : max(end, 0)]
 
 
-# ---- org.apache.commons.lang3.StringUtils, which the Java class extends
 
 
 def capitalize(text: str | None) -> str | None:
@@ -231,7 +230,7 @@ def stripEnd(value: str | None, strip_chars: str | None) -> str | None:  # noqa:
         if strip_chars is None:
             if not java_is_whitespace(char):
                 break
-        elif not strip_chars or char not in strip_chars:  # an empty set strips nothing
+        elif not strip_chars or char not in strip_chars:
             break
         end -= 1
     return value[:end]
@@ -292,7 +291,6 @@ def ishttp(link: str | None) -> bool:
     return startsWithAny(link, HTTP, HTTPS)
 
 
-# ---------------------------------------------------------------- String.replaceFirst / replaceAll
 
 _ILLEGAL_ARGUMENT = "java.lang.IllegalArgumentException"
 
@@ -381,7 +379,6 @@ def replaceFirst(text: str | None, regex: str | None, replacement: str | None, *
     return text[: match.start()] + _expanded(replacement, match) + text[match.end() :]
 
 
-# ---------------------------------------------------------------- FastBee's own containsAny
 
 
 def containsAny(collection: Any, *array: str | None) -> bool:  # noqa: N802

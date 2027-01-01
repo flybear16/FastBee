@@ -90,7 +90,6 @@ def getCombineKey(rateLimiter: RateLimiter, endpoint) -> str:  # noqa: N802
         stringBuffer += ip_utils.getIpAddr() + "-"
     elif rateLimiter.limit_type("USER"):
         stringBuffer += _user_id_text() + "-"
-    # targetClass.getName() of the method the annotation sits on
     stringBuffer += endpoint.controller + "-" + endpoint.action
     return stringBuffer
 

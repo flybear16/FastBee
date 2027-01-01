@@ -193,7 +193,7 @@ class TagBalancingHtmlStreamEventReceiver:
     def close_tag(self, element_name: str) -> None:
         canon_element_name = canonical_element_name(element_name)
         el_index = METADATA.index_for_name(canon_element_name)
-        if el_index == UNRECOGNIZED_TAG:  # an unrecognized end tag goes through
+        if el_index == UNRECOGNIZED_TAG:
             if len(self.open_elements) < self.nesting_limit:
                 self.underlying.close_tag(element_name)
             return
@@ -218,7 +218,7 @@ class TagBalancingHtmlStreamEventReceiver:
                 if SCOPES_BY_ELEMENT[open_element_index] & blocking_scopes:
                     break
         if index < 0:
-            return  # do not close what was not opened
+            return
         last = len(open_elements) - 1
         while last > index:
             unclosed = open_elements.pop(last)

@@ -240,7 +240,6 @@ async def _catalog_stub() -> dict:
     return {}
 
 
-# ---------------------------------------------------------------- running it
 
 
 class _TomcatPage:

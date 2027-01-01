@@ -98,7 +98,6 @@ _VAGUE = ("Object", "Number", "Serializable", "Comparable", "")
 _LOCAL_DATES = ("LocalDateTime", "java.time.LocalDateTime")
 
 
-# ---------------------------------------------------------------- write
 
 
 class _Options:
@@ -174,7 +173,7 @@ def _text(value: Any, declared: str, field=None) -> str:
         return "null"
     if isinstance(value, bool):
         return "true" if value else "false"
-    if isinstance(value, str):  # a JavaEnum prints its constant name
+    if isinstance(value, str):
         return json_string(value)
     if isinstance(value, dt.datetime):
         if base in _DATES or base in _LOCAL_DATES or not _class_names():
@@ -327,7 +326,7 @@ def _bean(value: JavaBean, base: str) -> str:
         if item is None or _left_out(item, field, drops):
             continue
         members.append((field.out_name, _text(item, field.java_type, field)))
-    members.sort()  # the getters' names, in Java String order
+    members.sort()
     body = ",".join(f"{json_string(name)}:{text}" for name, text in members)
     if _class_names() and base != type(value).__name__:
         return "{" + '"@type":' + json_string(type(value).__java_name__) + ("," + body if body else "") + "}"
@@ -356,7 +355,6 @@ def _left_out(item: Any, field: Any, drops: frozenset[str]) -> bool:
     return isinstance(item, (dict, list)) and len(item) == 0
 
 
-# ---------------------------------------------------------------- read
 
 
 class _Number:
@@ -1041,7 +1039,6 @@ def _fill(bean: JavaBean, members: dict) -> JavaBean:
     return bean
 
 
-# ---------------------------------------------------------------- JSONObject getters
 # JSONObject.getXxx over a member of an untyped tree (2.0.53, JSONObject.java; measured by the
 # `getters` mode of tests/oracle/Fastjson2Oracle.java).
 

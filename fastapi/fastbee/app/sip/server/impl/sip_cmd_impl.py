@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.impl.SipCmdImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/impl/SipCmdImpl.java)."""
 
+
 from __future__ import annotations
 
 import logging
@@ -28,7 +29,7 @@ class SipCmdImpl:
         self.zlmApiUtils = container.bean("com.fastbee.sip.util.ZlmApiUtils")  # noqa: N806
         self.videoSessionManager = container.bean("com.fastbee.sip.server.VideoSessionManager")  # noqa: N806
         self.inviteService = container.bean("com.fastbee.sip.service.IInviteService")  # noqa: N806
-        self.sipserver = sip_layer.udpSipServer()  # @Qualifier("udpSipServer") SipProvider
+        self.sipserver = sip_layer.udpSipServer()
 
     def playStreamCmd(self, device, channelId: str, record: bool):  # noqa: N802
         try:
@@ -68,7 +69,7 @@ class SipCmdImpl:
             invite.port = info.port
             log.warn("playStreamCmd invite: %s", invite)
             self.inviteService.updateInviteInfo(info, invite)
-            info.playRequestedAt = int(time.time() * 1000)  # System.currentTimeMillis()
+            info.playRequestedAt = int(time.time() * 1000)
             self.streamSession.put(info, transaction)
             return info
         except (SipException, ParseException, InvalidArgumentException):
@@ -187,10 +188,10 @@ class SipCmdImpl:
             content.append("a=fmtp:99 profile-level-id=3\r\n")
             content.append("a=rtpmap:98 H264/90000\r\n")
             content.append("a=rtpmap:97 MPEG4/90000\r\n")
-            if streamMode == "TCP-PASSIVE":  # tcp被动模式
+            if streamMode == "TCP-PASSIVE":
                 content.append("a=setup:passive\r\n")
                 content.append("a=connection:new\r\n")
-            elif streamMode == "TCP-ACTIVE":  # tcp主动模式
+            elif streamMode == "TCP-ACTIVE":
                 content.append("a=setup:active\r\n")
                 content.append("a=connection:new\r\n")
         else:
@@ -204,13 +205,13 @@ class SipCmdImpl:
             content.append("a=rtpmap:96 PS/90000\r\n")
             content.append("a=rtpmap:97 MPEG4/90000\r\n")
             content.append("a=rtpmap:98 H264/90000\r\n")
-            if streamMode == "TCP-PASSIVE":  # tcp被动模式
+            if streamMode == "TCP-PASSIVE":
                 content.append("a=setup:passive\r\n")
                 content.append("a=connection:new\r\n")
-            elif streamMode == "TCP-ACTIVE":  # tcp主动模式
+            elif streamMode == "TCP-ACTIVE":
                 content.append("a=setup:active\r\n")
                 content.append("a=connection:new\r\n")
         if info.type == SessionType.download:
             content.append("a=downloadspeed:" + java_str(info.downloadSpeed) + "\r\n")
-        content.append("y=" + java_str(info.ssrc) + "\r\n")  # ssrc
+        content.append("y=" + java_str(info.ssrc) + "\r\n")
         return "".join(content)

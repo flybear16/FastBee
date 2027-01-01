@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.msg.ConfigDownload (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/msg/ConfigDownload.java)."""
 
+
 from __future__ import annotations
 
 from fastbee.app.sip.server.sip_message import SipMessage
@@ -16,11 +17,11 @@ class ConfigDownload(SipMessage):
     )
 
     def __init__(self) -> None:
-        self.deviceId: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "DeviceID")
+        self.deviceId: str | None = None
         self.sn: str | None = None  # noqa: N806
-        self.configType: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "ConfigType")
-        self.basicParam = None  # BasicParam  # noqa: N806
-        self.videoParamOp = None  # VideoParamOp  # noqa: N806
+        self.configType: str | None = None
+        self.basicParam = None
+        self.videoParamOp = None
 
     def toXml(self, sn: int, charset: str) -> str:  # noqa: N802
         joiner = [
@@ -36,13 +37,14 @@ class ConfigDownload(SipMessage):
 
         joiner += [
             "<Info></Info>",
+        """JSON.toJSONString(this, SerializerFeature.PrettyFormat)."""
             "</Query>",
         ]
 
         return "\r\n".join(joiner)
 
     def __str__(self) -> str:
-        """JSON.toJSONString(this, SerializerFeature.PrettyFormat)."""
+
         from fastbee.fastjson import dumps
 
         return dumps(self, class_names=False)

@@ -200,7 +200,7 @@ class MqttMessagePublishImpl:
 
     # 4.发布属性, delay 延时，秒为单位
     def publishProperty(self, productId: int | None, deviceNum: str | None, thingsList: list | None, delay: int) -> None:  # noqa: N802
-        pre = ""  # the $delayed prefix the Java code builds and never uses  # noqa: F841
+        pre = ""  # noqa: F841
         if delay > 0:
             pre = "$delayed/" + str(delay) + "/"  # noqa: F841 -- built and unread, as in Java
         topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("FUNCTION_GET"))
@@ -211,7 +211,7 @@ class MqttMessagePublishImpl:
 
     # 5.发布功能, delay 延时，秒为单位
     def publishFunction(self, productId: int | None, deviceNum: str | None, thingsList: list | None, delay: int) -> None:  # noqa: N802
-        pre = ""  # the $delayed prefix the Java code builds and never uses  # noqa: F841
+        pre = ""  # noqa: F841
         if delay > 0:
             pre = "$delayed/" + str(delay) + "/"  # noqa: F841 -- built and unread, as in Java
         topic = self.topicsUtils.buildTopic(productId, deviceNum, _topic_type("FUNCTION_GET"))

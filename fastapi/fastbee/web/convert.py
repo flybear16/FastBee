@@ -72,7 +72,6 @@ def _wrap(value: int, bits: int) -> int:
     return (value + 2 ** (bits - 1)) % 2**bits - 2 ** (bits - 1)
 
 
-# ---------------------------------------------------------------- Integer.parseInt / Long.parseLong
 
 
 def _digit(char: str, radix: int) -> int:
@@ -121,7 +120,6 @@ def parseInt(text: str) -> int:
     return parseRadix(text, 10, 32)
 
 
-# ---------------------------------------------------------------- NumberUtils.parseNumber
 
 
 def isHexNumber(value: str) -> bool:
@@ -245,7 +243,6 @@ def _parse_number(text: str, java_type: str) -> int | float | Decimal:
     raise TypeError(f"no number editor for {java_type}")
 
 
-# ---------------------------------------------------------------- booleans
 
 _TRUE, _FALSE = {"true", "on", "yes", "1"}, {"false", "off", "no", "0"}
 
@@ -273,7 +270,6 @@ def to_bool_cs(text: str | None) -> bool | None:
     return _boolean(value.lower(), f"Invalid boolean value '{text}'")
 
 
-# ---------------------------------------------------------------- dates
 
 _TOKEN = re.compile(r"([yMdhHmsS])\1*|([^yMdhHmsS]+)")
 _DIGITS = r"(\s*)(\d+)"  # a field skips the whitespace before it; \d is any Unicode decimal digit

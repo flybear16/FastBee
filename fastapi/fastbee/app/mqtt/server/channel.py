@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import socket
 from typing import Any
 
 from fastbee.app.mqtt.codec.mqtt_encoder import doEncode
@@ -59,7 +58,7 @@ class ChannelFuture:
     def addListener(self, listener) -> "ChannelFuture":
         try:
             listener(self)
-        except Exception:  # noqa: BLE001 -- a listener error must not reach the writer
+        except Exception:  # noqa: BLE001
             log.exception("write listener failed")
         return self
 
@@ -134,14 +133,6 @@ def peer_address(peername: tuple[str, int] | None) -> InetSocketAddress:
     """The InetSocketAddress of a socket peername; unknown when the socket is gone."""
     if not peername:
         return InetSocketAddress("unknown", 0)
-    host = peername[0]
-    try:
-        info = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
-        if info:
-            # socketAddress.getAddress().getHostAddress(): the textual address it was built with
-            host = peername[0]
-    except OSError:
-        pass
     return InetSocketAddress(peername[0], peername[1])
 
 

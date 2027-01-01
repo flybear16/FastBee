@@ -199,7 +199,6 @@ def raw(method: str, path: str, headers: list[tuple[str, str]], body: bytes, por
     return int(lines[0].split()[1]), wire, rest
 
 
-# ---------------------------------------------------------------- the recorded anonymous layer
 
 
 def test_every_protected_route_answers_401_like_the_oracle(application):
@@ -281,7 +280,6 @@ def test_welcome_and_logout(application):
     )
 
 
-# ---------------------------------------------------------------- routing verdicts, live
 
 METHODS = ("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS", "HEAD")
 PATHS = (
@@ -427,7 +425,6 @@ def test_cors_headers_match_the_live_server(application, oracle_token, headers, 
     assert ours == theirs, f"oracle: {theirs}\ncandidate: {ours}"
 
 
-# ---------------------------------------------------------------- binding errors, live
 
 BINDING = [
     "GET /sip/mediaserver/check",
@@ -625,7 +622,6 @@ def test_the_error_page_carries_the_same_header():
     ]  # Boot writes the page through a view: no length, the body in chunks
 
 
-# ---------------------------------------------------------------- response.reset(), live
 
 
 def test_a_reset_response_keeps_only_what_was_written_after_it(application, oracle_token, monkeypatch):
@@ -689,7 +685,6 @@ def test_a_reset_response_keeps_only_what_was_written_after_it(application, orac
         delete_everything()
 
 
-# ---------------------------------------------------------------- the rate limiter aspect
 
 
 def candidate_token() -> str:
@@ -750,7 +745,6 @@ def test_rate_limiter_leaves_the_same_key_and_value(oracle_token):
         candidate.close()
 
 
-# ---------------------------------------------------------------- a String to an enum, live
 
 
 @pytest.mark.parametrize(

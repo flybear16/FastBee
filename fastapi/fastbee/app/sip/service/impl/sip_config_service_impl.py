@@ -1,4 +1,5 @@
 """com.fastbee.sip.service.impl.SipConfigServiceImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/SipConfigServiceImpl.java):
+
 sip系统配置Service业务层处理."""
 
 from __future__ import annotations

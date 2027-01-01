@@ -33,7 +33,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.message.response.cmdType.Ca
 
 
 class CatalogHandler(ReqAbstractHandler, IMessageHandler):
-    def __init__(self, responseMessageHandler) -> None:  # @Autowired ResponseMessageHandler
+    def __init__(self, responseMessageHandler) -> None:
         super().__init__()
         self.responseMessageHandler = responseMessageHandler  # noqa: N815
         self.sipDeviceChannelService = container.bean("com.fastbee.sip.service.ISipDeviceChannelService")  # noqa: N815
@@ -50,7 +50,7 @@ class CatalogHandler(ReqAbstractHandler, IMessageHandler):
                 return
             deviceListIterator = deviceListElement.elementIterator()  # noqa: N815
             if deviceListIterator is not None:
-                while True:  # while (deviceListIterator.hasNext())
+                while True:
                     itemDevice = next(deviceListIterator, None)  # noqa: N815
                     if itemDevice is None:
                         break
@@ -58,8 +58,8 @@ class CatalogHandler(ReqAbstractHandler, IMessageHandler):
                         continue
                 self.responseAck(evt)
         except (ParseException, SipException, InvalidArgumentException) as e:
-            print_stack_trace(e)  # e.printStackTrace()
-        except JavaError as e:  # DocumentException | SAXException
+            print_stack_trace(e)
+        except JavaError as e:
             if not is_xml_error(e):
                 raise
             print_stack_trace(e)
@@ -115,7 +115,7 @@ class CatalogHandler(ReqAbstractHandler, IMessageHandler):
             deviceChannel.status = 1
             deviceChannel.parental = 1
             self.sipDeviceChannelService.updateChannel(device.deviceSipId, deviceChannel)
-            return False  # continue
+            return False
         parentId = getText(itemDevice, "ParentID")  # noqa: N815
         if parentId is not None:
             if "/" in parentId:

@@ -12,7 +12,7 @@ log = logging.getLogger("fastbee")
 
 
 class TopicsUtils:
-    enabled = True  # @Value on the configuration: the default the bean field holds
+    enabled = True
 
     def buildTopic(self, productId: int | None, serialNumber: str | None, type) -> str:  # noqa: A002, N802
         """订阅属性: 如果启动emq 则为 /+/+/property/post, 如果启动netty的mqttBroker 则为
@@ -48,7 +48,6 @@ class TopicsUtils:
         post.qos = qos
         return post
 
-    # /** 从topic中获取IMEI号 IMEI即是设备编号 */
     def parseProductId(self, topic: str) -> int:  # noqa: N802
         values = java_split(topic, "/")
         return int(values[1])

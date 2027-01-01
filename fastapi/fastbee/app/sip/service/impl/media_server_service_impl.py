@@ -1,4 +1,5 @@
 """com.fastbee.sip.service.impl.MediaServerServiceImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/MediaServerServiceImpl.java):
+
 流媒体服务器配置Service业务层处理."""
 
 from __future__ import annotations
@@ -124,7 +125,7 @@ class MediaServerServiceImpl:
         param["hook.timeoutSec"] = "20"
         param["hook.alive_interval"] = "60.0"
 
-        param["rtsp.port"] = _long_to_string(mediaServer.portRtsp)  # getPortRtsp().toString()
+        param["rtsp.port"] = _long_to_string(mediaServer.portRtsp)
         param["rtmp.port"] = _long_to_string(mediaServer.portRtmp)
 
         param["record.appName"] = "record"

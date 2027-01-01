@@ -156,7 +156,6 @@ def reset() -> None:
         _namespaces.clear()
 
 
-# ---------------------------------------------------------------- XML parsing
 
 
 def _parse_file(file: Path) -> tuple[Path, Node]:
@@ -193,7 +192,6 @@ def _parse_file(file: Path) -> tuple[Path, Node]:
     return file, root[0]
 
 
-# ---------------------------------------------------------------- registration
 
 
 def _register_statements(file: Path, root: Node) -> None:
@@ -287,7 +285,6 @@ def _find_result_map(ns: Namespace, ref: str, file: Path, line: int) -> ResultMa
     return rmap
 
 
-# ---------------------------------------------------------------- include expansion
 
 
 def _expand_includes(text: str, children: list[Node], ns: Namespace, file: Path) -> tuple[str, list[Node]]:
@@ -316,7 +313,6 @@ def _expand_includes(text: str, children: list[Node], ns: Namespace, file: Path)
     return text, out
 
 
-# ---------------------------------------------------------------- load-time checks
 
 
 def _check_body(node: Node, file: Path) -> None:

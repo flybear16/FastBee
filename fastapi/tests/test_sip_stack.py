@@ -77,7 +77,6 @@ def mask_nonce(text: str) -> str:
     return re.sub(r'nonce="[0-9a-f]{32}"', 'nonce="N"', text)
 
 
-# ------------------------------------------------------------------ the codec
 
 
 @pytest.fixture
@@ -175,7 +174,6 @@ def test_a_gb2312_body_round_trips():
     device.close()
 
 
-# ------------------------------------------------------------------ the digest check
 
 
 def authorization(uri: str, response: str, **extra) -> str:
@@ -235,7 +233,6 @@ def test_the_nonce_is_32_hex_and_the_challenge_line_keeps_its_order():
     )
 
 
-# ------------------------------------------------------------------ the stack over UDP
 
 
 class _AnsweringListener:
@@ -383,7 +380,6 @@ def test_the_listener_runs_on_sip_numbered_threads(live):
     assert re.fullmatch(r"sip-\d+", names[0])
 
 
-# ------------------------------------------------------------------ the handlers, on fake services
 
 
 class _Services:
@@ -536,7 +532,6 @@ def status_lines(sip) -> list[str]:
     return [text.split("\r\n")[0] for _, text, _ in sip.provider.responses]
 
 
-# ---- MESSAGE: the request processor
 
 
 def test_a_message_from_a_device_without_a_row_is_answered_404(sip):
@@ -572,7 +567,6 @@ def test_a_cmdtype_without_a_handler_is_dropped_without_an_answer(sip):
     assert status_lines(sip) == []
 
 
-# ---- Notify: Keepalive and Alarm
 
 
 def test_a_keepalive_updates_the_row_queries_the_catalog_and_is_answered_200(sip):
@@ -622,7 +616,6 @@ def test_an_alarm_method_the_enum_does_not_know_ends_the_read(sip):
     assert sip.services.mqtt == []
 
 
-# ---- Response: DeviceInfo and Catalog
 
 
 def test_the_device_info_answer_fills_the_row_publishes_the_info_and_is_answered_200(sip):
@@ -674,7 +667,6 @@ def test_a_catalog_answer_with_a_number_that_does_not_parse_ends_the_handler(sip
     assert caught.value.java_class == "java.lang.NumberFormatException"
 
 
-# ---- REGISTER
 
 
 def authorized(text: str = REGISTER, password: str = "12345678") -> str:
@@ -776,7 +768,6 @@ def test_the_system_password_registers_too_and_an_expiry_0_logs_out(sip):
     assert sip.services.calls == []  # 注销成功: nothing is written
 
 
-# ---- what the NIST stack does around the listener (the dialog filter and the transaction rules)
 
 
 def request_of(method: str, branch: str, body: str = "") -> Request:

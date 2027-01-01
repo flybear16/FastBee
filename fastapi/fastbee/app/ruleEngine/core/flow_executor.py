@@ -53,7 +53,7 @@ class Slot:
         self.chainId = chainId  # noqa: N815
         self.requestId = requestId  # noqa: N815
         self.contextBeanMap: dict = {}
-        self.bindingMap: dict = {}  # the keys bindParam hands the script: the lower-first names
+        self.bindingMap: dict = {}
         for bean in contextBeanArray:
             name = type(bean).__name__
             self.contextBeanMap[name] = bean
@@ -87,7 +87,6 @@ class FlowExecutor:
         self.scriptService = container.bean("com.fastbee.iot.service.IScriptService")  # noqa: N815
 
     # LiteFlowChainELBuilder.createChain().setChainName(eChainName).setEL(el).build():
-    # the EL is always THEN(scriptId), so the build only proves the node exists
     def buildChain(self, chainName: str, el: str) -> None:  # noqa: N802, A002
         node_id = el.removeprefix("THEN(").removesuffix(")")
         if self._node(node_id) is None:
@@ -111,7 +110,7 @@ class FlowExecutor:
                 msgContext=msgContext,
             )
             self.scriptExecutor.executeScript(wrap)
-        except Exception as error:  # the chain's failure, what the slot stores
+        except Exception as error:
             cause = error
         finally:
             LFLoggerManager.setRequestId("")

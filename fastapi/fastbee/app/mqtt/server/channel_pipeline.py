@@ -57,7 +57,7 @@ class Pipeline:
             self.last_read = time.monotonic()
             try:
                 messages = self.decoder.feed(self.channel, data)
-            except Exception:  # noqa: BLE001 -- a decoder bug must not kill the loop
+            except Exception:  # noqa: BLE001
                 log.exception("=>mqtt decode failed")
                 continue
             for message in messages:

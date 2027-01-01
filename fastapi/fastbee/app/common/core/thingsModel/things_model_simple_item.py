@@ -35,9 +35,9 @@ class ThingsModelSimpleItem(JavaBean):
         self.remark: str | None = None
         self.timestamp: str | None = None
         self.isBit: bool = False  # noqa: N806
-        if len(arguments) == 3:  # ThingsModelSimpleItem(String id, String value, String remark)
+        if len(arguments) == 3:
             self.id, self.value, self.remark = arguments
-        elif len(arguments) == 4:  # ThingsModelSimpleItem(String id, String value, Integer slaveId, String remark)
+        elif len(arguments) == 4:
             self.id, self.value, self.slaveId, self.remark = arguments
         elif arguments:
             raise TypeError("no Java constructor takes %d arguments" % len(arguments))

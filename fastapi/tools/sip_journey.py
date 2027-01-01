@@ -155,7 +155,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         record["steps"].append({"name": name, "method": method, "path": path, **entry})
         return entry
 
-    # ---------------------------------------------------------------- reads of the seeded rows
     call("device_list", "GET", "/sip/device/list?pageNum=1&pageSize=20")
     for sip_id in DEVICE_SIP_IDS:
         call(f"listchannel_{sip_id}", "GET", f"/sip/device/listchannel/{sip_id}")
@@ -171,7 +170,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
     call("list_rtp_server", "GET", "/sip/mediaserver/listRtpServer")
     call("check_media_server", "GET", "/sip/mediaserver/check?ip=127.0.0.1&port=80&secret=x")
 
-    # ---------------------------------------------------------------- exports of the seeded rows
     call(
         "device_export",
         "POST",
@@ -180,7 +178,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
     call("channel_export", "POST", "/sip/channel/export?pageNum=1&pageSize=20")
     call("media_server_export", "POST", "/sip/mediaserver/export?pageNum=1&pageSize=20")
 
-    # ---------------------------------------------------------------- the snap, a file and a 404
     for name, folder_base in UPLOAD_DIRS.items():
         snap = Path(folder_base) / "snap"
         snap.mkdir(parents=True, exist_ok=True)
@@ -188,7 +185,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
     call("snap", "GET", f"/sip/device/snap/{SNAP_DEVICE}/{SNAP_CHANNEL}")
     call("snap_missing", "GET", "/sip/device/snap/no_such/no_such")
 
-    # ---------------------------------------------------------------- play, ptz and the hooks
     # (this batch's real-data paths: the channels of the seed, the first seeded device)
     channels = db_rows(database, "SELECT device_sip_id, channel_sip_id FROM sip_device_channel ORDER BY id")
     devices = db_rows(database, "SELECT device_sip_id FROM sip_device ORDER BY device_id")
@@ -289,7 +285,6 @@ def run(side: str, base: str, database: str, redis_db: int, folder: Path) -> dic
         call(f"hook_{event}_no_token", "POST", f"/zlmhook/{event}", body)
         call(f"hook_{event}", "POST", f"/zlmhook/{event}?hookToken={HOOK_TOKEN}", body)
 
-    # ---------------------------------------------------------------- writes over real rows
     call("device_add", "POST", "/sip/device", {"deviceSipId": "13030300001170000099", "deviceName": "probe"})
     call(
         "device_edit",

@@ -404,7 +404,6 @@ class ToolController(BaseController):
         return AjaxResult(200, text, None)  # success((String) null): the msg is null
 
 
-# ---------------------------------------------------------------- helpers
 
 
 class _WebhookEvent:

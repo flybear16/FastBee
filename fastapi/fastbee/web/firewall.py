@@ -69,7 +69,7 @@ def _tomcat_path(path: bytes) -> None:
             raise Refused(400, page(400))
     while index < len(path):
         byte = path[index]
-        if byte == 0x25:  # %
+        if byte == 0x25:
             escape = path[index + 1 : index + 3].lower()
             if len(escape) != 2 or any(digit not in _HEX for digit in escape) or escape in _TOMCAT_ENCODED:
                 raise Refused(400, page(400))

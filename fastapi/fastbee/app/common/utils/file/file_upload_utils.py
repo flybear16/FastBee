@@ -133,7 +133,7 @@ def assertAllowed(file: Any, allowedExtension: Any) -> None:  # noqa: N802
 
 def isAllowedExtension(extension: str | None, allowedExtension: Any) -> bool:  # noqa: N802
     for str_ in allowedExtension:
-        if str_.lower() == extension.lower():  # equalsIgnoreCase
+        if str_.lower() == extension.lower():
             return True
     return False
 

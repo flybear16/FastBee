@@ -23,7 +23,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.message.response.cmdType.De
 
 
 class DeviceInfoHandler(ReqAbstractHandler, IMessageHandler):
-    def __init__(self, responseMessageHandler) -> None:  # @Autowired ResponseMessageHandler
+    def __init__(self, responseMessageHandler) -> None:
         super().__init__()
         self.responseMessageHandler = responseMessageHandler  # noqa: N815
         self.sipDeviceService = container.bean("com.fastbee.sip.service.ISipDeviceService")  # noqa: N815
@@ -46,8 +46,8 @@ class DeviceInfoHandler(ReqAbstractHandler, IMessageHandler):
             self.mqttService.publishInfo(device)
             self.responseAck(evt)
         except (ParseException, SipException, InvalidArgumentException) as e:
-            print_stack_trace(e)  # e.printStackTrace()
-        except JavaError as e:  # DocumentException | SAXException
+            print_stack_trace(e)
+        except JavaError as e:
             if not is_xml_error(e):
                 raise
             print_stack_trace(e)

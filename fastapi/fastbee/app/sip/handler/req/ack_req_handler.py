@@ -15,7 +15,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.AckReqHandler")
 class AckReqHandler(ReqAbstractHandler):
     def __init__(self) -> None:
         super().__init__()
-        self.sipListener = sip_layer.gbListener()  # noqa: N815  # the IGBListener bean
+        self.sipListener = sip_layer.gbListener()
         self.afterPropertiesSet()
 
     def afterPropertiesSet(self) -> None:  # noqa: N802

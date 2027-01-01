@@ -35,6 +35,7 @@ The exit status is 1 when anything differs.  Both sides' records are kept under
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
 import shutil
@@ -103,7 +104,6 @@ SQL = {
 }
 
 
-# ---------------------------------------------------------------- helpers
 
 
 def db_rows(database: str, sql: str) -> list:
@@ -289,7 +289,6 @@ def base64_of(data: bytes) -> str:
     return base64.b64encode(data).decode()
 
 
-# ---------------------------------------------------------------- the MQTT client of a step
 
 
 class Client:
@@ -403,10 +402,8 @@ class Client:
         return not self.is_connected()
 
     def disconnect(self, wait: float = 5.0) -> None:
-        try:
+        with contextlib.suppress(Exception):
             self._client.disconnect()
-        except Exception:  # noqa: BLE001 -- an already dead socket
-            pass
         self.disconnected.wait(wait)
         self._client.loop_stop()
 
@@ -414,13 +411,11 @@ class Client:
         """A crashed client: its socket closes without a DISCONNECT, so the broker keeps the
         session (it has no channelInactive).  paho's loop thread is stopped by a helper thread
         with a bound: loop_stop() joins it without one."""
-        try:
+        with contextlib.suppress(Exception):
             sock = self._client.socket()
             if sock is not None:
                 sock.close()
             self._client.disconnect()
-        except Exception:  # noqa: BLE001 -- an already dead socket
-            pass
         stopper = threading.Thread(target=self._client.loop_stop, daemon=True)
         stopper.start()
         stopper.join(8)
@@ -470,7 +465,6 @@ def raw_web_publish_closed(port: int, jwt: str, topic: str, read_wait: float = 5
     return out
 
 
-# ---------------------------------------------------------------- one side of the journey
 
 
 class Side:
@@ -529,7 +523,6 @@ def snapshot(side: Side, seed_ids: set | None = None) -> dict:
     }
 
 
-# ---------------------------------------------------------------- the steps
 
 
 def run(side: Side, seed_ids: set) -> None:
@@ -556,7 +549,6 @@ def run(side: Side, seed_ids: set) -> None:
         )
         side.clock = now
 
-    # ------------------------------------------------- the "server" client
     c = side.mqtt("server-journey")
     step("server connect", {"connack": c.connect(SERVER_USER, SERVER_PASSWORD), "session_present": c.session_present})
     # the server client may not subscribe to wildcards, and its exact topics need configuration
@@ -573,7 +565,6 @@ def run(side: Side, seed_ids: set) -> None:
     step("server connect wrong password", side.mqtt("server-journey2").connect(SERVER_USER, "nope"))
     step("server connect wrong user", side.mqtt("server-journey3").connect("nobody", SERVER_PASSWORD))
 
-    # ------------------------------------------------- the "web" client
     web = side.mqtt("web-journey")
     step("web connect with JWT", {"connack": web.connect("web", side.token), "session_present": web.session_present})
     step("web subscribe own device", web.subscribe(device_topic + "/property/post", 1))
@@ -587,7 +578,6 @@ def run(side: Side, seed_ids: set) -> None:
 
     step("web connect garbage JWT", side.mqtt("web-journey2").connect("web", "garbage-token"))
 
-    # ------------------------------------------------- the device, simple authentication
     device = side.mqtt(f"S&{sn}&{product_id}&1")
     step("device connect", {"connack": device.connect(account, mqtt_password), "session_present": device.session_present})
     step("device subscribe exact", device.subscribe(device_topic + "/function/get", 1))
@@ -637,7 +627,6 @@ def run(side: Side, seed_ids: set) -> None:
     time.sleep(0.6)
     step("device disconnect state", snapshot(side, seed_ids))
 
-    # ------------------------------------------------- wrong password, unknown sn, encrypted
     step("device connect wrong password", side.mqtt(f"S&{sn}&{product_id}&1").connect(account, "nope"))
     unknown = side.mqtt(f"S&journey-broker-sn&{product_id}&1")
     step("device unknown sn auto-add", {"connack": unknown.connect(account, mqtt_password)})
@@ -658,7 +647,6 @@ def run(side: Side, seed_ids: set) -> None:
         "reply": (garbage or b"").hex() or None,
     })
 
-    # ------------------------------------------------- the same device over WebSocket /mqtt
     over_ws = side.mqtt(f"S&{sn}&{product_id}&1", transport="websockets")
     step("device connect over websocket", {"connack": over_ws.connect(account, mqtt_password)})
     step("device subscribe over websocket", over_ws.subscribe(device_topic + "/function/get", 1))
@@ -666,7 +654,6 @@ def run(side: Side, seed_ids: set) -> None:
     step("device receives over websocket", over_ws.wait_messages(1))
     over_ws.disconnect()
 
-    # ------------------------------------------------- the limiter
     for index in range(10):
         failing = side.mqtt(f"S&{sn}&{product_id}&1")
         failing.connect(account, "nope")
@@ -675,7 +662,6 @@ def run(side: Side, seed_ids: set) -> None:
     step("device blocked after ten failures", limited.connect(account, mqtt_password))
     limited.kill()
 
-    # ------------------------------------------------- the same client id twice, the client
     # list with a live session, the kick-out
     first = side.mqtt(f"S&{sn}&{product_id}&1")
     first.connect(account, mqtt_password)
@@ -717,7 +703,6 @@ def run(side: Side, seed_ids: set) -> None:
     ).json()
     side.note({"unfiltered client list": norm(jsonable(unfiltered))})
 
-    # ------------------------------------------------- R2: the platform's own client, its
     # publishes and the uplink.  The run's device is the observer: it subscribes the topics the
     # platform publishes and the uplink topics, and the HTTP endpoints make the platform's
     # client put the frames on the broker.
@@ -907,7 +892,6 @@ def run(side: Side, seed_ids: set) -> None:
     side.record["final"] = norm(snapshot(side, seed_ids))
 
 
-# ---------------------------------------------------------------- the two against each other
 
 
 def online_issues(oracle: dict, candidate: dict) -> list[str]:

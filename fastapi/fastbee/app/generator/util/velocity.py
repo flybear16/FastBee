@@ -48,7 +48,6 @@ _DIRECTIVES = frozenset({"if", "elseif", "else", "end", "foreach", "set", "break
 _REF_START = re.compile(r"\$!?{?" + _IDENT.pattern)
 
 
-# ---------------------------------------------------------------- values as Java sees them
 
 
 def _is_null(value: Any) -> bool:
@@ -294,7 +293,6 @@ _COLLECTION_METHODS: dict[str, Any] = {
 }
 
 
-# ---------------------------------------------------------------- parse tree
 
 
 class Text:
@@ -374,7 +372,7 @@ class Seq:
 
 
 class If:
-    __slots__ = ("branches",)  # [(condition, body)], the condition being None for #else
+    __slots__ = ("branches",)
 
     def __init__(self, branches: list) -> None:
         self.branches = branches
@@ -406,7 +404,6 @@ class Stop:
     __slots__ = ()
 
 
-# ---------------------------------------------------------------- reader
 
 
 class _Reader:
@@ -454,7 +451,6 @@ class _Reader:
             return True
         return False
 
-    # -- the statement level
 
     def parse(self) -> list:
         out: list = []
@@ -560,7 +556,6 @@ class _Reader:
             self.i += 1
             out.append(Text(self.s[start : self.i]))
             return False
-        # text: to the end of the line, and on over the following lines that hold nothing special
         while self.i < self.n and self.s[self.i] not in _SPECIAL:
             self.i += 1
         ended_line = self.newline()
@@ -580,7 +575,7 @@ class _Reader:
         start = self.i
         self.ws()
         match = _IDENT.match(self.s, self.i + 1)
-        if match is None:  # the dispatcher only routes here for '#' + identifier
+        if match is None:
             raise RuntimeError("velocity parser: expected an identifier after '#'")
         self.i = match.end()
         out.append(Text(self.s[start : self.i]))
@@ -613,10 +608,10 @@ class _Reader:
             control = following is not None and following.group(0) in _DIRECTIVES
             out.append(Text("\\" * (count if control else count * 2)))
             return False
-        self.i += 1  # a lone backslash
+        self.i += 1
         if s.startswith("#", self.i) and _IDENT.match(s, self.i + 1):
             match = _IDENT.match(s, self.i + 1)
-            if match is None:  # guarded by the startswith("#") check above
+            if match is None:
                 raise RuntimeError("velocity parser: expected an identifier after '#'")
             out.append(Text(s[self.i : match.end()]))  # \#if is the text "#if"
             self.i = match.end()
@@ -749,7 +744,6 @@ class _Reader:
             return self.peek(self.after_ws(self.i)) in kinds
         return kind in kinds
 
-    # -- references
 
     def reference(self) -> Ref | None:
         """``Reference()``: the reference at ``i``, or None when the text there is not one.  A
@@ -839,7 +833,6 @@ class _Reader:
         except VelocityError:
             return None
 
-    # -- expressions
 
     def expression(self) -> Any:
         left = self._and()
@@ -960,7 +953,6 @@ class _Reader:
         raise self.error("an expression was expected")
 
 
-# ---------------------------------------------------------------- rendering
 
 
 class _Loop:
@@ -1085,7 +1077,7 @@ def _reference_value(node: Ref, scope: dict) -> Any:
         if value is None:
             return None
         if step[0] == "call" and callable(value) and not isinstance(value, type):
-            value = value(*[_value(arg, scope) for arg in step[2]])  # a function of the context
+            value = value(*[_value(arg, scope) for arg in step[2]])
             continue
         if step[0] == "prop":
             value = _property(value, step[1])
@@ -1179,7 +1171,6 @@ def _render_foreach(node: Foreach, out: list, scope: dict) -> None:
             scope["foreach"] = saved
 
 
-# ---------------------------------------------------------------- API
 
 
 class Template:

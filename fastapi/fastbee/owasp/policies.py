@@ -22,7 +22,6 @@ SKIPPABLE_ELEMENT_CONTENT = frozenset(
 )
 
 
-# ------------------------------------------------------------------ attribute policies
 
 
 class Identity:
@@ -109,7 +108,6 @@ def _normalize_uri_from(s: str, start: int, colons_irrelevant: bool) -> str:
     return "".join(out)
 
 
-# ------------------------------------------------------------------ element policies
 
 
 class IdentityElement:
@@ -183,7 +181,6 @@ class RelsOnLinksPolicy:
         return element_name
 
 
-# ------------------------------------------------------------------ the policy
 
 
 class ElementAndAttributePolicies:

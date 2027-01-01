@@ -21,7 +21,7 @@ from fastbee.web.text import java_parse_long, java_str
 
 DATE_FORMAT_T = "yyyy-MM-dd'T'HH:mm:ss"
 DATE_FORMAT = "yyyy-MM-dd HH:mm:ss"
-DEFAULT_EXEC_TIMEOUT = 20000  # Long
+DEFAULT_EXEC_TIMEOUT = 20000
 
 ssrcPrefix: str | None = None
 isUsed: list[str] = []
@@ -73,7 +73,7 @@ def _get_sn() -> str:  # 获取后四位数SN,随机数
         sn = notUsed[0]
         index = 0
     else:
-        index = random.randrange(len(notUsed) - 1)  # new Random().nextInt(notUsed.size() - 1)
+        index = random.randrange(len(notUsed) - 1)
         sn = notUsed[index]
     notUsed.pop(index)
     isUsed.append(sn)

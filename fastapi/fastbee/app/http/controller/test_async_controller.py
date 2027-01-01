@@ -30,8 +30,8 @@ class TestAsyncController:
         with httpx.Client(trust_env=False, timeout=30.0) as client:
             with ThreadPoolExecutor(max_workers=TOTAL) as pool:
                 for _ in range(BATCH):
-                    for _ in range(2):  # the two latched rounds of one batch
+                    for _ in range(2):
                         futures = [pool.submit(_call, client) for _ in range(TOTAL)]
-                        for future in futures:  # the CountDownLatch: the round completes as one
+                        for future in futures:
                             future.result()
         return HashMap(status="ok")

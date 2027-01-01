@@ -57,7 +57,6 @@ class AlertRuleServiceImpl:
     def deleteAlertRuleByAlertRuleIds(self, alertRuleIds: list) -> int:  # noqa: N802
         return self.alertRuleMapper.deleteAlertRuleByAlertRuleIds(alertRuleIds)
 
-    # /** 设备上报物模型值后的告警比对;items 为 ThingsModelSimpleItem(id/value 均为字符串) */
     def checkReport(self, serialNumber: str, productId: int | None, deviceName: str | None, items: list) -> None:
         if not items or productId is None:
             return

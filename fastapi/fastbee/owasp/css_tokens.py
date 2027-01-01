@@ -228,7 +228,6 @@ class _Lexer:
         self.lex()
         return self.build()
 
-    # ------------------------------------------------------------ brackets
 
     def open_bracket(self, bracket_char: str) -> TokenType:
         close, type = _BRACKETS[bracket_char]
@@ -259,7 +258,6 @@ class _Lexer:
             self.sb.append(close_bracket)
             close_token_index += 1
 
-    # ------------------------------------------------------------ the result
 
     def build(self) -> CssTokens:
         start_of_close_brackets = len(self.sb)
@@ -287,7 +285,6 @@ class _Lexer:
             self.token_breaks.append(start_of_output_token)
             self.token_types.append(type)
 
-    # ------------------------------------------------------------ the loop
 
     def lex(self) -> None:
         self.consume_ignorable()
@@ -306,14 +303,14 @@ class _Lexer:
                 type = T.WHITESPACE
             elif ch == "/":
                 lookahead = css[self.pos + 1] if self.pos + 1 < css_limit else "\0"
-                if lookahead in "/*":  # a comment
+                if lookahead in "/*":
                     self.consume_ignorable()
                     type = T.WHITESPACE
                 else:
                     self.consume_delim(ch)
                     type = T.DELIM
             elif ch == "<":
-                if self.consume_ignorable():  # <!--
+                if self.consume_ignorable():
                     type = T.WHITESPACE
                 else:
                     self.consume_delim("<")
@@ -357,7 +354,7 @@ class _Lexer:
                     self.consume_delim(ch)
                     type = T.DELIM
                 elif ch == "-":
-                    if self.consume_ignorable():  # -->
+                    if self.consume_ignorable():
                         type = T.WHITESPACE
                     else:
                         ident_type = self.consume_ident_or_url_or_function()
@@ -413,7 +410,7 @@ class _Lexer:
                 if ident_type is not None:
                     type = ident_type
                 else:
-                    self.pos += 1  # drop
+                    self.pos += 1
                     self.break_output()
                     type = T.WHITESPACE
             else:
@@ -429,7 +426,7 @@ class _Lexer:
                 elif ord(ch) > 0x20:
                     self.consume_delim(ch)
                     type = T.DELIM
-                else:  # ignore
+                else:
                     self.consume_ignorable()
                     type = T.WHITESPACE
             if type is None and self.pos == start_of_token:
@@ -450,7 +447,6 @@ class _Lexer:
                         if start_of_output_token + 1 < sb_len and self.sb[sb_len - 1] == " ":
                             self.emit_token(T.WHITESPACE, sb_len - 1)
 
-    # ------------------------------------------------------------ pieces
 
     def consume_delim(self, ch: str) -> None:
         self.sb.append(ch)
@@ -529,7 +525,7 @@ class _Lexer:
         while self.pos < css_limit:
             pos_before = self.pos
             decoded = self.read_codepoint()
-            if decoded == 92:  # "\"
+            if decoded == 92:
                 decoded = self.consume_and_decode_escape_sequence()
             else:
                 self.pos += 1
@@ -553,7 +549,7 @@ class _Lexer:
         pos_before_keyword = self.pos
         self.consume_ident(False)
         if self.pos == pos_before_keyword:
-            self.pos -= 1  # back up over "@"
+            self.pos -= 1
             del self.sb[buffer_length_before_write:]
             return False
         return True
@@ -611,7 +607,7 @@ class _Lexer:
         if codepoint in escaped:
             sb.extend(escaped[codepoint])
             return
-        if codepoint == 45:  # "-"
+        if codepoint == 45:
             sb.append("-")
             return
         if _is_hex_encoded(last) and (
@@ -879,9 +875,9 @@ class _Lexer:
                 if decoded == delim:
                     self.pos += 1
                     break
-            elif decoded <= 32 or decoded == 41:  # ")"
+            elif decoded <= 32 or decoded == 41:
                 break
-            if decoded == 92:  # "\"
+            if decoded == 92:
                 decoded = self.consume_and_decode_escape_sequence()
                 if decoded < 0:
                     return False

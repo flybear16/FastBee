@@ -138,7 +138,6 @@ def clamp_page_num(total: int, page: ArmedPage) -> int:
     return page.page_num
 
 
-# ---------------------------------------------------------------- SQL rewrite
 
 
 _TOP_KEYWORDS = {
@@ -283,7 +282,6 @@ def _uppercase_keywords(sql: str) -> str:
     return re.sub(r"[A-Za-z_][A-Za-z0-9_]*", replace, sql)
 
 
-# ---------------------------------------------------------------- toUnderScoreCase
 
 
 def to_under_score_case(text: str) -> str:

@@ -78,7 +78,7 @@ def append_decoded_entity(html: str, offset: int, limit: int, in_attribute: bool
     tail = limit
     if ch1 == "#":
         if ch2 == "x" or ch2 == "X":
-            if limit == offset + 3:  # no digits
+            if limit == offset + 3:
                 out.append("&")
                 return offset + 1
             codepoint, i = 0, offset + 3

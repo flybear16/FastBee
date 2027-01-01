@@ -14,22 +14,22 @@ class FirmwareController(BaseController):
         self.firmwareService = container.bean("com.fastbee.iot.service.IFirmwareService")
         self.accessGuard = container.bean("com.fastbee.data.acl.IotDataAccessGuard")
 
-    def list(self, firmware: Firmware) -> TableDataInfo:  # 查询固件列表
+    def list(self, firmware: Firmware) -> TableDataInfo:
         self.startPage()
         return self.getDataTable(self.firmwareService.selectFirmwareList(firmware))
 
-    def getInfo(self, firmwareId: int) -> AjaxResult:  # noqa: N802  # 获取固件详细信息
+    def getInfo(self, firmwareId: int) -> AjaxResult:  # noqa: N802
         return AjaxResult.success(self.firmwareService.selectFirmwareByFirmwareId(firmwareId))
 
-    def getLatest(self, deviceId: int) -> AjaxResult:  # noqa: N802  # 获取设备产品的最新固件
+    def getLatest(self, deviceId: int) -> AjaxResult:  # noqa: N802
         self.accessGuard.assertDeviceAccessible(deviceId)
         return AjaxResult.success(self.firmwareService.selectLatestFirmwareByDeviceId(deviceId))
 
-    def add(self, firmware: Firmware) -> AjaxResult:  # 新增固件
+    def add(self, firmware: Firmware) -> AjaxResult:
         return self.toAjax(self.firmwareService.insertFirmware(firmware))
 
-    def edit(self, firmware: Firmware) -> AjaxResult:  # 修改固件
+    def edit(self, firmware: Firmware) -> AjaxResult:
         return self.toAjax(self.firmwareService.updateFirmware(firmware))
 
-    def remove(self, firmwareIds: list) -> AjaxResult:  # 删除固件
+    def remove(self, firmwareIds: list) -> AjaxResult:
         return self.toAjax(self.firmwareService.deleteFirmwareByFirmwareIds(firmwareIds))

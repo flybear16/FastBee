@@ -36,7 +36,7 @@ class RegisterReqHandler(ReqAbstractHandler):
         self.sipDeviceChannelService = container.bean("com.fastbee.sip.service.ISipDeviceChannelService")  # noqa: N815
         self.deviceService = container.bean("com.fastbee.iot.service.IDeviceService")  # noqa: N815
         self.sipConfigService = container.bean("com.fastbee.sip.service.ISipConfigService")  # noqa: N815
-        self.sipListener = sip_layer.gbListener()  # noqa: N815  # the IGBListener bean
+        self.sipListener = sip_layer.gbListener()
         self.messageInvoker = container.bean("com.fastbee.sip.server.MessageInvoker")  # noqa: N815
         self.sysSipConfig = container.bean("com.fastbee.sip.conf.SysSipConfig")  # noqa: N815
         self.afterPropertiesSet()  # @Component: registers itself for REGISTER
@@ -145,7 +145,7 @@ class RegisterReqHandler(ReqAbstractHandler):
                 elif registerFlag == 2:
                     log.info("注销成功! deviceId:%s", device.deviceId)
         except (SipException, InvalidArgumentException, ParseException) as e:
-            print_stack_trace(e)  # e.printStackTrace()
+            print_stack_trace(e)
 
     def onRegister(self, device) -> None:  # noqa: N802
         # TODO 查询设备信息和下挂设备信息 自动拉流

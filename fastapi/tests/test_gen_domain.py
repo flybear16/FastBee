@@ -135,7 +135,6 @@ def test_router_vo_matches_getrouters_node():
     assert got == key_tree(json.dumps(data))
 
 
-# ---------------------------------------------------------------- getter-only properties
 
 
 def test_derived_properties_translate():
@@ -252,7 +251,6 @@ def test_alias_resolution_finds_generated_beans():
     assert resolve("com.fastbee.common.core.domain.entity.SysUser").__mro__[1].__name__ == "BaseEntity"
 
 
-# ---------------------------------------------------------------- date and default semantics
 
 
 def test_dates_serialize_like_jackson():

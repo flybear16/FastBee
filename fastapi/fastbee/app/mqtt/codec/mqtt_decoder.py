@@ -94,7 +94,6 @@ class MqttDecoder:
         self._consumed = 0  # the checkpoint: bytes of the buffer the finished phases ate
         self._bad_message = False
 
-    # ---------------------------------------------------------------- the ReplayingDecoder
 
     def feed(self, channel: Any, data: bytes) -> list[MqttMessage]:
         """decode(ctx, buffer, out) of one read event: hand the bytes over and collect every
@@ -190,7 +189,6 @@ class MqttDecoder:
         self._bad_message = True
         return newInvalidMessage(self.mqttFixedHeader, self.variableHeader, cause)
 
-    # ---------------------------------------------------------------- fixed header
 
     def _decode_fixed_header(self, channel: Any, cursor: "_Cursor") -> MqttFixedHeader:
         """Decodes the fixed header. It's one byte for the flags and then variable bytes for
@@ -254,7 +252,6 @@ class MqttDecoder:
         decodedFixedHeader = MqttFixedHeader(messageType, dupFlag, qos_of(qosLevel), retain, remainingLength)
         return validateFixedHeader(channel, resetUnusedFields(decodedFixedHeader))
 
-    # ---------------------------------------------------------------- variable header
 
     def _decode_variable_header(self, channel: Any, cursor: "_Cursor", mqttFixedHeader: MqttFixedHeader) -> Result:
         messageType = mqttFixedHeader.messageType
@@ -428,7 +425,6 @@ class MqttDecoder:
         mqttPublishVariableHeader = MqttPublishVariableHeader(decodedTopic.value, messageId, properties)
         return Result(mqttPublishVariableHeader, numberOfBytesConsumed)
 
-    # ---------------------------------------------------------------- payload
 
     def _decode_payload(
         self,

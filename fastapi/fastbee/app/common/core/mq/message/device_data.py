@@ -34,16 +34,12 @@ class DeviceData:
         self.messageId = messageId  # noqa: N815
         self.serNo = serNo  # noqa: N815
         self.channelId = channelId  # noqa: N815
-        # /*topic*/
         self.topicName = topicName  # noqa: N815
-        # /*设备编号*/
         self.serialNumber = serialNumber  # noqa: N815
-        # /*原数据*/
         self.data = data
         self.buf = buf
         # /*消息类型 1.设备上报数据 2.设备回调数据*/
         self.messageType = messageType  # noqa: N815
-        # /*下发数据model*/
         self.downMessage = downMessage  # noqa: N815
         self.body = body
         # /*MQTT OR 其他*/
@@ -53,5 +49,4 @@ class DeviceData:
         self.prop = prop
         # /*是否使用modbus客户端模拟测试*/
         self.isEnabledTest = isEnabledTest  # noqa: N815
-        # /**产品id*/
         self.productId = productId  # noqa: N815

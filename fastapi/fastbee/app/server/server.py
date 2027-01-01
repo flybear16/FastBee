@@ -10,7 +10,7 @@ import logging
 
 log = logging.getLogger("fastbee.server")
 
-ServerBootstrap = None  # the Java class builds a Netty ServerBootstrap; here initialize() binds
+ServerBootstrap = None
 
 
 class Server(abc.ABC):

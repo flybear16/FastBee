@@ -13,15 +13,15 @@ class AlertLogController(BaseController):
     def __init__(self) -> None:
         self.alertLogService = container.bean("com.fastbee.iot.service.IAlertLogService")
 
-    def list(self, alertLog: AlertLog) -> TableDataInfo:  # 查询告警日志列表
+    def list(self, alertLog: AlertLog) -> TableDataInfo:
         self.startPage()
         return self.getDataTable(self.alertLogService.selectAlertLogList(alertLog))
 
-    def getInfo(self, alertLogId: int) -> AjaxResult:  # noqa: N802  # 获取告警日志详细信息
+    def getInfo(self, alertLogId: int) -> AjaxResult:  # noqa: N802
         return AjaxResult.success(self.alertLogService.selectAlertLogByAlertLogId(alertLogId))
 
-    def add(self, alertLog: AlertLog) -> AjaxResult:  # 新增告警日志
+    def add(self, alertLog: AlertLog) -> AjaxResult:
         return self.toAjax(self.alertLogService.insertAlertLog(alertLog))
 
-    def edit(self, alertLog: AlertLog) -> AjaxResult:  # 修改告警日志
+    def edit(self, alertLog: AlertLog) -> AjaxResult:
         return self.toAjax(self.alertLogService.updateAlertLog(alertLog))

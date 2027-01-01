@@ -31,11 +31,11 @@ class ScriptController(BaseController):
     def edit(self, ruleScript: Script) -> AjaxResult:  # 修改规则引擎脚本
         return self.toAjax(self.scriptService.updateRuleScript(ruleScript))
 
-    def getScriptLog(self, scriptId: str) -> AjaxResult:  # noqa: N802  # 获取脚本执行日志
+    def getScriptLog(self, scriptId: str) -> AjaxResult:  # noqa: N802  # 获取规则引擎脚本日志
         return self.success(self.scriptService.selectRuleScriptLog("script", scriptId))
 
     def remove(self, scriptIds: list) -> AjaxResult:  # 删除规则引擎脚本
         return self.toAjax(self.scriptService.deleteRuleScriptByIds(scriptIds))
 
-    def validateScript(self, ruleScript: Script) -> AjaxResult:  # noqa: N802  # 校验脚本
+    def validateScript(self, ruleScript: Script) -> AjaxResult:  # noqa: N802  # 验证规则脚本
         return self.scriptService.validateScript(ruleScript)

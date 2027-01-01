@@ -123,21 +123,21 @@ def ant_match(pattern: str, path: str) -> bool:
     patt, text = tokens(pattern), tokens(path)
     start, end = 0, len(patt) - 1
     first, last = 0, len(text) - 1
-    while start <= end and first <= last:  # everything before the first **
+    while start <= end and first <= last:
         if patt[start] == "**":
             break
         if not _segment(patt[start]).fullmatch(text[first]):
             return False
         start, first = start + 1, first + 1
-    if first > last:  # the path ran out
+    if first > last:
         if start > end:
             return pattern.endswith("/") == path.endswith("/")
         if start == end and patt[start] == "*" and path.endswith("/"):
             return True
         return all(token == "**" for token in patt[start : end + 1])
-    if start > end:  # the pattern ran out
+    if start > end:
         return False
-    while start <= end and first <= last:  # everything after the last **
+    while start <= end and first <= last:
         if patt[end] == "**":
             break
         if not _segment(patt[end]).fullmatch(text[last]):
@@ -145,9 +145,9 @@ def ant_match(pattern: str, path: str) -> bool:
         end, last = end - 1, last - 1
     if first > last:
         return all(token == "**" for token in patt[start : end + 1])
-    while start != end and first <= last:  # the text between two ** must contain the pattern between them
+    while start != end and first <= last:
         following = next((index for index in range(start + 1, end + 1) if patt[index] == "**"), -1)
-        if following == start + 1:  # **/**
+        if following == start + 1:
             start += 1
             continue
         span, window = following - start - 1, last - first + 1

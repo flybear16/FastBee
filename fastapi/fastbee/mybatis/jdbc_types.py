@@ -66,7 +66,6 @@ class JdbcError(Exception):
         self.state = state
 
 
-# ---------------------------------------------------------------- which getter a Java type uses
 
 GETTERS = {
     "String": "getString",
@@ -115,7 +114,6 @@ def getter_of(java_type: str) -> str | None:
     return None
 
 
-# ---------------------------------------------------------------- reading
 
 _WORD_TRUE = ("y", "yes", "t", "true")
 _WORD_FALSE = ("n", "no", "f", "false")
@@ -223,7 +221,7 @@ def _text(kind: str, raw: Any, column: Column) -> str:
             raw.microsecond, column.scale
         )
     if kind == "binary" and not raw:
-        return ""  # an empty binary reads like an empty string
+        return ""
     seconds = raw.days * 86400 + raw.seconds
     micro = raw.microseconds
     hours, rest = divmod(abs(seconds), 3600)

@@ -79,7 +79,6 @@ class DeviceServiceImpl:
         self.productAuthorizeService = container.bean("com.fastbee.iot.service.IProductAuthorizeService")
         self.brokerPort: int | None = settings.get("server.broker.port")  # @Value("${server.broker.port}")
 
-    # ---- reading
 
     def selectDeviceByDeviceId(self, deviceId: int | None) -> Device:  # noqa: N802
         device = self.deviceMapper.selectDeviceByDeviceId(deviceId)
@@ -354,7 +353,6 @@ class DeviceServiceImpl:
                 dataType.arrayParams = arrayParams
         return dataType
 
-    # ---- writing
 
     @transactional
     def insertDevice(self, device: Device) -> Device:  # noqa: N802
@@ -840,7 +838,6 @@ class DeviceServiceImpl:
         )
         return connectVO
 
-    # ---- the cache of thing model values
 
     def cacheDeviceStatus(
         self, productId: int | None, serialNumber: str | None
@@ -934,7 +931,6 @@ class DeviceServiceImpl:
             if dto is None:
                 continue
             id_, value = item.id, item.value
-            # ★★★ 处理数据 - 开始 ★★★
             cache_value = self.redisCache.getCacheMapValue(key, identity)
             value_item = fastjson.loads(java_str(cache_value), ValueItem) if cache_value is not None else None
             if value_item is None:  # JSON.parseObject(null, ..) answers null
@@ -970,8 +966,6 @@ class DeviceServiceImpl:
                     value_item.shadow = value
                     value_item.ts = date_utils.getNowDate()
                 maps[identity] = fastjson.dumps(value_item, class_names=False)
-            # ★★★ 处理数据 - 结束 ★★★
-            # ★★★ 存储数据 - 开始 ★★★
             model_type = getType(dto.type)
             device = self.selectDeviceBySerialNumber(serial_number)
             if model_type == ThingsModelType.PROP:
@@ -1038,7 +1032,6 @@ class DeviceServiceImpl:
                 # 每条间隔1毫秒，避免TDengine时间冲突
                 device_log.ts = date_utils.millis_date(base_ts + i)
                 self.logService.saveDeviceLog(device_log)
-        # ★★★ 存储数据 - 结束 ★★★
         return list_
 
     def getCacheDeviceStatus(self, productId: int | None, deviceNumber: str | None) -> list:  # noqa: N802

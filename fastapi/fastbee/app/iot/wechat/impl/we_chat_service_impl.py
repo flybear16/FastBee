@@ -418,7 +418,6 @@ class WeChatServiceImpl:
         else:
             return AjaxResult.error(errorMsg)
 
-    # ---------------------------------------------------------------- the WeChat api calls
 
     def getAccessTokenOpenId(self, code: str, socialPlatform: SocialPlatform) -> WeChatAppResult | None:  # noqa: N802
         # 移动应用获取微信用户accessToken

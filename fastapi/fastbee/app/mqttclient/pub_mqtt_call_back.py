@@ -16,12 +16,11 @@ log = logging.getLogger("fastbee.PubMqttCallBack")
 
 class PubMqttCallBack:
     def __init__(self) -> None:
-        self.client = None  # org.eclipse.paho.client.mqttv3.MqttAsyncClient
-        self.options = None  # MqttConnectOptions
+        self.client = None
+        self.options = None
         self.enabled = None
-        self.listener = None  # IMqttMessageListener
+        self.listener = None
 
-    # ---- the @Data setters the client calls at createClient()
 
     def setClient(self, client) -> None:  # noqa: N802
         self.client = client
@@ -88,7 +87,6 @@ class PubMqttCallBack:
             except Exception as e:  # noqa: BLE001 -- the MqttException of the subscribe
                 log.error("=>订阅主题失败 error=%s", str(e))
 
-    # ------------------------------------------------- paho-mqtt's V2 callback surface
 
     def on_connect(self, client, userdata, flags, reason_code, properties=None):
         """connectComplete(reconnect, serverURI): paho delivers every CONNACK here, Java's

@@ -22,7 +22,6 @@ from fastbee.app.mqtt.service.impl.mqtt_message_publish_impl import MqttMessageP
 from fastbee.app.mqttclient.pub_mqtt_client import MqttException
 from fastbee.web.errors import ServiceException
 
-# ---------------------------------------------------------------- encode
 
 
 class _DownMessage:
@@ -61,7 +60,6 @@ def test_encode_failure_answers_null():
     assert JsonProtocolService().encode(data, None) is None
 
 
-# ---------------------------------------------------------------- decode
 
 
 def test_decode_reads_the_array_and_stamps_the_time():
@@ -85,7 +83,6 @@ def test_decode_empty_text_is_a_null_array_then_the_npe_of_the_loop():
         JsonProtocolService().decode(DeviceData(data=b""), None)
 
 
-# ---------------------------------------------------------------- the model's JSON
 
 
 def test_simple_item_json_is_the_getters_alphabetical_without_nulls():
@@ -128,7 +125,6 @@ def test_simple_item_json_formats_ts_by_the_pattern():
     assert '"ts":"2026-12-25 13:30:05"' in fastjson_items_text([item])
 
 
-# ---------------------------------------------------------------- the status publishes
 
 
 class _RecordingClient:
@@ -213,7 +209,6 @@ def test_build_topic_of_the_sentinel_ids():
     assert utils.buildTopic(0, None, TopicType.STATUS_POST) == "/+/+/status/post"
 
 
-# ---------------------------------------------------------------- topics and keys
 
 
 def test_uplink_topic_parsing():
@@ -231,7 +226,6 @@ def test_tslv_cache_key_uppercases_the_device_number():
     assert RedisKeyBuilder.buildTSLVCacheKey(41, "d1elv3a5tojs") == "TSLV:41_D1ELV3A5TOJS"
 
 
-# ---------------------------------------------------------------- ModbusCode
 
 
 def test_modbus_code_constants_and_lookup():
@@ -243,7 +237,6 @@ def test_modbus_code_constants_and_lookup():
         getInstance(0x7F)
 
 
-# ---------------------------------------------------------------- MqttException
 
 
 def test_mqtt_exception_message_is_the_catalog_text():
@@ -251,7 +244,6 @@ def test_mqtt_exception_message_is_the_catalog_text():
     assert str(MqttException(32103)) == "Unable to connect to server"
 
 
-# ---------------------------------------------------------------- the simulate switch
 
 
 class _StubHandler:

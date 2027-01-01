@@ -32,19 +32,14 @@ class DeviceDownMessage:
         self.messageId = messageId  # noqa: N815
         # /** 时间戳，单位毫秒 */
         self.timestamp = timestamp
-        # /** 消息体 */
         self.body = body
         # /*下发的指令,服务调用的时候就是服务标识符*/
         self.identifier = identifier
-        # /*产品id*/
         self.productId = productId  # noqa: N815
-        # /** 设备编码 */
         self.serialNumber = serialNumber  # noqa: N815
-        # /*网关设备编码*/
         self.subSerialNumber = subSerialNumber  # noqa: N815
         # /** true: 表示是一条发往网关子设备的指令 默认是false */
         self.subFlag = subFlag  # noqa: N815
-        # /** 从机编号 */
         self.slaveId = slaveId  # noqa: N815
         self.code = code
         self.count = count

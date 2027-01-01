@@ -59,8 +59,6 @@ def prepareContext(genTable: GenTable) -> dict:  # noqa: N802
         setTreeVelocityContext(context, genTable)
     if GenConstants.TPL_SUB == tplCategory:
         setSubVelocityContext(context, genTable)
-    # what the Python templates name things after (GenTableColumn.readConverterExp() is a plain
-    # method of the Java bean, so it reaches the templates as a function)
     context["pyPackage"] = python_module(packageName)
     context["pyModule"] = _snake(genTable.className)
     domains = [(context["pyModule"], genTable.className)]

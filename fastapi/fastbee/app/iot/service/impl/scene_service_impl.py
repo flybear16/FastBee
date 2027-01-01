@@ -15,7 +15,7 @@ from fastbee.app.iot.domain.script import Script
 from fastbee.app.iot.model.script_template import ScriptTemplate
 from fastbee.mybatis.tx import transactional
 from fastbee.web import container
-from fastbee.web.errors import NullPointerException
+from fastbee.web.errors import JavaError, NullPointerException
 
 log = logging.getLogger("fastbee")
 
@@ -42,7 +42,7 @@ class _HutoolSnowflake:
         with self._lock:
             timestamp = int(time.time() * 1000)
             if timestamp < self.last_timestamp:
-                timestamp = self.last_timestamp  # hutool throws; the drift never happens here
+                raise JavaError("clock moved backwards", "java.lang.IllegalStateException")
             if timestamp == self.last_timestamp:
                 self.sequence = (self.sequence + 1) & 0xFFF
                 if self.sequence == 0:
@@ -126,7 +126,7 @@ class SceneServiceImpl:
         self.sceneScriptMapper.insertSceneScriptList(scene_scripts)
         if scene_devices:
             self.sceneDeviceMapper.insertSceneDeviceList(scene_devices)
-        return 1  # dynamicBuildRule registers the LiteFlow chain: the runtime (P4)
+        return 1
 
     @transactional
     def updateScene(self, scene: Scene) -> int:  # noqa: N802
@@ -175,7 +175,6 @@ class SceneServiceImpl:
             self.redisCache.deleteObject("silent:" + "scene_" + str(scene_id))
         return self.sceneMapper.deleteSceneBySceneIds(sceneIds)
 
-    # ---------------------------------------------------------------- the EL chain
 
     def _build_el_data(
         self, scene: Scene, rule_scripts: list[Script], scene_scripts: list, scene_devices: list

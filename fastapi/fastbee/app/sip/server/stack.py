@@ -82,7 +82,6 @@ TIMER_K = 32.0  # a client transaction lives this long after its final response
 MAX_DATAGRAM = 65535
 
 
-# ------------------------------------------------------------------ StringMsgParser
 
 
 class StringMsgParser:
@@ -100,7 +99,7 @@ class StringMsgParser:
         message.peer = peer
         unfolded: list[str] = []
         for line in lines[1:]:
-            if line[:1] in (" ", "\t") and unfolded:  # a folded header continues the one before
+            if line[:1] in (" ", "\t") and unfolded:
                 unfolded[-1] += " " + line.strip()
             else:
                 unfolded.append(line)
@@ -142,7 +141,6 @@ class StringMsgParser:
         raise ParseException(None)
 
 
-# ------------------------------------------------------------------ UDPMessageProcessor
 
 
 class _Protocol(asyncio.DatagramProtocol):
@@ -156,7 +154,6 @@ class _Protocol(asyncio.DatagramProtocol):
         log.warning("UDP message processor error: %s", error)
 
 
-# ------------------------------------------------------------------ SipProviderImpl
 
 
 class UdpSipProvider:
@@ -176,7 +173,6 @@ class UdpSipProvider:
         self.dialogs: dict[tuple, Any] = {}
         self.timers: set[object] = set()
 
-    # the bean's API
     def addSipListener(self, listener) -> None:  # noqa: N802
         self.listener = listener
 
@@ -243,7 +239,6 @@ class UdpSipProvider:
             self._later(TIMER_J, self._forget_server, transaction_key(transaction.request))
         self._send(data, target)
 
-    # the listening point, on the event loop
     async def start(self) -> None:
         self.loop = asyncio.get_running_loop()
         self.transport, _ = await self.loop.create_datagram_endpoint(
@@ -297,7 +292,7 @@ class UdpSipProvider:
             response = SipFactory.getInstance().createMessageFactory().createResponse(481, request)
             existing.last_response = response.encode()
             self._send(existing.last_response, _reply_address(via, addr))
-            return  # DialogFilter.sendCallOrTransactionDoesNotExistResponse: the listener hears nothing
+            return
         if method == Request.NOTIFY and not self._dialog_of(request):
             # DialogFilter: automatic dialog support, a NOTIFY with no subscription is 481
             response = SipFactory.getInstance().createMessageFactory().createResponse(481, request)
@@ -305,7 +300,7 @@ class UdpSipProvider:
             existing.last_response = response.encode()
             self._send(existing.last_response, _reply_address(via, addr))
             return
-        if method == Request.INVITE:  # DialogFilter.sendTryingResponse
+        if method == Request.INVITE:
             trying = SipFactory.getInstance().createMessageFactory().createResponse(Response.TRYING, request)
             existing.last_response = trying.encode()
             self._send(existing.last_response, _reply_address(via, addr))
@@ -325,7 +320,7 @@ class UdpSipProvider:
                 return
             transaction.response = response
             if response.getStatusCode() < 300 and transaction.request.getMethod() == "INVITE":
-                _confirm_dialog(transaction, response)  # the stack's dialog for a 2xx to INVITE
+                _confirm_dialog(transaction, response)
             final = response.getStatusCode() >= 200
             if final:
                 transaction.state = "TERMINATED"
@@ -362,7 +357,7 @@ class UdpSipProvider:
         async def run() -> None:
             try:
                 await self.loop.run_in_executor(task_executor(), call)
-            except RuntimeError:  # the loop closed under us at shutdown
+            except RuntimeError:
                 pass
 
         if self.loop is not None:

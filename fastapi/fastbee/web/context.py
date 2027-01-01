@@ -46,7 +46,7 @@ def current() -> RequestContext | None:
 
 def require() -> RequestContext:
     ctx = current()
-    if ctx is None:  # a service was called outside a request
+    if ctx is None:
         raise RuntimeError("no request context on this thread")
     return ctx
 
@@ -54,7 +54,7 @@ def require() -> RequestContext:
 @contextmanager
 def request_scope(request: Request) -> Iterator[RequestContext]:
     left = getattr(_local, "ctx", None)
-    if left is not None:  # state leaked from an earlier request on this thread
+    if left is not None:
         raise RuntimeError(f"request context left over on thread {threading.current_thread().name}")
     ctx = _local.ctx = RequestContext(request)
     try:

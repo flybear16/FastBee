@@ -271,7 +271,6 @@ class JavaEnum(str):
         return f"{type(self).__name__}.{self!s}"
 
 
-# ---------------------------------------------------------------- beans
 
 
 class Field(NamedTuple):
@@ -324,7 +323,7 @@ class JavaBean:
         the inherited definition but keeps the inherited position.
         """
         definitions: dict[str, tuple[int, int, Field]] = {}
-        for depth, klass in enumerate(cls.__mro__):  # depth 0 is the class itself
+        for depth, klass in enumerate(cls.__mro__):
             for index, field in enumerate(klass.__dict__.get("__fields__", ())):
                 definitions.setdefault(field.name, (depth, index, field))
         ordered = sorted(definitions.values(), key=lambda item: (-item[0], item[1]))
@@ -419,7 +418,6 @@ class R(JavaBean):
     )
 
 
-# ---------------------------------------------------------------- date and number text
 
 _TOKEN = re.compile(r"G+|y+|M+|d+|H+|h+|m+|s+|S+|E+|a|X+|Z+|''|'[^']+'|[^a-zA-Z']+")
 _MONTHS = (
@@ -507,7 +505,6 @@ def iso_local(moment: dt.datetime) -> str:
     return text.rstrip("0") if moment.microsecond else text[:-7]
 
 
-# ---------------------------------------------------------------- serialization
 
 
 _TEXTS: dict[type, Callable[[Any], Any]] = {}  # a class of another module and the text it prints as

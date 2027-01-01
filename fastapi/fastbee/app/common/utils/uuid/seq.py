@@ -21,7 +21,6 @@ machineCode = "A"
 def getId(seqType: str = commSeqType) -> str:  # noqa: N802
     counter = _counters[uploadSeqType] if uploadSeqType == seqType else _counters[commSeqType]
     with _lock:
-        # the value first, then the increment; the counter starts over once it reaches 1000
         value = counter
         counter += 1
         if counter >= 1000:

@@ -14,7 +14,7 @@ log = logging.getLogger("com.fastbee.sip.handler.req.message.notify.cmdType.Alar
 
 
 class AlarmHandler(IMessageHandler):
-    def __init__(self, notifyMessageHandler) -> None:  # @Autowired NotifyMessageHandler
+    def __init__(self, notifyMessageHandler) -> None:
         self.notifyMessageHandler = notifyMessageHandler  # noqa: N815
         self.messageInvoker = container.bean("com.fastbee.sip.server.MessageInvoker")  # noqa: N815
         self.mqttService = container.bean("com.fastbee.sip.service.IMqttService")  # noqa: N815

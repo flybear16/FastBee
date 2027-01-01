@@ -1,5 +1,6 @@
 """com.fastbee.sip.service.impl.ZmlHookServiceImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/ZmlHookServiceImpl.java)."""
 
+
 from __future__ import annotations
 
 import logging
@@ -52,7 +53,7 @@ class ZmlHookServiceImpl:
         ):
             error = "Unauthorized"
         elif path.startswith("/rtp/"):
-            parts = path.split("/", 4)  # path.split("/", 4)
+            parts = path.split("/", 4)
             session = (
                 self.findSession(get_string(json, "mediaServerId"), parts[2]) if len(parts) == 4 else None
             )
@@ -63,7 +64,7 @@ class ZmlHookServiceImpl:
 
     def onPlay(self, json: HashMap) -> HashMap:  # noqa: N802, A002
         mediaServerId = get_string(json, "mediaServerId")  # noqa: N806
-        id = get_string(json, "id")  # noqa: A001, F841
+        id = get_string(json, "id")  # noqa: A001
         schema = get_string(json, "schema")
         app = get_string(json, "app")
         streamId = get_string(json, "stream")
@@ -100,7 +101,7 @@ class ZmlHookServiceImpl:
         )
 
     def onPublish(self, json: HashMap) -> HashMap:  # noqa: N802, A002
-        id = get_string(json, "id")  # noqa: A001, F841
+        id = get_string(json, "id")
         mediaServerId = get_string(json, "mediaServerId")  # noqa: N806
         schema = get_string(json, "schema")
         app = get_string(json, "app")
@@ -161,7 +162,7 @@ class ZmlHookServiceImpl:
         return ret
 
     def onStreamNotFound(self, json: HashMap) -> HashMap:  # noqa: N802, A002
-        id = get_string(json, "id")  # noqa: A001, F841
+        id = get_string(json, "id")  # noqa: A001
         mediaServerId = get_string(json, "mediaServerId")  # noqa: N806
         schema = get_string(json, "schema")
         app = get_string(json, "app")
@@ -216,7 +217,7 @@ class ZmlHookServiceImpl:
         return ret
 
     def onFlowReport(self, json: HashMap) -> HashMap:  # noqa: N802, A002
-        id = get_string(json, "id")  # noqa: A001, F841
+        id = get_string(json, "id")
         mediaServerId = get_string(json, "mediaServerId")  # noqa: N806
         schema = get_string(json, "schema")
         app = get_string(json, "app")
@@ -314,7 +315,7 @@ class ZmlHookServiceImpl:
         mediaInfo = self.mediaServerService.selectMediaServerByServerId(sInfo.mediaServerId)
         if mediaInfo is None:
             return None
-        streamUrl = Stream()  # new Stream(deviceSipId, channelId, streamId, ssrc)
+        streamUrl = Stream()
         streamUrl.deviceID = sInfo.deviceId
         streamUrl.channelId = sInfo.channelId
         streamUrl.streamId = streamId

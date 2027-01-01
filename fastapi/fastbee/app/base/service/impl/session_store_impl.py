@@ -18,7 +18,6 @@ def _key(clientId: str | None) -> str:
 
 class SessionStoreImpl:
     def __init__(self) -> None:
-        # ConcurrentHashMap<String, Session>: insertion-ordered here, as the LinkedHashMap page reads it
         self._sessionMap: dict[str, Session] = {}
 
     # MQTT会话存储
@@ -53,7 +52,7 @@ class SessionStoreImpl:
                     if size < pageSize:
                         map[ass] = list_km
                     else:
-                        break  # return, out of the lambda: the rest is skipped
+                        break
                     size += 1
                 flag += 1
         return map

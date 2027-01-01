@@ -98,7 +98,6 @@ SQL: dict[str, str] = {
 }
 
 
-# ---------------------------------------------------------------- helpers
 
 
 def db_rows(database: str, sql: str) -> list:
@@ -228,7 +227,6 @@ def auth_path(kind: str, sn: str, product_id, uid: str, username: str, password:
     )
 
 
-# ---------------------------------------------------------------- the journey on one side
 
 
 class Side:
@@ -290,7 +288,6 @@ def run(side: Side, problems: list[str]) -> None:
     def step(name: str, method: str, path: str, headers: dict | None = None, content=None, files=None, gap: bool = False) -> dict:
         return side.call(name, method, path, headers, content, files, gap=gap)
 
-    # ---------------------------------------------------------------- userList
     step("userList", "GET", "/iot/tool/userList")
     step("userList userName", "GET", "/iot/tool/userList?userName=admin")
     step("userList status", "GET", "/iot/tool/userList?status=0")
@@ -304,7 +301,6 @@ def run(side: Side, problems: list[str]) -> None:
     step("userList order bad", "GET", "/iot/tool/userList?orderByColumn=userId;drop&isAsc=descending")
     step("userList userId", "GET", "/iot/tool/userList?userId=1")
 
-    # ---------------------------------------------------------------- register
     captcha_code, captcha_uuid = "7364", "journey-captcha-uuid"
     enabled = side.sql("captcha_enabled")
     captcha_on = not enabled or enabled[0]["config_value"] in ("true", "1", None)
@@ -351,7 +347,6 @@ def run(side: Side, problems: list[str]) -> None:
         "code": captcha_code, "uuid": "sixth-uuid",
     }))
 
-    # ---------------------------------------------------------------- mqtt auth (v4 and v5)
     cb = {"X-FastBee-Callback-Token": CALLBACK}
     server_path = f"/iot/tool/mqtt/auth?clientid=server-journey&username=fastbee-server&password={SERVER_PASSWORD}"
     step("auth server ok", "POST", server_path, cb)
@@ -400,7 +395,6 @@ def run(side: Side, problems: list[str]) -> None:
     side.record["devices_after_auth"] = without_drawn_names(norm(side.sql("devices")), seed_ids)
     side.record["authorize_after_auth"] = norm(side.sql("authorize_all"))
 
-    # ---------------------------------------------------------------- webhook
     wh = {"X-FastBee-Webhook-Token": WEBHOOK}
 
     def hook(name: str, body: dict) -> dict:
@@ -438,7 +432,6 @@ def run(side: Side, problems: list[str]) -> None:
     side.record["devices_after_hook"] = without_drawn_names(norm(side.sql("devices")), seed_ids)
     side.record["device_logs_after_hook"] = norm(side.sql("device_logs"))
 
-    # ---------------------------------------------------------------- the stateless reads
     step("ntp", "GET", "/iot/tool/ntp?deviceSendTime=1234567890")
     step("ntp missing", "GET", "/iot/tool/ntp")
     step("getTopics absent", "GET", "/iot/tool/getTopics")
@@ -460,7 +453,6 @@ def run(side: Side, problems: list[str]) -> None:
     ):
         step(name, "GET", "/iot/tool/decode?" + query)
 
-    # ---------------------------------------------------------------- upload and download
     shutil.rmtree(side.upload_dir / "iot", ignore_errors=True)
     step("upload text", "POST", "/iot/tool/upload", files={"file": ("journey.txt", b"journey upload bytes\n", "text/plain")})
     step("upload png", "POST", "/iot/tool/upload", files={"file": ("journey.png", PNG, "image/png")})
@@ -474,7 +466,6 @@ def run(side: Side, problems: list[str]) -> None:
     step("download missing", "GET", "/iot/tool/download?fileName=/profile/iot/no-such.txt")
     step("download no name", "GET", "/iot/tool/download")
 
-    # ---------------------------------------------------------------- genSdk and the netty list
     step("genSdk missing param", "GET", "/iot/tool/genSdk")
     step("genSdk empty param", "GET", "/iot/tool/genSdk?deviceChip=")
     step("genSdk deviceChip=1", "GET", "/iot/tool/genSdk?deviceChip=1")
@@ -491,7 +482,6 @@ def run(side: Side, problems: list[str]) -> None:
     }
 
 
-# ---------------------------------------------------------------- the two against each other
 
 
 def step_issues(oracle: dict, candidate: dict) -> list[str]:

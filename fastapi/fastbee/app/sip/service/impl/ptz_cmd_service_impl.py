@@ -1,5 +1,6 @@
 """com.fastbee.sip.service.impl.PtzCmdServiceImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/PtzCmdServiceImpl.java)."""
 
+
 from __future__ import annotations
 
 import logging

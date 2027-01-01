@@ -54,7 +54,6 @@ def compile_expr(expression: str, where: str):
     return lambda binding: _eval(tree, binding)
 
 
-# ---------------------------------------------------------------- tokenizer
 
 
 def _tokenize(expression: str, where: str) -> list[tuple[str, str]]:
@@ -189,7 +188,6 @@ class _Parser:
         raise CompileError(self.expression, self.where, f"unexpected `{value}`")
 
 
-# ---------------------------------------------------------------- evaluation
 
 
 def truthy(value: Any) -> bool:
@@ -244,7 +242,7 @@ def java_compare(left: Any, right: Any, op: str) -> bool:
         if isinstance(left, str) and isinstance(right, str):
             a, b = left, right
         else:
-            return False  # OGNL raises; MyBatis would fail the request, we treat it as unmatched
+            return False
     else:
         a, b = as_number(left), as_number(right)
         if a is None or b is None:

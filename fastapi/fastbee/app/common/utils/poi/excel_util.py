@@ -122,7 +122,6 @@ class ExcelUtil:
     def hideColumn(self, *fields: str) -> None:  # noqa: N802
         self.excludeFields = fields
 
-    # ------------------------------------------------------------------ set-up
 
     def init(self, list, sheetName: str, title: str, type: str) -> None:  # noqa: A002, N803
         self.list = list if list is not None else []
@@ -277,7 +276,6 @@ class ExcelUtil:
                 poi.CellRangeAddress(titleRow.getRowNum(), titleRow.getRowNum(), 0, titleLastCol)
             )
 
-    # ------------------------------------------------------------------ export
 
     def exportExcel(self, first, *rest) -> Any:  # noqa: N802
         """``exportExcel(response, list, sheetName[, title])`` writes to the response;
@@ -346,7 +344,7 @@ class ExcelUtil:
     def fillExcelData(self, index: int, row: poi.Row) -> None:  # noqa: N802
         startNo = index * SHEET_SIZE
         endNo = min(startNo + SHEET_SIZE, len(self.list))
-        currentRowNum = self.rownum + 1  # after the head row
+        currentRowNum = self.rownum + 1
         for i in range(startNo, endNo):
             row = self.sheet.createRow(currentRowNum)
             vo = self.list[i]
@@ -569,7 +567,6 @@ class ExcelUtil:
         Path(downloadPath).parent.mkdir(parents=True, exist_ok=True)
         return downloadPath
 
-    # ------------------------------------------------------------------ import
 
     def importExcel(self, stream, *rest) -> list:  # noqa: N802
         """``importExcel(is)`` or ``importExcel(is, titleNum)``: the first sheet's rows, each as a
@@ -628,7 +625,7 @@ class ExcelUtil:
                 fieldsMap[column] = attr
         for i in range(titleNum + 1, rows + 1):
             row = sheet[i + 1]
-            if self._rowEmpty(row):  # 从第2行开始取数据,默认第一行是表头
+            if self._rowEmpty(row):
                 continue
             entity = None
             for column, attr in fieldsMap.items():
@@ -758,7 +755,6 @@ class ExcelUtil:
         """isRowEmpty: no cell, or every cell blank."""
         return row is None or all(cell.value is None for cell in row)
 
-    # ------------------------------------------------------------------ values
 
     def getTargetValue(self, vo: Any, attr: Excel) -> Any:  # noqa: N802
         """The field's value, read as reflection reads it (not through a getter); with

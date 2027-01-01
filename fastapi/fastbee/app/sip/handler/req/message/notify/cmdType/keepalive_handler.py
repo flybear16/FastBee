@@ -62,8 +62,8 @@ class KeepaliveHandler(ReqAbstractHandler, IMessageHandler):
                 self.messageInvoker.catalogQuery(device)
                 self.responseAck(evt)
         except (ParseException, SipException, InvalidArgumentException) as e:
-            print_stack_trace(e)  # e.printStackTrace()
-        except JavaError as e:  # DocumentException | SAXException
+            print_stack_trace(e)
+        except JavaError as e:
             if not is_xml_error(e):
                 raise
             print_stack_trace(e)

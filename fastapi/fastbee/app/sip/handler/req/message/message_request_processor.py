@@ -58,7 +58,7 @@ class MessageRequestProcessor(ReqAbstractHandler):
                         log.error("处理MESSAGE请求  未获取到消息体%s", evt.getRequest())
                         self.responseAck(serverTransaction, Response.BAD_REQUEST, "content is null")
                         return
-                except JavaError as e:  # DocumentException
+                except JavaError as e:
                     log.warning("解析XML消息内容异常", exc_info=e)
                     # 不存在则回复404
                     self.responseAck(serverTransaction, Response.BAD_REQUEST, e.message)
@@ -78,7 +78,7 @@ class MessageRequestProcessor(ReqAbstractHandler):
             log.warning("SIP 回复错误", exc_info=e)
         except InvalidArgumentException as e:
             log.warning("参数无效", exc_info=e)
-        except (ParseException, JavaError) as e:  # ParseException | SAXException
+        except (ParseException, JavaError) as e:
             if e.java_class not in ("java.text.ParseException", "org.xml.sax.SAXException"):
                 raise
             log.warning("SIP回复时解析异常", exc_info=e)

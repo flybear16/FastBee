@@ -68,10 +68,10 @@ def _logical_lines(text: str) -> list[str]:
         elif is_comment or not buf:  # EOL on a comment or a blank line: the next line starts over
             buf = []
             is_comment, is_new_line, skip_white_space = False, True, True
-        elif index >= length:  # EOL at the end of the input
+        elif index >= length:
             end_of_input()
             return lines
-        elif preceding_backslash:  # the backslash goes, and the leading whitespace of the following line
+        elif preceding_backslash:
             buf.pop()
             skip_white_space, appended_line_begin, preceding_backslash = True, True, False
             skip_lf = char == "\r"

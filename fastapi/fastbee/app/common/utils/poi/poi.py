@@ -16,7 +16,7 @@ from typing import Any
 from openpyxl import Workbook as _Workbook
 from openpyxl.styles import Alignment, Border, PatternFill, Side
 from openpyxl.styles.colors import Color
-from openpyxl.styles.fonts import Font as _Font  # poi.Font below is POI's
+from openpyxl.styles.fonts import Font as _Font
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.indexed_list import IndexedList
 
@@ -112,7 +112,7 @@ class CellRangeAddressList:
 
 class DataValidationConstraint:
     def __init__(self, kind: str, formula: str):
-        self.kind, self.formula = kind, formula  # "list" with quoted values, or "custom"
+        self.kind, self.formula = kind, formula
 
 
 class DataValidation:

@@ -1,5 +1,6 @@
 """com.fastbee.sip.enums.AlarmMethod (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/enums/AlarmMethod.java)."""
 
+
 from __future__ import annotations
 
 from fastbee.web.jackson import JavaEnum
@@ -27,7 +28,6 @@ class AlarmMethod(JavaEnum):
     devErrorAlarm = "devErrorAlarm"
     other = "other"
 
-    # the (value, text) of each constant
     __texts__ = {
         "unknown": ("0", "未知"),
         "telAlarm": ("1", "电话报警"),

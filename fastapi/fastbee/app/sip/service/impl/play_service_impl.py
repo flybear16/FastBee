@@ -1,5 +1,6 @@
 """com.fastbee.sip.service.impl.PlayServiceImpl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/PlayServiceImpl.java)."""
 
+
 from __future__ import annotations
 
 import logging
@@ -11,9 +12,9 @@ from fastbee.web.errors import AccessDenied
 
 log = logging.getLogger("com.fastbee.sip.service.impl.PlayServiceImpl")
 
-STREAM_START_TIMEOUT = 15 * 1000  # TimeUnit.SECONDS.toMillis(15)
+STREAM_START_TIMEOUT = 15 * 1000
 
-_STRIPES = 1024  # Striped.lazyWeakLock(1024)
+_STRIPES = 1024
 _stream_locks: dict[int, threading.RLock] = {}
 _stream_locks_guard = threading.Lock()
 

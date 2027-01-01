@@ -16,7 +16,6 @@ class Session(JavaBean):
 
     __fields__ = (
         Field('udp', 'boolean', False, 'udp'),
-        # Function<Session, Boolean> remover: never set on the MQTT path
         Field('remover', 'Function', None, 'remover'),
         Field('channel', 'Channel', None, 'channel'),
         Field('clientId', 'String', None, 'clientId'),
@@ -68,7 +67,6 @@ class Session(JavaBean):
     def isRegistered(self) -> bool:  # noqa: N802
         return self.clientId is not None
 
-    # the getter Jackson writes as "registered"
     @property
     def registered(self) -> bool:
         return self.isRegistered()

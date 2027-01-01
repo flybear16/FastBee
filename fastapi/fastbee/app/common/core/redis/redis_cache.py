@@ -50,7 +50,6 @@ class RedisCache:
     def __init__(self, client: redis.Redis):
         self.redisTemplate = client
 
-    # ------------------------------------------------------------ values
 
     def setCacheObject(
         self, key: str, value: Any, timeout: int | None = None, timeUnit: str | None = None
@@ -99,7 +98,6 @@ class RedisCache:
             self.redisTemplate.expire(key, liveTime * 3600)
         return current - 1
 
-    # ------------------------------------------------------------ lists, sets, hashes
 
     def setCacheList(self, key: str, dataList: list) -> int:
         return self.redisTemplate.rpush(key, *[_serialize(item) for item in dataList]) if dataList else 0
@@ -149,7 +147,6 @@ class RedisCache:
             out.append(batch.decode())
         return out
 
-    # ------------------------------------------------------------ sets and sorted sets of strings
 
     def _quiet(self, work, fallback):
         try:
@@ -203,7 +200,6 @@ class RedisCache:
     def getListKeyByPrefix(self, prefix: str) -> list[str]:
         return self.keys(prefix + "*")
 
-    # ------------------------------------------------------------ raw hashes
 
     def hashScan(self, key: str, pattern: str | None = None, count: int = 1000):
         """匹配获取键值对，pattern 为 None 时获取全部"""

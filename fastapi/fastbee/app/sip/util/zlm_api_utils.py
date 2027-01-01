@@ -32,8 +32,8 @@ from fastbee.web.text import java_parse_int, java_str
 
 log = logging.getLogger("com.fastbee.sip.util.ZlmApiUtils")
 
-CONNECT_TIMEOUT = 5  # 秒, OkHttp connectTimeout(5, SECONDS)
-READ_TIMEOUT = 10  # 秒, OkHttp readTimeout(10, SECONDS)
+CONNECT_TIMEOUT = 5
+READ_TIMEOUT = 10
 
 
 def _form_urlencode(fields: list[tuple[str, Any]]) -> str:
@@ -63,7 +63,6 @@ class ZlmApiUtils:
         self.client = None
         self.currentPort = 0
 
-    # ---------------------------------------------------------------- the post
 
     def sendPost(self, media: MediaServer | None, api: str, param: dict | None) -> JSONObject | None:
         responseJSON = None
@@ -96,19 +95,18 @@ class ZlmApiUtils:
                         },
                     )
                     response = connection.getresponse()
-                    if 200 <= response.status < 300:  # response.isSuccessful()
+                    if 200 <= response.status < 300:
                         responseStr = response.read().decode("utf-8", "replace")
                         responseJSON = loads(responseStr)
                 finally:
                     connection.close()
-            except ConnectionRefusedError as e:  # ConnectException
+            except ConnectionRefusedError as e:
                 log.error("连接ZLM失败: %s", e.strerror or e)
                 log.info("请检查media配置并确认ZLM已启动...")
             except OSError as e:  # IOException: timeouts, resets, unresolvable hosts
                 log.error("IOException %s: %s", type(e).__name__, e)
         return responseJSON
 
-    # ---------------------------------------------------------------- config
 
     def getMediaServerConfig(self, media: MediaServer) -> ZlmMediaServer | None:  # noqa: N802
         responseJSON = self.sendPost(media, "getServerConfig", None)
@@ -116,7 +114,6 @@ class ZlmApiUtils:
         if responseJSON is not None:
             data = get_json_array(responseJSON, "data")
             if data is not None and len(data) > 0:
-                # JSON.parseObject(JSON.toJSONString(data.get(0)), ZlmMediaServer.class)
                 mediaServer = loads(dumps(data[0], class_names=False), ZlmMediaServer)
         else:
             log.error("获取流媒体服务配置失败！")
@@ -138,7 +135,6 @@ class ZlmApiUtils:
             param["schema"] = schema
         return self.sendPost(media, "getMediaInfo", param)
 
-    # ---------------------------------------------------------------- Record
 
     def startRecord(self, media: MediaServer, type: str, app: str, stream: str) -> JSONObject | None:  # noqa: A002, N802
         param = HashMap()
@@ -169,7 +165,7 @@ class ZlmApiUtils:
     def getMp4RecordFile(self, media: MediaServer, period: str, app: str, stream: str) -> JSONObject | None:  # noqa: N802
         param = HashMap()
         param["app"] = app
-        param["period"] = period  # 示例值：2020-05-26
+        param["period"] = period
         param["stream"] = stream
         param["vhost"] = "__defaultVhost__"
         # 可选 customized_path 自定义搜索路径，与startRecord方法中的customized_path一样，默认为配置文件的路径
@@ -178,7 +174,7 @@ class ZlmApiUtils:
     def setRecordSpeed(self, media: MediaServer, speed: str, app: str, stream: str) -> JSONObject | None:  # noqa: N802
         param = HashMap()
         param["app"] = app
-        param["speed"] = speed  # 要设置的录像倍速
+        param["speed"] = speed
         param["stream"] = stream
         param["vhost"] = "__defaultVhost__"
         return self.sendPost(media, "setRecordSpeed", param)
@@ -186,12 +182,11 @@ class ZlmApiUtils:
     def seekRecordStamp(self, media: MediaServer, stamp: str, app: str, stream: str) -> JSONObject | None:  # noqa: N802
         param = HashMap()
         param["app"] = app
-        param["stamp"] = stamp  # 要设置的录像播放位置
+        param["stamp"] = stamp
         param["stream"] = stream
         param["vhost"] = "__defaultVhost__"
         return self.sendPost(media, "seekRecordStamp", param)
 
-    # ---------------------------------------------------------------- Rtp
 
     def getRtpInfo(self, media: MediaServer, stream_id: str) -> JSONObject | None:  # noqa: N803
         param = HashMap()
@@ -205,7 +200,7 @@ class ZlmApiUtils:
         return self.sendPost(media, "closeRtpServer", param)
 
     def listRtpServer(self, media: MediaServer) -> JSONObject | None:  # noqa: N802
-        param = HashMap()  # built and never sent, as in the Java method
+        param = HashMap()
         _ = param
         return self.sendPost(media, "listRtpServer", None)
 
@@ -224,9 +219,9 @@ class ZlmApiUtils:
         param["vhost"] = "__defaultVhost__"
         param["stream"] = stream
         param["ssrc"] = ssrc  # rtp推流的ssrc，ssrc不同时，可以推流到多个上级服务器
-        param["dst_url"] = dst_url  # 目标ip或域名
-        param["dst_port"] = dst_port  # `目标端口
-        param["is_udp"] = is_udp  # 是否udp方式
+        param["dst_url"] = dst_url
+        param["dst_port"] = dst_port
+        param["is_udp"] = is_udp
         # 可选参数 src_port 使用的本机端口，为0或不传时默认为随机端口
         # 可选参数 pt 发送时，rtp的pt（uint8_t）,不传时默认为96
         # 可选参数 use_ps 发送时，rtp的负载类型。为1时，负载为ps；为0时，为es；不传时默认为1
@@ -347,7 +342,6 @@ class ZlmApiUtils:
         self.currentPort += 1
         return current
 
-    # ---------------------------------------------------------------- 获取截图
 
     def getSnap(  # noqa: N802
         self,

@@ -191,7 +191,7 @@ class ViaHeader(Header):
         self.port = port
         self.transport = transport
         self.branch = branch
-        self.received: str | None = None  # getReceived()
+        self.received: str | None = None
         self.rport: int = -1  # getRPort(): -1 until the stack fills it
         self.rport_flag = False
         self.others: dict[str, str] = {}  # the other parameters as written, by lower-case name

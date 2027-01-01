@@ -29,7 +29,6 @@ USER_MAPPER_XML = PROJECT / "fastbee/mapper_xml/system/SysUserMapper.xml"
 NAMESPACE = "com.fastbee.system.mapper.SysUserMapper"
 
 
-# ---------------------------------------------------------------- hand-made beans
 # Stand-ins for the generated fastbee.app beans, mirroring the fields the XML maps.
 
 

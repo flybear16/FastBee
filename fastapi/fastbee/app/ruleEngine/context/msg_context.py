@@ -58,11 +58,8 @@ class MsgContext:
         self.productId: int | None = None  # noqa: N815
         # 协议编码
         self.protocolCode: str | None = None  # noqa: N815
-        # the field initializer runs in the no-args constructor; @Builder hands the all-args one
-        # null for every unset field, which is why the engine's contexts log dataMap=null
         self.dataMap: dict | None = {}  # noqa: N815
 
-    # ---------------------------------------------------------------- Lombok's builders
 
     @classmethod
     def builder(cls) -> "MsgContextBuilder":
@@ -80,7 +77,6 @@ class MsgContext:
         context.dataMap = dataMap
         return context
 
-    # ---------------------------------------------------------------- the Java getters/setters
 
     def getTopic(self) -> str | None:  # noqa: N802
         return self.topic
@@ -118,7 +114,6 @@ class MsgContext:
     def setDataMap(self, dataMap: dict | None) -> None:  # noqa: N802, A003
         self.dataMap = dataMap
 
-    # ---------------------------------------------------------------- the script surface
 
     def printlog(self, var1: str, *var2) -> None:  # noqa: N802, A002
         request_id = LFLoggerManager.getRequestId()

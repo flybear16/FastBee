@@ -79,7 +79,7 @@ class GenController(BaseController):
     def getCurrentDataSourceNameList(self) -> AjaxResult:  # noqa: N802  # 查询数据源名称列表
         return self.success(DataBaseHelper.getDataSourceNameList())
 
-    def _writeZip(self, response, data: bytes) -> None:  # the private genCode(HttpServletResponse, byte[])
+    def _writeZip(self, response, data: bytes) -> None:
         response.reset()
         response.addHeader("Access-Control-Allow-Origin", "*")
         response.addHeader("Access-Control-Expose-Headers", "Content-Disposition")

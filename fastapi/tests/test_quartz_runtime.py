@@ -253,7 +253,6 @@ def settle(seconds: float = 2.0, until=None) -> None:
         time.sleep(0.02)
 
 
-# ---------------------------------------------------------------- firing
 
 
 def test_scheduler_fires_the_cron_and_pauses_and_resumes(clean_threads, clock):
@@ -389,7 +388,6 @@ def blocking():
     _BlockingJob.release.set()
 
 
-# ---------------------------------------------------------------- the log row
 
 
 def test_success_run_writes_the_log_row(recording, monkeypatch):
@@ -477,7 +475,6 @@ def _context(data_map: dict):
     return JobExecutionContext(detail, dict(detail.job_data_map))
 
 
-# ---------------------------------------------------------------- init()
 
 
 class _Mapper:
@@ -573,7 +570,6 @@ def _device_job(job_id: int, status: str = "0", actions: str = "[]") -> DeviceJo
     return job
 
 
-# ---------------------------------------------------------------- the device job types
 
 
 class _PublishStub:
@@ -667,7 +663,6 @@ def test_device_job_with_a_null_type_is_a_null_pointer(recording, monkeypatch):
         DeviceJobInvokeUtil.invokeMethod(job)
 
 
-# ---------------------------------------------------------------- the two device methods
 
 
 class _DeviceServiceStub:

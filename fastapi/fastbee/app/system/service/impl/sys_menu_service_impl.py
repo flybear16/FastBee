@@ -65,7 +65,6 @@ class SysMenuServiceImpl:
         self.roleMapper = container.bean("com.fastbee.system.mapper.SysRoleMapper")
         self.roleMenuMapper = container.bean("com.fastbee.system.mapper.SysRoleMenuMapper")
 
-    # ---- queries
 
     def selectMenuList(self, menu: Any, userId: int | None = None) -> list[Any]:
         """selectMenuList(SysMenu menu, Long userId), or selectMenuList(Long userId) with every menu."""
@@ -127,7 +126,6 @@ class SysMenuServiceImpl:
             menus = self.menuMapper.selectMenuTreeByUserId(userId, language)
         return self.getChildPerms(menus, 0)
 
-    # ---- the tree
 
     def buildMenuTree(self, menus: list[Any]) -> list[Any]:
         returnList = []
@@ -174,7 +172,6 @@ class SysMenuServiceImpl:
     def _hasChild(self, list_: list[Any], t: Any) -> bool:
         return len(self._getChildList(list_, t)) > 0
 
-    # ---- the routes
 
     def buildMenus(self, menus: list[Any]) -> list[Any]:
         routers = []

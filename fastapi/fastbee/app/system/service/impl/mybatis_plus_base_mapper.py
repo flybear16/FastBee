@@ -115,7 +115,6 @@ class BaseMapper:
             and field.name not in ("pageNum", "pageSize", "params", "searchValue")
         ]
 
-    # ---------------------------------------------------------------- reads
 
     def _select(self) -> str:
         return f"SELECT {', '.join(column for _, column in self.columns)} FROM {self.table}"
@@ -163,7 +162,6 @@ class BaseMapper:
         page.records = [self._bean(row) for row in result.rows]
         return page
 
-    # ---------------------------------------------------------------- writes
 
     def insert(self, bean: Any) -> int:
         names, marks, params = [], [], {}

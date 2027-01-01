@@ -22,14 +22,14 @@ class Alarm(SipMessage):
     )
 
     def __init__(self) -> None:
-        self.deviceId: str | None = None  # noqa: N806  @JacksonXmlProperty(localName = "DeviceID")
+        self.deviceId: str | None = None
         self.alarmPriority: str | None = None  # noqa: N806
         self.alarmTime: str | None = None  # noqa: N806
-        self.alarmMethod = None  # AlarmMethod  # noqa: N806
-        self.longitude: float | None = None  # Float
-        self.latitude: float | None = None  # Float
+        self.alarmMethod = None
+        self.longitude: float | None = None
+        self.latitude: float | None = None
         self.description: str | None = None  # @JacksonXmlProperty(localName = "AlarmDescription")
-        self.info = None  # Info  # @JacksonXmlProperty(localName = "Info")
+        self.info = None
         self.sn: str | None = None  # noqa: N806
 
     def getDeviceId(self) -> str | None:  # noqa: N802
@@ -48,7 +48,7 @@ class Alarm(SipMessage):
         )
 
 
-def _float(value) -> str:  # a Float field
+def _float(value) -> str:
     if value is None:
         return "null"
     try:

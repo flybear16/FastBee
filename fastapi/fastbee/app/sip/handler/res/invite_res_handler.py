@@ -11,7 +11,7 @@ from fastbee.app.sip.server.jain_sip import InvalidArgumentException, ParseExcep
 
 class InviteResHandler(IResHandler):
     def __init__(self) -> None:
-        self.sipListener = sip_layer.gbListener()  # noqa: N815  # the IGBListener bean
+        self.sipListener = sip_layer.gbListener()
         self.afterPropertiesSet()
 
     def afterPropertiesSet(self) -> None:  # noqa: N802
@@ -30,4 +30,4 @@ class InviteResHandler(IResHandler):
             reqAck.setRequestURI(requestURI)
             dialog.sendAck(reqAck)
         except (InvalidArgumentException, SipException, ParseException) as e:
-            print_stack_trace(e)  # e.printStackTrace()
+            print_stack_trace(e)

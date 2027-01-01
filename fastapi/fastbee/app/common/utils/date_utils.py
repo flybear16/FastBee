@@ -57,14 +57,14 @@ def _tokens(pattern: str) -> list[tuple[str, int | str]]:
             out.append((ch, count))
             i += count
         elif ch == "'":
-            if i + 1 < n and pattern[i + 1] == "'":  # '' is a literal quote
+            if i + 1 < n and pattern[i + 1] == "'":
                 out.append(("text", "'"))
                 i += 2
             else:
                 start = i + 1
                 while start < n:
                     if pattern[start] == "'":
-                        if start + 1 < n and pattern[start + 1] == "'":  # '' inside quoted text
+                        if start + 1 < n and pattern[start + 1] == "'":
                             start += 2
                             continue
                         break
@@ -314,7 +314,6 @@ def parseDateToStr(format: str, value: Any) -> str:  # noqa: N802, A002
     return str(value)
 
 
-# ---- now
 
 _JVM_ZONE = dt.timezone(dt.timedelta(hours=8))  # the oracle's default zone, Asia/Shanghai
 

@@ -54,7 +54,7 @@ def _java_parse(text: str, radix: int, minimum: int) -> int:
     limit = minimum + 1  # the JDK accumulates negatively, so no intermediate overflows
     index = 0
     first = text[0]
-    if first < "0":  # possible leading + or -
+    if first < "0":
         if first == "-":
             negative, limit = True, minimum
         elif first != "+":
@@ -212,7 +212,7 @@ def format_placeholder(template: str | None, *params) -> str | None:
     handled, index = 0, 0
     while index < len(params):
         delim = template.find("{}", handled)
-        if delim == -1:  # no placeholder left: nothing to do, or the rest of the template follows
+        if delim == -1:
             return template if handled == 0 else "".join(out) + template[handled:]
         if delim > 0 and template[delim - 1] == "\\":
             out.append(template[handled : delim - 1])

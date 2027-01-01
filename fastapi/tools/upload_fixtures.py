@@ -257,7 +257,7 @@ def write_download_fixtures() -> None:
     profile directory: written again when missing."""
     for profile in PROFILES:
         if not profile.parent.exists():
-            continue  # a profile directory this machine does not have
+            continue
         download = profile / "download"
         download.mkdir(parents=True, exist_ok=True)
         for name in DOWNLOAD_FIXTURES:

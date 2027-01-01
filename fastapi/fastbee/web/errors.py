@@ -48,7 +48,7 @@ class TypeMismatch(Exception):
 
     def __init__(self, name: str, java_type: str, value: str | list[str]):
         from fastbee.app.common.utils.html.escape_util import (
-            clean,  # imported here: escape_util imports this module
+            clean,
         )
 
         self.message = f"请求参数类型不匹配，参数[{name}]要求类型为：'{java_type}'，但输入值为：'{clean(_to_str(value))}'"

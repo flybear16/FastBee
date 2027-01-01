@@ -31,7 +31,7 @@ def url_decode(raw: bytes, charset: str = "utf-8") -> str | None:
         byte = raw[index]
         if byte == 0x2B:
             out.append(0x20)
-        elif byte == 0x25:  # %
+        elif byte == 0x25:
             if index + 2 >= len(raw) or raw[index + 1] not in _HEX or raw[index + 2] not in _HEX:
                 return None
             out.append(int(raw[index + 1 : index + 3], 16))
@@ -167,7 +167,6 @@ class HttpServletRequest:
         self.scope = scope or {}
         self.xss = False
 
-    # --- the Starlette surface the framework utilities were written against
     @property
     def headers(self) -> Any:
         from starlette.datastructures import Headers
@@ -201,7 +200,6 @@ class HttpServletRequest:
     def header(self, name: str, default: str | None = None) -> str | None:
         return self.getHeader(name) if self.getHeader(name) is not None else default
 
-    # --- request line
     def getMethod(self) -> str:
         return self.method
 
@@ -251,7 +249,6 @@ class HttpServletRequest:
     def getServletContext(self) -> ServletContext:
         return ServletContext()
 
-    # --- peer
     def getRemoteAddr(self) -> str:
         return self._client[0] if self._client else ""
 
@@ -261,7 +258,6 @@ class HttpServletRequest:
     def getRemotePort(self) -> int:
         return self._client[1] if self._client else 0
 
-    # --- headers
     def getHeader(self, name: str) -> str | None:
         for key, value in self._headers:
             if key.lower() == name.lower():
@@ -287,7 +283,6 @@ class HttpServletRequest:
         except Exception as error:
             raise JavaError(f'For input string: "{value}"', "java.lang.NumberFormatException") from error
 
-    # --- body
     def getContentType(self) -> str | None:
         return self.getHeader("Content-Type")
 
@@ -306,7 +301,6 @@ class HttpServletRequest:
     def getReader(self) -> io.StringIO:
         return io.StringIO(self.body.decode(self.getCharacterEncoding() or "utf-8", "replace"))
 
-    # --- parameters
     def getParameter(self, name: str) -> str | None:
         for key, value in self._pairs:
             if key == name:

@@ -85,7 +85,6 @@ class Page(list):
         self.page_size = page_size
 
 
-# ---------------------------------------------------------------- mapper proxies
 
 
 class MapperProxy:
@@ -113,7 +112,6 @@ class StatementCall:
         return render_statement(self.statement, make_binding(self.statement, args, kwargs))
 
 
-# ---------------------------------------------------------------- parameters
 
 
 class _SimpleRoot:
@@ -201,7 +199,7 @@ def make_binding(stmt: Statement, args: tuple, kwargs: dict) -> _Scope:
             return _Scope(value)
         if isinstance(value, SIMPLE_TYPES):
             return _Scope(_SimpleRoot(value))
-        return _Scope(value)  # a bean
+        return _Scope(value)
     if len(args) > 1:
         declared = _param_names(stmt.namespace, stmt.id)
         names = declared or [f"param{i}" for i in range(1, len(args) + 1)]
@@ -213,13 +211,13 @@ def make_binding(stmt: Statement, args: tuple, kwargs: dict) -> _Scope:
             order = [item for index, name in enumerate(declared, 1) for item in (name, f"param{index}")]
             return _Scope(root, order)
         return _Scope(root)
-    return _Scope({})  # a method with no parameters
+    return _Scope({})
 
 
-# ---------------------------------------------------------------- rendering
 
-_TOKEN = "\x00"  # wraps a placeholder slot so it survives the whitespace collapse
-_SLOT = re.compile(re.escape(_TOKEN) + r"p(\d+)" + re.escape(_TOKEN))
+# the NUL-wrapped slot the whitespace collapse cannot touch
+_SLOT_MARK = "\x00"
+_SLOT = re.compile(re.escape(_SLOT_MARK) + r"p(\d+)" + re.escape(_SLOT_MARK))
 
 
 class _Out:
@@ -242,7 +240,7 @@ class _Out:
                 path = piece[2:-1].split(",", 1)[0].strip()
                 self.values.append(_bound(piece[2:-1], ognl.resolve_path(self.binding, path.split("."))))
                 self.paths.append(path)
-                pieces.append(f"{_TOKEN}p{len(self.values) - 1}{_TOKEN}")
+                pieces.append(f"{_SLOT_MARK}p{len(self.values) - 1}{_SLOT_MARK}")
         return "".join(pieces)
 
 
@@ -406,7 +404,6 @@ def _java_str(value: Any) -> str:
     return str(value)
 
 
-# ---------------------------------------------------------------- execution
 
 
 def execute_statement(stmt: Statement, binding: _Scope) -> Any:
@@ -548,7 +545,6 @@ def _write_generated_key(stmt: Statement, binding: _Scope, result: db.Result) ->
         setattr(root, stmt.key_property, result.lastrowid)
 
 
-# ---------------------------------------------------------------- result mapping
 
 
 _type_cache: dict[str, Any] = {}
@@ -853,7 +849,6 @@ def _instantiate(type_name: str) -> Any:
     return resolve_type(type_name)()
 
 
-# ---------------------------------------------------------------- Java mapper interfaces
 
 
 _INTERFACE_CACHE: dict[str, dict[str, str]] = {}

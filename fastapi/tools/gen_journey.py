@@ -82,7 +82,6 @@ SCALARS = (
 )
 
 
-# ---------------------------------------------------------------- one side
 
 
 def db_rows(database: str, sql: str) -> list:
@@ -270,7 +269,6 @@ def run(side: str, base: str, database: str, redis_db: int, gen_path: Path, fold
     return record
 
 
-# ---------------------------------------------------------------- the two against each other
 
 
 def norm(value, gen_path: str):

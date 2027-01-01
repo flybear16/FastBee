@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.ReqMsgHeaderBuilder (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/ReqMsgHeaderBuilder.java)."""
 
+
 from __future__ import annotations
 
 from fastbee.app.sip.server import sip_layer
@@ -10,8 +11,8 @@ from fastbee.web import container
 
 class ReqMsgHeaderBuilder:
     def __init__(self) -> None:
-        self.sipFactory = SipFactory.getInstance()  # @Autowired SipFactory  # noqa: N806
-        self.sipserver = sip_layer.udpSipServer()  # @Qualifier("udpSipServer") SipProvider
+        self.sipFactory = SipFactory.getInstance()
+        self.sipserver = sip_layer.udpSipServer()
         self.sipCacheService = container.bean("com.fastbee.sip.service.ISipCacheService")  # noqa: N806
 
     def createInviteRequest(  # noqa: N802

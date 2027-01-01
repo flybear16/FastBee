@@ -105,7 +105,7 @@ def _parse_property_value(it: css_tokens.TokenIterator | None, handler: Property
             handler.start_function(token)
             _parse_property_value(actuals, handler)
             handler.end_function(token)
-            continue  # the cursor is already past the token
+            continue
         if type == T.IDENT:
             handler.identifier(token)
         elif type == T.HASH_UNRESTRICTED:

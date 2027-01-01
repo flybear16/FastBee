@@ -76,7 +76,6 @@ class PermissionService:
 ss = PermissionService()
 
 
-# ---------------------------------------------------------------- @PreAuthorize
 
 _PREAUTHORIZE = re.compile(r"@ss\.(hasPermi|hasAnyPermi)\('((?:[^']|'')*)'\)\Z")
 
@@ -100,5 +99,5 @@ def preauthorize(expression: str) -> Callable[[], bool]:
             raise TypeError(f"{expression!r} did not evaluate to a boolean")
         return result
 
-    run.method, run.value = method, value  # what the expression says, for the router and the logs
+    run.method, run.value = method, value
     return run

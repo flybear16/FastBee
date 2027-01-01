@@ -19,7 +19,7 @@ class UserSocialProfileServiceImpl:
     def __init__(self) -> None:
         self.redisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
         self.iSocialUserService = container.bean("com.fastbee.iot.service.ISocialUserService")
-        # iSocialPlatformService is fetched when a ported method needs it: its class is not ported yet
+
 
     def selectUserSocialProfile(self, sysUserId: int | None) -> list[UserSocialProfile]:  # noqa: N802
         selectSocialUser = SocialUser()

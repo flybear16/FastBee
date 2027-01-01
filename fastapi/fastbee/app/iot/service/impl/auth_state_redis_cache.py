@@ -1,13 +1,13 @@
 """com.fastbee.iot.service.impl.AuthStateRedisCache (springboot/fastbee-service/fastbee-iot-service/src/main/java/com/fastbee/iot/service/impl/AuthStateRedisCache.java):
-the JustAuth state cache over RedisCache; nothing in the reachable code paths ever caches a
-state, so containsKey is false for every callback."""
+the JustAuth state cache over RedisCache; just_auth's _getRealState caches through this
+bean, so containsKey is the live state check of the oauth callback."""
 
 from __future__ import annotations
 
 from fastbee.app.common.utils.sign import md5_utils
 from fastbee.web import container
 
-_TIMEOUT_MILLIS = 300000  # me.zhyd.oauth.cache.AuthCacheConfig.timeout, 5 minutes
+_TIMEOUT_MILLIS = 180000  # me.zhyd.oauth.cache.AuthCacheConfig.timeout, 3 minutes
 
 
 class AuthStateRedisCache:

@@ -13,7 +13,7 @@ FOREST_EXCEPTION = "com.dtflys.forest.exceptions.ForestRuntimeException"
 # the clients' @BaseRequest(baseURL = "localhost:8080"): the development instance this deployment
 # self-calls, hardcoded on both sides
 DEV_INSTANCE = "http://localhost:8080"
-AMAP_REGEO = "http://ditu.amap.com/service/regeo"  # Amap's @Get template
+AMAP_REGEO = "http://ditu.amap.com/service/regeo"
 
 
 def cannot_resolve(variable: str, method: str, annotation: str, attribute: str, value: str) -> JavaError:

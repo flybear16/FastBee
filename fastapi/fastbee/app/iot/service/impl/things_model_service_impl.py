@@ -36,7 +36,6 @@ class ThingsModelServiceImpl:
         self.redisCache: RedisCache = container.bean("com.fastbee.common.core.redis.RedisCache")
         self.modelTemplateService = container.bean("com.fastbee.iot.service.IThingsModelTemplateService")
 
-    # ---- reading
 
     def selectThingsModelByModelId(self, modelId: int | None) -> Any:  # noqa: N802
         return self.thingsModelMapper.selectThingsModelByModelId(modelId)
@@ -133,7 +132,6 @@ class ThingsModelServiceImpl:
                 map_[key] = self._setCacheThingsModelByProductId(productId)
         return map_
 
-    # ---- writing
 
     def insertThingsModel(self, thingsModel: Any) -> int:
         input_ = ThingsModel()  # 物模型标识符不能重复 TODO 重复查询待优化

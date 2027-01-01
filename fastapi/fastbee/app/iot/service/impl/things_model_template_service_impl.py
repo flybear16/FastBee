@@ -60,7 +60,7 @@ class ThingsModelTemplateServiceImpl:
 
     def updateThingsModelTemplate(self, template: Any) -> int:
         template.updateTime = date_utils.getNowDate()
-        # 兼容modbus设备: the identifier is the register address
+
         if string_utils.isNotEmpty(template.regStr) and template.regStr != "null":
             _decimal(template)  # 标识符为寄存器地址
             if template.regStr.endswith("H"):

@@ -210,7 +210,6 @@ def wait_for(predicate, timeout: float, what: str) -> bool:
     return False
 
 
-# ---------------------------------------------------------------- one side
 
 
 def run(side: Side) -> None:
@@ -234,7 +233,6 @@ def run(side: Side) -> None:
     def job5_count() -> int:
         return len(rows_since(side.database, base, "监控在线状态更新"))
 
-    # ------------------------------------------------- step 1: the seeded jobs fire on the minute
     ok = wait_for(
         lambda: job6_count() >= 2 and job5_count() >= 1,
         200,
@@ -250,7 +248,6 @@ def run(side: Side) -> None:
         "two_minute_job": [jsonable(row) for row in five_log],
     })
 
-    # ------------------------------------------------- step 2: a system job through the API
     created = side.client.post(
         "/monitor/job",
         json={
@@ -322,7 +319,6 @@ def run(side: Side) -> None:
         "held": len(journey_rows()) == before + 1,
     })
 
-    # ------------------------------------------------- step 3: a device job publishes the actions
     observer = side.mqtt(f"S&{OBSERVER_SN}&{OBSERVER_PRODUCT}&1")
     connack = observer.connect(account, password)
     if connack != 0:
@@ -427,7 +423,6 @@ def run(side: Side) -> None:
         "held": observer_frames(observer) == before,
     })
 
-    # ------------------------------------------------- step 4: job 6 reconciles the webhook offline
     # the webhook marks the row offline but the broker's session stays: the next minute firing
     # finds the session and turns the device online again, pushing the status frame
     before_rows = job6_count()
@@ -453,7 +448,6 @@ def run(side: Side) -> None:
         "device_online": device_row["status"] == 3,
     })
 
-    # ------------------------------------------------- step 5: job 5 expires the SIP device
     # the seed's SIP device has an old last_connect_time; its IoT device is put online first, so
     # the expiry really changes it (the row would otherwise compare no-change against no-change)
     execute(side.database, f"UPDATE iot_device SET status = 3 WHERE device_id = {SIP_DEVICE_ID}")
@@ -489,11 +483,10 @@ def run(side: Side) -> None:
 
 
 def observer_frames(observer: Client) -> int:
-    with observer._lock:  # noqa: SLF001 -- the count of what arrived so far
+    with observer._lock:
         return len(observer.messages)
 
 
-# ---------------------------------------------------------------- the two against each other
 
 
 def main() -> int:
@@ -544,7 +537,7 @@ def main() -> int:
             run(side)
         except SystemExit as exit_:
             errors[side.name] = str(exit_)
-        except Exception:  # noqa: BLE001 -- the run must record what happened
+        except Exception:
             import traceback
 
             errors[side.name] = traceback.format_exc()

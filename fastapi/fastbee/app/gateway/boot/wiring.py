@@ -8,11 +8,8 @@ from fastbee.web import container
 
 
 def wire(cache=None) -> None:
-    # @Resource private RedisCache redisCache: the cache the application built
     if cache is not None:
         container.register("com.fastbee.common.core.redis.RedisCache", cache)
-    # @Resource private IEmqxMessageProducer emqxMessageSerice: injected by type, the only
-    # implementation the application builds
     container.register(
         "com.fastbee.mqttclient.IEmqxMessageProducer",
         container.bean("com.fastbee.mq.redischannel.producer.EmqxMessageProducer"),

@@ -255,7 +255,6 @@ def _char_desc(code: int) -> str:
     return f"'{chr(code)}' (code {code})"
 
 
-# ---------------------------------------------------------------- the parser
 
 
 class _Parser:
@@ -279,7 +278,6 @@ class _Parser:
         self.non_ascii = False  # the current row holds a character wider than one byte in UTF-8
         self.after_comma = False  # a separator was read in the current context
 
-    # -- the token's text
 
     @property
     def token_raw(self) -> str:
@@ -292,7 +290,6 @@ class _Parser:
     def token_value(self) -> Any:
         return self.token_raw if self.pending else self._value
 
-    # -- positions and failures
 
     def location(self) -> tuple[int, int]:
         if not self.non_ascii:  # the common case: as many bytes as characters
@@ -327,7 +324,6 @@ class _Parser:
             f"Unexpected close marker '{ch}': expected '{expected}' (for {self.context_start()})", after=1
         )
 
-    # -- lexing
 
     def skip_ws(self) -> bool:
         """Skip whitespace; False at end of input.  \\r\\n counts as one line like Jackson's _skipCRLF."""
@@ -518,7 +514,7 @@ class _Parser:
 
     def _decimal_digits(self, message: str = "Decimal point not followed by a digit") -> None:
         if self.pos >= len(self.text):
-            self.fail(f"Unexpected character ('.' (code 46)) in numeric value: {message}")  # hmm: only '.'?
+            self.fail(f"Unexpected character ('.' (code 46)) in numeric value: {message}")
         ch = self.text[self.pos]
         if not ch.isdigit():
             self.fail(f"Unexpected character ({_char_desc(ord(ch))}) in numeric value: {message}", after=1)
@@ -597,7 +593,6 @@ class _Parser:
             after=1,
         )
 
-    # -- object entries
 
     def field_name(self) -> str | None:
         """The next object entry: '"' -> decode the name, '}' -> None."""
@@ -663,7 +658,6 @@ class _Parser:
     def eof_entries(self) -> None:
         self.fail_eof("Unexpected end-of-input within/between Object entries")
 
-    # -- array elements
 
     def array_value(self) -> str:
         """A value token or ']' right after '[' or after ','."""
@@ -740,7 +734,6 @@ class _Parser:
                     return
 
 
-# ---------------------------------------------------------------- measured coercion helpers
 
 
 _TOKEN_TEXT = {
@@ -925,7 +918,6 @@ def _number_coercion_fail(parser: _Parser, raw: str, width: int, chain: list[str
     return _fail(_INPUT_COERCION, message, *parser.location(), chain, core=True)
 
 
-# ---------------------------------------------------------------- java.util.Date
 
 _DATE_TIME = re.compile(
     r"([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2})(?::([0-9]{2})(?:\.([0-9]{1,}))?)?([Zz]|[+-][0-9]{2}(?::?[0-9]{2})?)?\Z"
@@ -1416,7 +1408,6 @@ def _sdf_fields(
     return day_number, time_ms, offset * 1000 if offset is not None else None
 
 
-# ---------------------------------------------------------------- LocalDateTime
 
 _LDT = "java.time.LocalDateTime"
 
@@ -1459,7 +1450,6 @@ def _read_local_date_time(reader: "_Reader", fmt: str | None, chain: list[str]) 
     raise _fail(_MISMATCHED, "Expected array or string.", p.token_line, p.token_column, chain)
 
 
-# ---------------------------------------------------------------- target resolution
 
 
 def _split_generics(text: str) -> list[str]:
@@ -1564,7 +1554,6 @@ def _bean_fields(cls: type) -> dict[str, Field]:
     return fields
 
 
-# ---------------------------------------------------------------- the value reader
 
 
 class _Reader:
@@ -1595,7 +1584,6 @@ class _Reader:
             return self.bytes(token, chain)
         return self.scalar(jtype, token, chain)
 
-    # -- beans
 
     def bean(self, cls: type, token: str, chain: list[str]) -> Any:
         name = cls.__java_name__
@@ -1661,7 +1649,6 @@ class _Reader:
             return _null_value(field.java_type)
         return self.typed(field.java_type, token, chain, field.format)
 
-    # -- bean field types
 
     def typed(self, java_type: str, token: str, chain: list[str], fmt: str | None = None) -> Any:
         """One bean field: its declared type, with the field's @JsonFormat pattern for a date."""
@@ -1751,7 +1738,6 @@ class _Reader:
             core=True,
         )
 
-    # -- scalars
 
     def scalar(self, jtype: tuple, token: str, chain: list[str]) -> Any:
         name = jtype[1]
@@ -1918,7 +1904,6 @@ class _Reader:
                 p, "java.math.BigDecimal", text, "not a valid representation", chain
             ) from None
 
-    # -- containers
 
     def object(self, token: str) -> Any:
         if token == "START_OBJECT":
@@ -2107,7 +2092,6 @@ class _Reader:
             return None
         raise _mismatch(self.p, "[B", token, chain)
 
-    # -- shared walking
 
     def walk_object(self, set_entry) -> None:
         """Entries until '}', with the entry loop's own EOF error."""
@@ -2256,7 +2240,6 @@ def _component_text(component: str) -> str:
     return f"[simple type, class {component}]"
 
 
-# ---------------------------------------------------------------- the entry point
 
 
 def read_value(text: str, target: Any) -> Any:

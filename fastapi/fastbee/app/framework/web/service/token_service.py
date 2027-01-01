@@ -171,7 +171,7 @@ class TokenService:
             self.redisCache.setCacheObject(userKey, loginUser, expireTime, MINUTES)
 
     def setUserAgent(self, loginUser) -> None:
-        from fastbee import useragent  # eu.bitwalker.useragentutils.UserAgent, ported in this package
+        from fastbee import useragent
 
         request = context.require().request
         userAgent = useragent.parse_user_agent_string(request.headers.get("User-Agent"))

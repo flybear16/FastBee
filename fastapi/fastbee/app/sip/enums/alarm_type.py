@@ -1,11 +1,11 @@
 """com.fastbee.sip.enums.AlarmType (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/enums/AlarmType.java)."""
 
+
 from __future__ import annotations
 
 from fastbee.app.sip.enums.alarm_method import AlarmMethod
 from fastbee.web.jackson import JavaEnum
 
-# (code, text, AlarmMethod) of each constant, in declaration order
 _MEMBERS = {
     "videoLost": ("1", "视频丢失报警", AlarmMethod.devAlarm),
     "videoBroken": ("2", "设备防拆报警", AlarmMethod.devAlarm),
@@ -31,6 +31,7 @@ _MEMBERS = {
 class AlarmType(JavaEnum):
     __java_name__ = "com.fastbee.sip.enums.AlarmType"
     __constants__ = tuple(_MEMBERS)
+    fast_map: dict[AlarmMethod, dict[str, "AlarmType"]]
 
     @property
     def code(self) -> str:  # noqa: A003
@@ -51,7 +52,7 @@ def _build() -> None:
         constant = AlarmType(name)
         setattr(AlarmType, name, constant)
         fast_map.setdefault(method, {})[code] = constant
-    AlarmType.fast_map = fast_map  # type: ignore[attr-defined]
+    AlarmType.fast_map = fast_map
 
 
 _build()

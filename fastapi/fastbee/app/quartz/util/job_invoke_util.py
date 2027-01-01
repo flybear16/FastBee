@@ -15,7 +15,7 @@ from fastbee.web.text import java_parse_double, java_trim
 
 RY_TASK_CLASS = "com.fastbee.quartz.task.RyTask"
 DEVICE_JOB_CLASS = "com.fastbee.data.service.impl.DeviceJob"
-_IDENT = r"[A-Za-z_$][A-Za-z0-9_$]*"  # Java's \w in a pattern: ASCII letters, digits, _ and $
+_IDENT = r"[A-Za-z_$][A-Za-z0-9_$]*"
 INVOCATION = re.compile(rf"({_IDENT}(?:\.{_IDENT})*)\.({_IDENT})(?:\s*\((.*)\))?", re.S)
 INTEGER = re.compile(r"[+-]?[0-9]+")
 LONG = re.compile(r"[+-]?[0-9]+L")

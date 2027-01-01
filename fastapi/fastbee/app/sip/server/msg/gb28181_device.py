@@ -9,8 +9,8 @@ class StreamMode:
     """GB28181Device.StreamMode."""
 
     UDP = "UDP"
-    TCP_ACTIVE = "TCP_ACTIVE"  # 主动模式
-    TCP_PASSIVE = "TCP_PASSIVE"  # 被动模式
+    TCP_ACTIVE = "TCP_ACTIVE"
+    TCP_PASSIVE = "TCP_PASSIVE"
 
 
 class GB28181Device(SipMessage):
@@ -33,18 +33,18 @@ class GB28181Device(SipMessage):
 
     def __init__(self) -> None:
         self.id: str | None = None  # @JsonProperty("DeviceID")
-        self.name: str | None = None  # 设备名  # @JsonProperty("DeviceName")
+        self.name: str | None = None
         self.manufacturer: str | None = None  # 生产厂商
         self.model: str | None = None  # 型号
         self.firmware: str | None = None  # 固件版本
-        self.transport: str | None = None  # 传输协议 UDP/TCP
-        self.streamMode: str = StreamMode.UDP  # 数据流传输模式  # noqa: N806
+        self.transport: str | None = None
+        self.streamMode: str = StreamMode.UDP
         self.host: str | None = None  # 访问地址
         self.port: int = 0  # 访问端口
         self.online: bool = False  # 是否在线
-        self.channelNumber: int = 0  # noqa: N806  @JsonProperty("Channel")
+        self.channelNumber: int = 0
         self.channelList: list[str] | None = None  # 通道列表
-        self.sn: str | None = None  # noqa: N806  @JsonProperty("SN")
+        self.sn: str | None = None
         self.heartBeatInterval: int = 300  # noqa: N806
 
     def getDeviceId(self) -> str | None:  # noqa: N802

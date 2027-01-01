@@ -21,7 +21,7 @@ class SysPermissionService:
 
     def getRolePermission(self, user: Any) -> HashSet:
         roles = HashSet()
-        if user.admin:  # the administrator has every permission
+        if user.admin:
             roles.add("admin")
         else:
             for role in self.roleService.selectRolePermissionByUserId(user.userId):

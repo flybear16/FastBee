@@ -38,7 +38,7 @@ def print_stack_trace(error: BaseException) -> None:
 
 class ReqAbstractHandler(IReqHandler):
     def __init__(self) -> None:
-        self.udpSipServer = sip_layer.udpSipServer()  # @Qualifier("udpSipServer") SipProvider  # noqa: N815
+        self.udpSipServer = sip_layer.udpSipServer()
 
     def getServerTransaction(self, evt):  # noqa: N802
         request = evt.getRequest()
@@ -47,7 +47,6 @@ class ReqAbstractHandler(IReqHandler):
         reqViaHeader = request.getHeader("Via")  # noqa: N815
         isTcp = reqViaHeader.getTransport() == "TCP"  # noqa: N815
         if serverTransaction is None and not isTcp:
-            # SipStackImpl.findTransaction(request, true), else a new one
             provider = self.udpSipServer
             found = getattr(provider, "findServerTransaction", None)
             serverTransaction = found(request) if found is not None else None  # noqa: N815
@@ -101,7 +100,7 @@ class ReqAbstractHandler(IReqHandler):
         index = 0
         while index < len(rawContent):
             byte = rawContent[index]
-            if byte == 0x26:  # '&'
+            if byte == 0x26:
                 if any(rawContent.startswith(entity, index) for entity in _ENTITIES):
                     result.append(byte)
             else:

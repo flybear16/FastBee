@@ -65,7 +65,7 @@ if (JDK / "java").exists() and LIBS.exists():
     try:
         ensure_compiled()
     except (subprocess.CalledProcessError, OSError):
-        pass  # reported by the skip condition
+        pass
 
 
 def classpath() -> str:

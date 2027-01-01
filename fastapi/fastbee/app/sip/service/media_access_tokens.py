@@ -18,7 +18,7 @@ HOOK_KEY = "sip:media:hook:"
 PLAY_KEY = "sip:media:play:"
 PLAY_PARAM = "playToken"
 TOKEN = re.compile("[0-9a-f]{32}")
-PLAY_TTL = 5 * 60  # Duration.ofMinutes(5), in seconds
+PLAY_TTL = 5 * 60
 
 
 class MediaAccessTokens:

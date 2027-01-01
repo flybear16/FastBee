@@ -48,7 +48,6 @@ class Refused(Exception):
         self.headers = headers
 
 
-# ---- sendRedirect: the Location header Tomcat writes (org.apache.catalina.connector.Response)
 
 _URL_SAFE = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.!*'()/")
 

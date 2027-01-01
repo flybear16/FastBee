@@ -1,5 +1,6 @@
 """com.fastbee.sip.server.msg.DeviceControl (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/server/msg/DeviceControl.java)."""
 
+
 from __future__ import annotations
 
 # the keys of the Map<Direct, Integer> setPtzDirect takes
@@ -139,6 +140,7 @@ class HomePosition:
         self.resetTime: int | None = None  # noqa: N806
         # 调用预置位编号,开启看守位时使用,取值范围0~255
         self.presetIndex: int | None = None  # noqa: N806
+    """@ToString: DeviceControl(deviceId=..., sn=..., ptzCmd=..., ...)."""
 
 
 class AlarmCmdInfo:
@@ -149,7 +151,7 @@ class AlarmCmdInfo:
 
 
 def _to_string(control: DeviceControl) -> str:
-    """@ToString: DeviceControl(deviceId=..., sn=..., ptzCmd=..., ...)."""
+
     parts = []
     for name in (
         "deviceId",

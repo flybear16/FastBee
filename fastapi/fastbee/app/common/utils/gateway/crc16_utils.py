@@ -28,10 +28,9 @@ def getCRC(bytes_: bytes, lb: bool = True) -> str:  # noqa: N802, A002
     # 结果转换为16进制
     result = format(CRC, "X").upper()
     if len(result) != 4:
-        # StringBuffer("0000").replace(4 - result.length(), 4, result)
         result = "0000"[: 4 - len(result)] + result
 
-    if lb:  # 低位在前, 高位在后
+    if lb:
         result = result[2:4] + result[0:2]
 
     return result

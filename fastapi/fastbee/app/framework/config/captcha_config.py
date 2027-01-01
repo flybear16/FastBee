@@ -23,7 +23,7 @@ from collections.abc import Sequence
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-_secure = random.SystemRandom()  # Java's SecureRandom
+_secure = random.SystemRandom()
 
 _SCALE = 2  # the image is drawn this many times larger and reduced, for Java2D's antialiasing
 _NOISE_AREAS = ((0.1, 0.1, 0.25, 0.25), (0.1, 0.25, 0.5, 0.9))  # kaptcha's two noise curves
@@ -45,9 +45,6 @@ class KaptchaTextCreator:
     """The math text: x and y below 10, one of *, /, +, - chosen at random."""
 
     CNUMBERS = "0,1,2,3,4,5,6,7,8,9,10".split(",")
-
-    def __init__(self, charLength: int = 6) -> None:
-        self.charLength = charLength  # kaptcha sets it; the text does not use it
 
     def getText(self) -> str:
         draw = random.Random()
@@ -142,7 +139,7 @@ class DefaultKaptcha:
     def createImage(self, text: str) -> bytes:
         """The image as a JPEG, as ImageIO.write(image, "jpg", stream) writes it."""
         size = (self.width * _SCALE, self.height * _SCALE)
-        glyphs = Image.new("L", size, 0)  # the glyphs' coverage: their shape, and their shadow once blurred
+        glyphs = Image.new("L", size, 0)
         drawer = ImageDraw.Draw(glyphs)
         fonts = [_secure.choice(self.fonts) for _ in text]
         advances = [drawer.textlength(char, font=font) for char, font in zip(text, fonts)]
@@ -168,7 +165,7 @@ class DefaultKaptcha:
                 two,
                 three,
                 four,
-            ) in _NOISE_AREAS:  # from near (one, two) of the image to near (three, four)
+            ) in _NOISE_AREAS:
                 start = (one * size[0], two * size[1])
                 control = (_secure.randrange(size[0]), _secure.randrange(size[1]))
                 end = (
@@ -193,7 +190,7 @@ def getKaptchaBean() -> DefaultKaptcha:
 def getKaptchaBeanMath() -> DefaultKaptcha:
     """@Bean("captchaProducerMath"): the arithmetic captcha; white noise with NoNoise draws nothing."""
     return DefaultKaptcha(
-        KaptchaTextCreator(charLength=6),
+        KaptchaTextCreator(),
         fontSize=35,
         fontColor=(0, 0, 255),
         charSpace=3,

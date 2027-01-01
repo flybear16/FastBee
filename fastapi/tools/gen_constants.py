@@ -333,7 +333,7 @@ def formatted(source: str, path: Path) -> str:
     ruff = Path(sys.executable).parent / "ruff"
     if not ruff.exists():
         return source
-    for step in (["check", "--select", "I", "--fix-only", "-q"], ["format"]):  # imports, then layout
+    for step in (["check", "--select", "I", "--fix-only", "-q"], ["format"]):
         source = subprocess.run(
             [str(ruff), *step, "--stdin-filename", str(path), "-"],
             input=source,

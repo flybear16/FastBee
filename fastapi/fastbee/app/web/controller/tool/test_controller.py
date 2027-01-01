@@ -11,7 +11,7 @@ from fastbee.app.web.controller.tool.user_entity import UserEntity
 
 class TestController(BaseController):
     def __init__(self) -> None:
-        self.users: dict[int, UserEntity] = {  # the static map of the Java class
+        self.users: dict[int, UserEntity] = {
             1: UserEntity(userId=1, username="admin", password="admin123", mobile="15888888888"),
             2: UserEntity(userId=2, username="ry", password="admin123", mobile="15666666666"),
         }

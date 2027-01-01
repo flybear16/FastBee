@@ -172,7 +172,6 @@ class CronExpression:
     def __str__(self) -> str:
         return self.cron_expression
 
-    # ---- parsing
 
     def _set_of(self, type_: int) -> set[int]:
         return {

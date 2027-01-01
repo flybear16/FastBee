@@ -1,5 +1,6 @@
 """com.fastbee.sip.service.impl.VideoMqttService (springboot/fastbee-server/sip-server/src/main/java/com/fastbee/sip/service/impl/VideoMqttService.java)."""
 
+
 from __future__ import annotations
 
 import logging
@@ -46,10 +47,10 @@ class VideoMqttService:
 
             iotdevice.rssi = 0
             iotdevice.status = 3
-            iotdevice.firmwareVersion = Decimal("1.0")  # BigDecimal.valueOf(1.0)
+            iotdevice.firmwareVersion = Decimal("1.0")
             iotdevice.networkIp = device.ip  # noqa: N806
             self.deviceMapper.updateDevice(iotdevice)
-            deviceSummary = SipDeviceSummary()  # SipDeviceSummary(SipDevice)
+            deviceSummary = SipDeviceSummary()
             deviceSummary.manufacturer = device.manufacturer
             deviceSummary.firmware = device.firmware
             deviceSummary.transport = device.transport
@@ -154,9 +155,9 @@ class VideoMqttService:
     def publishProperty(
         self, productId: int | None, deviceNum: str, thingsList: list | None, delay: int
     ) -> None:  # noqa: N802
-        pre = ""  # noqa: F841  # computed and left unused, as the Java method's is
+        pre = ""
         if delay > 0:
-            pre = "$delayed/" + java_str(delay) + "/"  # noqa: F841  # left unused, as in Java
+            pre = "$delayed/" + java_str(delay) + "/"
         if productId is not None and productId != -1 and productId != 0:
             topic = self.topicsUtils.buildTopic(productId, deviceNum, TopicType.DEV_PROPERTY_POST)
             if thingsList is None:
