@@ -21,6 +21,7 @@ import argparse
 import difflib
 import gzip
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -83,19 +84,24 @@ def restore_sql(src: Path) -> Path:
     """The statements that put a database back to the snapshot's rows: every table emptied and
     refilled in one transaction, then the auto-increment counters set where the snapshot left
     them.  Built once per snapshot from a copy loaded from the file; the file is named after the
-    snapshot's digest, so a new snapshot gets its own."""
+    snapshot's digest, so a new snapshot gets its own.  The build-time template carries the pid
+    and is dropped afterwards: concurrent restores of the same snapshot used to race on a shared
+    template database (each other's drop pulled the ground out mid-dump)."""
     digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
     cached = RUN / f"reload-{digest}.sql"
     if cached.exists():
         return cached
-    template = f"fastbee_tpl_{digest}"
+    template = f"fastbee_tpl_{digest}_{os.getpid()}"
     guard(template)
     create_empty(template)
-    run(MYSQL + [template], gzip.decompress(src.read_bytes()))
-    tables = run(MYSQL + ["-N", "-e", f"select table_name from information_schema.tables where table_schema = '{template}' and table_type = 'BASE TABLE';"]).decode().split()
-    data = run(DUMP + ["--no-create-info", "--skip-dump-date", "--set-gtid-purged=OFF", template]).decode("utf-8", "backslashreplace")
+    try:
+        run(MYSQL + [template], gzip.decompress(src.read_bytes()))
+        tables = run(MYSQL + ["-N", "-e", f"select table_name from information_schema.tables where table_schema = '{template}' and table_type = 'BASE TABLE';"]).decode().split()
+        data = run(DUMP + ["--no-create-info", "--skip-dump-date", "--set-gtid-purged=OFF", template]).decode("utf-8", "backslashreplace")
+        counters = run(MYSQL + ["-N", "-e", f"select table_name, auto_increment from information_schema.tables where table_schema = '{template}' and auto_increment is not null;"]).decode().splitlines()
+    finally:
+        run(MYSQL, f"DROP DATABASE IF EXISTS `{template}`;".encode())
     inserts = [f"{statement.strip()};" for statement in data.split(";\n") if statement.strip().startswith("INSERT")]
-    counters = run(MYSQL + ["-N", "-e", f"select table_name, auto_increment from information_schema.tables where table_schema = '{template}' and auto_increment is not null;"]).decode().splitlines()
     statements = ["SET FOREIGN_KEY_CHECKS = 0;", "SET UNIQUE_CHECKS = 0;", "SET autocommit = 0;"]
     statements += [f"DELETE FROM `{table}`;" for table in tables]
     statements += inserts
